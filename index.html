@@ -1,0 +1,2029 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>TFT 牌組 — Set 19 熱門陣容</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#0a0c11; --col:#0d0f15; --card:#171a22; --card2:#1c1f29; --seg:#22252f; --seg-on:#5d616e;
+    --line:#262a36; --text:#f2f3f6; --muted:#9aa0ae; --faint:#6f7584;
+    --yellow:#f6c445; --yellow-d:#2a2005; --red:#ff6f61; --orange:#ffb26b; --pale:#ffe082; --cream:#f5f0a6; --grey:#c9c9c2;
+    --blue:#7db8ff; --teal:#2dd4bf; --purple:#c99aff; --green:#8ee06a;
+    --cost1:#9aa0a6; --cost2:#2fbf71; --cost3:#2d9cdb; --cost4:#c64de0; --cost5:#f0a832;
+    --nav-h:62px;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#05070a;color:var(--text);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  a{color:inherit}
+  .app{max-width:600px;margin:0 auto;background:var(--col);min-height:100vh;position:relative;
+    border-left:1px solid #15181f;border-right:1px solid #15181f;
+    padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 28px)}
+  .page{padding:14px 16px 8px}
+
+  /* ---------- app header ---------- */
+  .appbar{position:sticky;top:0;z-index:60;background:rgba(13,15,21,.96);backdrop-filter:blur(8px);
+    display:flex;align-items:center;gap:10px;padding:12px 16px 10px}
+  .round-btn{flex:none;width:42px;height:42px;border-radius:50%;border:none;background:#1d2029;
+    color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+  .round-btn.dots{font-size:17px;letter-spacing:1px;font-weight:900}
+  .round-btn:active{background:#262a36}
+  .app-title{flex:1;text-align:center;min-width:0}
+  .app-title b{display:block;font-size:18px;font-weight:900;letter-spacing:.3px}
+  .app-title span{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+  .menu{position:absolute;top:62px;right:14px;z-index:70;background:#1e212b;border:1px solid var(--line);
+    border-radius:14px;padding:6px;min-width:220px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  .menu[hidden]{display:none}
+  .menu a,.menu button{display:block;width:100%;text-align:left;background:none;border:none;
+    padding:11px 13px;border-radius:9px;font-size:14.5px;font-weight:500;text-decoration:none;color:var(--text)}
+  .menu a:hover,.menu button:hover{background:#262a36}
+  .menu small{display:block;color:var(--faint);font-size:11.5px;margin-top:1px}
+
+  /* ---------- shared controls ---------- */
+  .seg{display:flex;background:var(--seg);border-radius:12px;padding:4px;gap:2px;margin:12px 0}
+  .seg button{flex:1;border:none;background:none;color:#d7dae1;font-size:15px;font-weight:500;
+    padding:10px 6px;border-radius:9px;min-height:42px}
+  .seg button.active{background:var(--seg-on);color:#fff;font-weight:700}
+  .desc{color:var(--muted);font-size:13.5px;line-height:1.65;margin:10px 2px}
+  .search{display:flex;align-items:center;gap:9px;background:#1d2029;border-radius:12px;
+    padding:0 14px;margin:12px 0}
+  .search svg{flex:none;width:18px;height:18px;stroke:var(--faint);fill:none;stroke-width:2.2;stroke-linecap:round}
+  .search input{flex:1;background:none;border:none;outline:none;color:var(--text);
+    font-size:15px;padding:13px 0;font-family:inherit;min-width:0}
+  .search input::placeholder{color:var(--faint)}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+  .chip{border:none;background:#1d2029;color:#e8eaf0;border-radius:999px;
+    padding:7px 10px;font-size:13px;font-weight:500;min-height:38px}
+  .chip.active{background:var(--yellow);color:var(--yellow-d);font-weight:800}
+  .note{color:var(--muted);font-size:13px;margin:8px 2px 14px;line-height:1.6}
+  .empty{background:var(--card);border-radius:16px;padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+  .empty b{color:var(--text);display:block;font-size:16px;margin-bottom:5px}
+  .sec-title{font-size:17px;font-weight:900;margin:22px 2px 4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .count-pill{background:var(--yellow);color:var(--yellow-d);font-size:12.5px;font-weight:900;
+    border-radius:999px;padding:2px 11px}
+  .yellow-btn{background:var(--yellow);color:var(--yellow-d);border:none;border-radius:11px;
+    font-weight:800;font-size:14.5px;padding:10px 20px;min-height:42px}
+  .yellow-btn:active{filter:brightness(.94)}
+  .ghost-btn{background:#262a36;color:#e8eaf0;border:none;border-radius:11px;
+    font-weight:700;font-size:14px;padding:10px 18px;min-height:42px}
+
+  /* ---------- home head ---------- */
+  .home-meta{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;margin:4px 2px 0}
+  .home-meta b{font-weight:700}
+  .home-meta span{color:var(--muted)}
+  .home-head{display:flex;align-items:center;gap:10px;margin:12px 0 2px;flex-wrap:wrap}
+  .home-head h1{font-size:27px;font-weight:900;margin:0;flex:1;min-width:170px}
+  .hand-btn{background:#1d2433;color:#a9c8ff;border:none;border-radius:999px;
+    font-size:13.5px;font-weight:700;padding:10px 16px;min-height:40px}
+
+  /* ---------- comp card ---------- */
+  .comp{background:var(--card);border:1px solid #1f232e;border-radius:18px;
+    padding:16px 16px 14px;margin-bottom:14px}
+  .comp-top{display:flex;gap:12px;align-items:flex-start}
+  .tier-badge{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    font-weight:900;font-size:19px;color:#241d12}
+  .tier-S .tier-badge{background:var(--red);color:#2b0f0c}
+  .tier-A .tier-badge{background:var(--orange)}
+  .tier-B .tier-badge{background:var(--pale)}
+  .tier-C .tier-badge{background:var(--cream)}
+  .tier-D .tier-badge{background:var(--grey)}
+  .comp-name{flex:1;min-width:0}
+  .comp-name h2{margin:1px 0 2px;font-size:20px;font-weight:900;line-height:1.3}
+  .comp-sub{color:var(--muted);font-size:13px;line-height:1.5}
+  .guide-btn{flex:none;background:var(--yellow);color:var(--yellow-d);border:none;border-radius:11px;
+    font-weight:800;font-size:14.5px;padding:10px 20px;min-height:42px}
+  .guide-btn.open{background:#262a36;color:var(--yellow)}
+  .units{display:flex;flex-wrap:wrap;gap:10px 6px;margin:14px 0 4px}
+  .unit{width:calc((100% - 36px)/7);max-width:68px;text-align:center;flex:none}
+  .unit .tile{position:relative;display:block;aspect-ratio:1;border-radius:11px;overflow:hidden;
+    border:2.5px solid #4a4a52;background:#14161c}
+  .unit .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .unit.cost-1 .tile{border-color:var(--cost1)} .unit.cost-2 .tile{border-color:var(--cost2)}
+  .unit.cost-3 .tile{border-color:var(--cost3)} .unit.cost-4 .tile{border-color:var(--cost4)}
+  .unit.cost-5 .tile{border-color:var(--cost5)}
+  .unit.cost-7 .tile{border-color:transparent;
+    background:linear-gradient(#14161c,#14161c) padding-box,
+      linear-gradient(135deg,#ff5a4e,#f0a832,#2fbf71,#2d9cdb,#c64de0) border-box}
+  .unit .stars{position:absolute;top:1px;left:0;right:0;z-index:2;font-size:8.5px;color:var(--yellow);
+    letter-spacing:1px;text-shadow:0 1px 3px #000;line-height:1;text-align:center}
+  .unit .items{position:relative;z-index:3;display:flex;gap:2px;justify-content:center;
+    height:17px;margin-top:-8px}
+  .unit .items img{width:16px;height:16px;border-radius:4px;display:block;flex:none;
+    border:1.5px solid var(--yellow);background:#101216;box-shadow:0 2px 5px rgba(0,0,0,.6)}
+  .unit.role-sub .items img{border-color:var(--teal)}
+  .unit.role-tank .items img{border-color:var(--blue)}
+  .unit.role-sup .items img{border-color:var(--purple)}
+  .unit .uname{display:block;font-size:11.5px;color:#e8eaf0;margin-top:2px;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .equip-label{color:var(--muted);font-size:12.5px;margin:12px 0 5px}
+  .equip-line{font-size:14.5px;line-height:1.9;display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px}
+  .equip-line .who{font-weight:800;color:var(--yellow)}
+  .equip-line .who.tank{color:var(--blue)}
+  .equip-line .who.sup{color:var(--purple)}
+  .equip-line img{width:19px;height:19px;border-radius:5px;vertical-align:-4px;
+    border:1px solid #333845;background:#101216}
+  .trait-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .trait-chip{background:#262a36;border-radius:9px;padding:5px 12px;font-size:13px;font-weight:700;color:#e8eaf0}
+  .trait-chip.acad{background:#2a2340;color:#cdbffa}
+  .emblem-pill{display:flex;align-items:center;gap:9px;margin-top:11px;background:#1d2029;
+    border:1px solid #2c303d;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5}
+  .emblem-pill img{width:26px;height:26px;flex:none}
+  .emblem-pill b{color:var(--yellow)}
+  .emblem-pill.level-rec b{color:var(--teal)}
+  .emblem-pill.level-opt b{color:#d7dae1}
+  .emblem-pill span{color:var(--muted)}
+  .comp-stats{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:12px}
+  .comp-stats b{color:var(--text);font-weight:700}
+  .comp-divider{border:none;border-top:1px solid var(--line);margin:13px 0 11px}
+  .copy-label{color:var(--muted);font-size:12.5px;margin-bottom:7px}
+  .copy-box{background:#101216;border-radius:11px;padding:11px 13px;font-size:12.5px;
+    color:#c6cad4;line-height:1.65;word-break:break-all}
+  .copy-row{margin-top:10px;display:flex;gap:9px;flex-wrap:wrap}
+  .comp-detail{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  .comp.open .comp-detail{display:block}
+  .comp-detail h3{font-size:15px;color:var(--yellow);margin:16px 0 9px}
+  .comp-detail h3:first-child{margin-top:0}
+  .comp-detail p,.comp-detail li{color:#d5d8df;font-size:14px;line-height:1.75}
+  .comp-detail p{margin:0 0 8px}
+  .comp-detail ul{margin:0;padding-left:18px}
+  .board{display:flex;flex-direction:column;gap:4px;max-width:420px}
+  .brow{display:flex;gap:4px}
+  .brow.offset{margin-left:26px}
+  .hexcell{width:52px;height:48px;flex:none;background:#23262f;
+    clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    display:grid;place-items:center;text-align:center}
+  .hexcell.filled{position:relative}
+  .hexcell .hex-in{position:absolute;inset:3px;background-size:cover;background-position:center 20%;
+    clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    display:grid;place-items:center;text-align:center}
+  .hexcell.cost-1{background:var(--cost1)} .hexcell.cost-2{background:var(--cost2)}
+  .hexcell.cost-3{background:var(--cost3)} .hexcell.cost-4{background:var(--cost4)}
+  .hexcell.cost-5{background:var(--cost5)}
+  .hexcell.cost-7{background:linear-gradient(135deg,#ff5a4e,#f0a832,#2fbf71,#2d9cdb,#c64de0)}
+  .hexcell .hu{font-size:11px;font-weight:900;line-height:1.25;padding:0 6px;color:#fff;
+    text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.9)}
+  .hexcell .hz{font-size:9px;font-weight:900;color:var(--yellow);text-shadow:0 1px 3px #000}
+  .holder-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:520px){.holder-grid{grid-template-columns:1fr 1fr}}
+  .holder{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
+  .holder-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .holder .tile{width:42px;height:42px;flex:none;border-radius:10px;position:relative;display:block;
+    overflow:hidden;border:2.5px solid #4a4a52;background:#14161c}
+  .holder .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .holder.cost-1 .tile{border-color:var(--cost1)} .holder.cost-2 .tile{border-color:var(--cost2)}
+  .holder.cost-3 .tile{border-color:var(--cost3)} .holder.cost-4 .tile{border-color:var(--cost4)}
+  .holder.cost-5 .tile{border-color:var(--cost5)} .holder.cost-7 .tile{border-color:var(--yellow)}
+  .holder-name{font-weight:800;font-size:15px}
+  .role-tag{display:inline-block;margin-top:2px;font-size:11px;font-weight:900;border-radius:999px;
+    padding:1px 9px;border:1.5px solid;line-height:1.6}
+  .role-carry{color:var(--yellow-d);background:var(--yellow);border-color:var(--yellow)}
+  .role-sub{color:var(--teal);border-color:#1f6b62}
+  .role-tank{color:#9ecbff;border-color:#2c4d75}
+  .role-sup{color:#d3a6ff;border-color:#5e3a7a}
+  .item-row{display:flex;align-items:center;gap:9px;background:#14161c;border:1px solid #262a36;
+    border-radius:10px;padding:5px 11px 5px 5px;margin-bottom:6px}
+  .item-row img{width:31px;height:31px;border-radius:7px;flex:none;border:1px solid #333845;background:#101216}
+  .item-row .iname{font-weight:700;font-size:13.5px;line-height:1.3}
+  .item-row .irecipe{color:var(--faint);font-size:11px;line-height:1.35}
+  .match-reason{font-size:13px;color:var(--teal);font-weight:700;margin:0 2px 7px}
+
+  /* ---------- my units / gear ---------- */
+  .hand-card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}
+  .hand-card h2{margin:0 0 5px;font-size:18px;font-weight:900}
+  .hand-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+  .hand-picked{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .hand-picked:empty{display:none}
+  .picked-chip{display:inline-flex;align-items:center;gap:6px;background:#262a36;border:none;
+    border-radius:999px;padding:6px 8px 6px 13px;font-size:13px;font-weight:700;color:var(--text)}
+  .picked-chip i{font-style:normal;background:var(--yellow);color:var(--yellow-d);border-radius:50%;
+    width:18px;height:18px;display:grid;place-items:center;font-size:12px;font-weight:900}
+  .cost-head{color:var(--muted);font-size:14px;font-weight:700;margin:18px 2px 9px}
+  .pick-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 7px}
+  .pick{background:none;border:none;padding:0;text-align:center;position:relative;width:100%;min-width:0}
+  .pick .tile{position:relative;display:block;aspect-ratio:1;border-radius:11px;overflow:hidden;
+    border:2.5px solid #4a4a52;background:#14161c}
+  .pick .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .pick.cost-1 .tile{border-color:var(--cost1)} .pick.cost-2 .tile{border-color:var(--cost2)}
+  .pick.cost-3 .tile{border-color:var(--cost3)} .pick.cost-4 .tile{border-color:var(--cost4)}
+  .pick.cost-5 .tile{border-color:var(--cost5)}
+  .pick.cost-7 .tile{border-color:transparent;
+    background:linear-gradient(#14161c,#14161c) padding-box,
+      linear-gradient(135deg,#ff5a4e,#f0a832,#2fbf71,#2d9cdb,#c64de0) border-box}
+  .pick .uname{display:block;font-size:11.5px;color:#e8eaf0;margin-top:4px;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pick.on .tile{box-shadow:0 0 0 2.5px var(--yellow)}
+  .pick.on .uname{color:var(--yellow);font-weight:800}
+  .pick .check{display:none;position:absolute;top:-6px;right:-4px;z-index:3;width:20px;height:20px;
+    border-radius:50%;background:var(--yellow);color:var(--yellow-d);font-size:12px;font-weight:900;
+    place-items:center}
+  .pick.on .check{display:grid}
+  .row-list{display:flex;flex-direction:column;gap:11px;margin:12px 0}
+  .list-row{background:var(--card);border:1px solid #1f232e;border-radius:16px;overflow:hidden}
+  .list-row-main{display:flex;align-items:center;gap:13px;width:100%;background:none;border:none;
+    text-align:left;padding:13px 15px;min-height:74px}
+  .list-row-main .tile{width:52px;height:52px;flex:none;border-radius:12px;position:relative;
+    overflow:hidden;border:2.5px solid #4a4a52;background:#14161c;display:block}
+  .list-row-main .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .cost-1>.list-row-main .tile,.tile.cost-1{border-color:var(--cost1)}
+  .cost-2>.list-row-main .tile,.tile.cost-2{border-color:var(--cost2)}
+  .cost-3>.list-row-main .tile,.tile.cost-3{border-color:var(--cost3)}
+  .cost-4>.list-row-main .tile,.tile.cost-4{border-color:var(--cost4)}
+  .cost-5>.list-row-main .tile,.tile.cost-5{border-color:var(--cost5)}
+  .cost-7>.list-row-main .tile,.tile.cost-7{border-color:var(--yellow)}
+  .row-name{flex:1;min-width:0}
+  .row-name b{display:block;font-size:17px;font-weight:800;line-height:1.35;white-space:nowrap}
+  .row-name span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.5}
+  .row-side{flex:none;color:var(--muted);font-size:13px;text-align:right;line-height:1.5}
+  .row-side b{color:var(--text)}
+  .chev{flex:none;color:var(--faint);font-size:19px;transition:transform .2s}
+  .list-row.open .chev{transform:rotate(90deg)}
+  .row-detail{display:none;border-top:1px solid var(--line);padding:13px 15px 15px}
+  .list-row.open .row-detail{display:block}
+  .gear-stats{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:11px}
+  .gear-stats b{color:var(--text)}
+  .trio{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 13px}
+  .trio-item{display:flex;align-items:center;gap:8px;background:#14161c;border:1px solid #2c303d;
+    border-radius:11px;padding:6px 12px 6px 6px;font-size:13.5px;font-weight:700}
+  .trio-item img{width:32px;height:32px;border-radius:8px;border:1px solid #333845}
+  .gear-item{display:flex;align-items:center;gap:10px;background:#14161c;border:1px solid #262a36;
+    border-radius:11px;padding:6px 12px 6px 6px;margin-bottom:7px}
+  .gear-item .rank{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:900;background:#262a36;color:var(--muted)}
+  .gear-item.core .rank{background:var(--yellow);color:var(--yellow-d)}
+  .gear-item img{width:34px;height:34px;border-radius:8px;flex:none;border:1px solid #333845}
+  .gear-item .iname{font-weight:700;font-size:14px;line-height:1.3}
+  .gear-item .irecipe{color:var(--faint);font-size:11.5px;line-height:1.35}
+  .gear-tag{margin-left:auto;flex:none;font-size:11px;font-weight:900;border-radius:999px;
+    padding:1px 9px;line-height:1.7;border:1.5px solid}
+  .gear-tag.core{color:var(--yellow-d);background:var(--yellow);border-color:var(--yellow)}
+  .gear-tag.alt{color:var(--muted);border-color:#3a3f4e}
+  .ext-link{color:#a9c8ff;font-size:13.5px;font-weight:700;text-decoration:none}
+  .ext-link:hover{text-decoration:underline}
+
+  /* ---------- emblems ---------- */
+  .emblem-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px 9px;margin:14px 0}
+  .emblem-tile{background:var(--card);border:2px solid transparent;border-radius:16px;min-width:0;width:100%;
+    padding:13px 4px 11px;text-align:center;position:relative;min-height:104px}
+  .emblem-tile img{width:48px;height:48px;display:block;margin:0 auto 8px;padding:8px;border-radius:13px;background:radial-gradient(circle at 35% 30%,#343947,#1a1d26);border:1px solid #3a3f4e}
+  .emblem-tile span{display:block;font-size:12px;line-height:1.4;color:#e8eaf0;word-break:break-all}
+  .emblem-tile.on{border-color:var(--yellow);background:#221d10}
+  .emblem-tile.on span{color:var(--yellow);font-weight:800}
+  .emblem-tile .check{display:none;position:absolute;top:6px;right:6px;width:19px;height:19px;
+    border-radius:50%;background:var(--yellow);color:var(--yellow-d);font-size:11px;font-weight:900;
+    place-items:center}
+  .emblem-tile.on .check{display:grid}
+  .hex-ic{width:19px;height:19px;fill:#fff;vertical-align:-3px}
+  .mini-comp{display:flex;align-items:center;gap:11px;width:100%;background:#14161c;
+    border:1px solid #262a36;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-align:left}
+  .mini-comp .tier-pill{flex:none;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;
+    font-weight:900;font-size:13px;color:#241d12}
+  .tier-pill.t-S{background:var(--red)} .tier-pill.t-A{background:var(--orange)}
+  .tier-pill.t-B{background:var(--pale)} .tier-pill.t-C{background:var(--cream)}
+  .tier-pill.t-D{background:var(--grey)} .tier-pill.t-X{background:#b8a6ff}
+  .mini-comp .mc-name{flex:1;min-width:0}
+  .mini-comp .mc-name b{display:block;font-size:14.5px;line-height:1.35}
+  .mini-comp .mc-name span{display:block;color:var(--muted);font-size:12px;margin-top:1px;line-height:1.5}
+  .mini-comp .mc-avg{flex:none;text-align:right;color:var(--muted);font-size:12px;line-height:1.5}
+  .mini-comp .mc-avg b{display:block;color:var(--text);font-size:15px}
+  .bp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .row-name .bp-chips{display:flex}
+  .row-name .bp-chip{display:inline-block}
+  .bp-chip{background:#262a36;border-radius:7px;padding:2px 8px;font-size:11.5px;color:#d7dae1;font-weight:700}
+
+  /* ---------- academy / footer ---------- */
+  .back-btn{background:none;border:none;color:#a9c8ff;font-size:14.5px;font-weight:700;padding:8px 0}
+  .compare{background:var(--card);border-radius:16px;overflow:hidden;margin:12px 0 22px}
+  .compare-row{padding:12px 15px;border-top:1px solid var(--line)}
+  .compare-row:first-child{border-top:none}
+  .compare-row .side-name{font-weight:800;font-size:14.5px;line-height:1.45}
+  .compare-row .side-sub{color:var(--faint);font-size:12px;line-height:1.55;margin-top:2px}
+  .verdict{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;border:1.5px solid;
+    border-radius:999px;padding:1px 10px;line-height:1.7}
+  .verdict.same{color:#7ed957;border-color:#3c6b2a}
+  .verdict.consensus{color:var(--yellow);border-color:#6b5830}
+  .verdict.lower{color:#ff9a3d;border-color:#7a4a1c}
+  .verdict.higher{color:var(--teal);border-color:#1f6b62}
+  .verdict.situational{color:#cdbffa;border-color:#5e4a8c}
+  .acad-card{background:var(--card);border-radius:16px;padding:14px 15px;margin-bottom:11px}
+  .acad-card h4{margin:0;font-size:15.5px;line-height:1.45}
+  .acad-card h4 a{text-decoration:none}
+  .acad-en{color:var(--faint);font-size:11.5px;margin:2px 0 10px}
+  .acad-units{display:flex;flex-wrap:wrap;gap:8px 5px}
+  .acad-units .unit{width:calc((100% - 40px)/8)}
+  .acad-units .uname{font-size:10.5px}
+  footer{color:var(--faint);font-size:12px;line-height:1.8;padding:20px 18px 6px}
+  footer a{color:var(--muted)}
+
+  /* ---------- bottom nav ---------- */
+  .bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:80;
+    width:min(600px,100%);background:rgba(11,13,18,.97);border-top:1px solid #1c1f28;
+    display:grid;grid-template-columns:repeat(5,1fr);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottomnav button{background:none;border:none;color:#8b909c;font-size:12px;font-weight:500;
+    padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:var(--nav-h)}
+  .bottomnav svg{width:23px;height:23px;fill:currentColor}
+  .bottomnav button.active{color:var(--yellow);font-weight:800}
+  .toast{position:fixed;left:50%;z-index:99;
+    bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+    transform:translateX(-50%) translateY(14px);background:#262a36;border:1px solid var(--yellow);
+    color:var(--yellow);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:700;
+    opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  @media(max-width:420px){
+    .comp{padding:14px 13px 12px}
+    .comp-name h2{font-size:18px}
+    .guide-btn{padding:9px 15px}
+    .hexcell{width:42px;height:39px}
+    .brow.offset{margin-left:21px}
+    .hexcell .hu{font-size:9px}
+    .emblem-tile{min-height:96px;padding:11px 2px 9px}
+    .emblem-tile img{width:40px;height:40px}
+    .emblem-tile span{font-size:11px}
+    .row-side{display:none}
+    .row-side.keep{display:block}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <button class="round-btn" id="plusBtn" aria-label="挑我手上的棋子">＋</button>
+    <div class="app-title">
+      <b>TFT 牌組（36 套）</b>
+      <span>Set 19 · Patch 19.2 · OP.GG 白金以上</span>
+    </div>
+    <button class="round-btn dots" id="menuBtn" aria-label="更多選項" aria-expanded="false">•••</button>
+    <div class="menu" id="menu" hidden>
+      <a href="https://op.gg/zh-tw/tft/meta-trends/comps?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG 即時榜單<small>全球白金以上 · 近 72 小時</small></a>
+      <button id="menuAcademy">TFT Academy 對照<small>專家榜 19.2 × OP.GG 19.2</small></button>
+      <button id="menuSource">資料說明<small>來源、快照日期與徽章分級</small></button>
+    </div>
+  </header>
+
+  <!-- ===== 即時推薦 ===== -->
+  <section class="page" id="view-home">
+    <div class="home-meta"><b>Set 19 · Patch 19.2</b><span>12/17 08:48 更新</span></div>
+    <div class="home-head">
+      <h1>目前熱門牌組</h1>
+      <button class="hand-btn" id="handBtn">依手牌推薦 →</button>
+      <button class="yellow-btn" id="updateBtn">更新</button>
+    </div>
+    <p class="desc">數據來自 OP.GG 全球白金以上、近 72 小時對局（分析 827,431 個棋盤）；頭像下方就是該角色的推薦裝備，點「攻略」看站位、轉職徽章與裝備合成。</p>
+    <div class="seg" role="group" aria-label="排序方式">
+      <button data-sort="avg" class="active">平均名次排序</button>
+      <button data-sort="rank">OP Score 排序</button>
+    </div>
+    <p class="note">目前顯示白金以上數據（2026/12/17 08:48 快照）；OP.GG 未提供鑽石／翡翠分段，所以上方切換改為排序方式。卡片下方有 OP.GG 陣容規劃代碼，可複製後匯入遊戲內的隊伍規劃器。梯隊為 OP.GG 的 OP Score 分級 S／A／B／C／D。</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="homeSearch" type="search" placeholder="搜尋陣容、棋子或徽章…" aria-label="搜尋陣容">
+    </div>
+    <div class="chips" id="tierChips" role="group" aria-label="梯隊篩選">
+      <button class="chip active" data-tier="all">全部梯隊</button>
+      <button class="chip" data-tier="S">S 級</button>
+      <button class="chip" data-tier="A">A 級</button>
+      <button class="chip" data-tier="B">B 級</button>
+      <button class="chip" data-tier="C">C 級</button>
+      <button class="chip" data-tier="D">D 級</button>
+      <button class="chip" data-tier="core">必備徽章</button>
+    </div>
+    <div id="compList"></div>
+  </section>
+
+  <!-- ===== 我的棋子 ===== -->
+  <section class="page" id="view-mine" hidden>
+    <div class="seg" role="group" aria-label="我的棋子分頁">
+      <button data-mine="pick" class="active">挑棋子</button>
+      <button data-mine="gear">裝備排行</button>
+    </div>
+    <div id="mine-pick">
+      <div class="hand-card">
+        <h2>我手上的棋子（<span id="handCount">0</span>）</h2>
+        <p>在下方點選買到或備戰區的棋子，只會顯示「同時包含這些角色」的陣容。</p>
+        <div class="hand-picked" id="handPicked"></div>
+      </div>
+      <div id="handResults"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="pickSearch" type="search" placeholder="搜尋棋子中文名…" aria-label="搜尋棋子">
+      </div>
+      <div class="chips" id="pickCostChips" role="group" aria-label="費用篩選"></div>
+      <div id="pickGrid"></div>
+    </div>
+    <div id="mine-gear" hidden>
+      <p class="desc">點棋子看 OP.GG 推薦三件套與裝備排行（前 5 件，依 OP.GG 出裝順序；前 3 件為核心）。數據為 2026/12/17 08:48 OP.GG 全球白金以上、近 72 小時快照，角色頁標示 Patch 19.1c。</p>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="gearSearch" type="search" placeholder="搜尋棋子中文名…" aria-label="搜尋棋子裝備">
+      </div>
+      <div class="chips" id="gearCostChips" role="group" aria-label="費用篩選"></div>
+      <div class="row-list" id="gearList"></div>
+    </div>
+  </section>
+
+  <!-- ===== 海克斯 ===== -->
+  <section class="page" id="view-hex" hidden>
+    <h2 class="sec-title" style="font-size:22px;margin-top:6px">海克斯增幅</h2>
+    <p class="desc">依 OP.GG 陣容與轉職徽章需求整理：拿到增幅時，先看它能不能補上你陣容缺的徽章或節奏。下面六種徽章無法合成，只能靠海克斯增幅或奇遇取得，點一種看最適合的陣容。</p>
+    <div class="emblem-grid" id="hexEmblemGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+    <div id="hexResults"></div>
+    <h3 class="sec-title">必備徽章陣容</h3>
+    <p class="desc">這幾套的 OP.GG 推薦裝備已含轉職徽章，開局或增幅拿到對應徽章時優先考慮；沒有徽章時點開攻略看替代裝備。</p>
+    <div id="hexCoreList"></div>
+    <h3 class="sec-title">增幅方向怎麼選</h3>
+    <div class="row-list" id="hexGuide"></div>
+  </section>
+
+  <!-- ===== 徽章神器 ===== -->
+  <section class="page" id="view-emblem" hidden>
+    <div class="seg" role="group" aria-label="徽章神器分頁">
+      <button data-emb="effect">徽章效益</button>
+      <button data-emb="artifact">神器效益</button>
+      <button data-emb="start" class="active">徽章開局</button>
+    </div>
+    <div id="emb-effect" hidden>
+      <p class="desc">點徽章看各陣容持有它的平均名次排行，再點排行中的陣容直接看攻略。</p>
+      <div class="row-list" id="emblemEffectList"></div>
+    </div>
+    <div id="emb-artifact" hidden>
+      <p class="desc">神器無法合成，靠奇遇或增幅取得。點神器看哪些角色的 OP.GG 推薦裝備包含它，再點角色看完整裝備排行。</p>
+      <div class="row-list" id="artifactList"></div>
+    </div>
+    <div id="emb-start">
+      <h2 class="sec-title"><svg class="hex-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7l9-5.2z"/></svg>選開局徽章 <span class="count-pill" id="embStartCount">已選 0/3</span></h2>
+      <p class="desc">選你手上的徽章（最多 3 個，開局三徽章地圖直接選滿），下方即時給出最好的陣容前 5 名。</p>
+      <div class="emblem-grid" id="embStartGrid"></div>
+      <div id="embStartResults"><p class="note">先選徽章，這裡會顯示最適合的陣容。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 稜鏡特性 ===== -->
+  <section class="page" id="view-prism" hidden>
+    <h2 class="sec-title" style="font-size:22px;margin-top:6px">稜鏡特性</h2>
+    <p class="desc">羈絆跳到最高檔位通常需要一枚轉職徽章加上全員上陣。這裡依各陣容的徽章需求整理每個羈絆的跳檔門檻，點羈絆看能跳檔的陣容與平均名次。</p>
+    <div class="row-list" id="prismList"></div>
+  </section>
+
+  <!-- ===== Academy 對照 ===== -->
+  <section class="page" id="view-academy" hidden>
+    <button class="back-btn" id="academyBack">← 返回即時推薦</button>
+    <h2 class="sec-title" style="font-size:22px">TFT Academy 陣容榜對照</h2>
+    <p class="desc">TFT Academy 專家榜（Patch 19.2，2026/12/17 更新，56 套：S 級 2、A 級 8、B 級 24、C 級 13、X 級情境限定 9）與 OP.GG 數據榜（Patch 19.2，白金以上）放在一起看：哪裡是共識、哪裡看法不同。</p>
+    <h3 class="sec-title">雙榜對照：OP.GG 36 套 × Academy 評級</h3>
+    <div class="compare" id="compareTable"></div>
+    <h3 class="sec-title">TFT Academy 完整榜單（56 套）</h3>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="acadSearch" type="search" placeholder="搜尋 Academy 陣容…" aria-label="搜尋 Academy 陣容">
+    </div>
+    <div id="acadList"></div>
+  </section>
+
+  <footer id="sourceNote">
+    數據為 2026/12/17 08:48 自 <a href="https://op.gg/zh-tw/tft/meta-trends/comps?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG TFT 陣容頁</a>（Patch 19.2、全球、白金以上、近 3 天、分析 827,431 個棋盤）擷取的快照；「裝備排行」為同日 <a href="https://op.gg/zh-tw/tft/meta-trends/champion?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG 角色榜</a>快照（角色頁標示 Patch 19.1c）。轉職徽章分級依 19.2 羈絆檔位整理：「必備」為 OP.GG 推薦裝備已含徽章，「推薦」為一枚徽章可讓核心羈絆跳一檔，「可選」為無徽章也能成形；編舞者、重裝戰士、超流行、爵士樂、經紀人、True Damage 六種徽章無法合成，只能靠增幅或奇遇取得。Academy 對照為 <a href="https://tftacademy.com/tierlist/comps" target="_blank" rel="noopener">TFT Academy</a> Patch 19.2 專家榜快照（2026/12/17 更新，56 套）。<br>
+    本站為玩家自製整理頁，與 Riot Games、OP.GG 及 TFT Academy 無隸屬關係；英雄與裝備名稱、角色頭像及裝備圖示為 Riot Games 官方遊戲圖像，版權屬 Riot Games 所有。
+  </footer>
+</div>
+
+<nav class="bottomnav" aria-label="主要分頁">
+  <button data-tab="home" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s1 3.2-1.6 6C8.7 9.8 7 11.4 7 14a5 5 0 0 0 10 0c0-1.7-.8-3-1.7-4.3-.3 1-.9 1.8-1.8 2.3.4-3.2-.3-7-1.5-10z"/></svg>即時推薦</button>
+  <button data-tab="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm7 0a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zM2 20c.6-3.2 3.2-5 6.5-5S14.4 16.8 15 20H2zm13.6.2c-.2-1.9-1-3.4-2.3-4.5 1-.5 2.2-.7 3.4-.5 2.7.4 4.7 2.1 5.3 5h-6.4z"/></svg>我的棋子</button>
+  <button data-tab="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.6 5.3L22 12l-5.6 1.7L19 19l-5.3-2.6L12 22l-1.7-5.6L5 19l2.6-5.3L2 12l5.6-1.7L5 5l5.3 2.6L12 2z"/></svg>海克斯</button>
+  <button data-tab="emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7l9-5.2z"/></svg>徽章神器</button>
+  <button data-tab="prism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 20H2L12 2zm0 5.2L6.4 17h11.2L12 7.2z"/></svg>稜鏡特性</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var ZH = {
+  "Ashe":"艾希","Annie":"安妮","Lulu":"露璐","Taric":"塔里克","Yorick":"約瑞科","Zac":"札克",
+  "Syndra":"星朵拉","Ziggs":"希格斯","Jax":"賈克斯","Seraphine":"瑟菈紛","Nasus":"納瑟斯",
+  "Kennen":"凱能","Vi":"菲艾","Leona":"雷歐娜","K'Sante":"卡桑帝","Lillia":"莉莉亞",
+  "Qiyana":"姬亞娜","Evelynn":"伊芙琳","Gragas":"古拉格斯","Ekko":"艾克","Graves":"葛雷夫",
+  "Draven":"達瑞文","Braum":"布郎姆","Kai'Sa":"凱莎","Illaoi":"伊羅旖","Vayne":"汎",
+  "Swain":"斯溫","Olaf":"歐拉夫","Viego":"維爾戈","Amumu":"阿姆姆","Briar":"布蕾爾",
+  "Yasuo":"犽宿","Yone":"犽凝","Camille":"卡蜜兒","Kayn":"慨影","Ahri":"阿璃","Yuumi":"悠咪",
+  "Garen":"蓋倫","Smeech":"斯米奇","Galio":"加里歐","Lucian":"路西恩","Twisted Fate":"逆命",
+  "Gnar":"吶兒","Kayle":"凱爾","Mel":"梅爾","Locke":"洛克","Bard":"巴德","Alune":"亞盧妮",
+  "Malzahar":"馬爾札哈","Lux":"拉克絲","Neeko":"妮可","Thresh":"瑟雷西","Jhin":"燼",
+  "Vladimir":"弗拉迪米爾","Jinx":"吉茵珂絲","Shyvana":"希瓦娜","Xayah":"剎雅","Wukong":"悟空",
+  "Lee Sin":"李星","Janna":"珍娜","Dr. Mundo":"蒙多醫生","Miss Fortune":"好運姐","Senna":"姍娜",
+  "Akali":"阿卡莉","Kobuko":"柯布柯","Teemo":"提摩","Tristana":"崔絲塔娜","Aurora":"歐羅拉",
+  "Alistar":"亞歷斯塔","Pyke":"派克","Renata Glasc":"睿娜妲","Karthus":"卡爾瑟斯","Rell":"銳兒",
+  "Aphelios":"亞菲利歐","Ezreal":"伊澤瑞爾","Sett":"賽特","Samira":"煞蜜拉","Taliyah":"塔莉雅",
+  "Mordekaiser":"魔鬥凱薩","Nidalee":"奈德麗",
+  /* champions that appear in the TFT Academy list */
+  "Elise":"伊莉絲","Katarina":"卡特蓮娜","Varus":"法洛士","Zoe":"柔依","Renekton":"雷尼克頓",
+  "Tibbers":"泰貝爾","Gwen":"關","Nunu":"努努和威朗普","Zeri":"婕莉","Rakan":"銳空","Sona":"索娜"
+};
+/* Set 19 shop cost per champion (in-game border colours: 1 grey / 2 green / 3 blue / 4 purple / 5 gold; Smeech is the 7-cost unlock) */
+var COST = {};
+[["Gnar","Kayn","Kennen","Kobuko","Lillia","Neeko","Olaf","Sett","Taric","Ziggs"],
+ ["Annie","Ashe","Camille","Ezreal","Gragas","Illaoi","Jax","Karthus","Lucian","Lulu","Lux","Nasus","Qiyana","Renata Glasc","Samira","Seraphine","Tristana"],
+ ["Amumu","Bard","Braum","Briar","Draven","Ekko","Evelynn","Galio","K'Sante","Kai'Sa","Malzahar","Senna","Swain","Syndra","Viego"],
+ ["Ahri","Alistar","Alune","Aurora","Garen","Graves","Jhin","Jinx","Kayle","Leona","Locke","Mel","Shyvana","Thresh","Vayne","Wukong","Xayah","Yasuo","Yone","Yorick","Yuumi","Zac"],
+ ["Akali","Aphelios","Dr. Mundo","Janna","Lee Sin","Miss Fortune","Mordekaiser","Pyke","Rell","Taliyah","Teemo","Twisted Fate","Vi","Vladimir"]
+].forEach(function(names,i){ names.forEach(function(n){ COST[n]=i+1; }); });
+COST["Smeech"]=7;
+Object.assign(COST,{Elise:1,Katarina:1,Varus:1,Zoe:1,Renekton:2,Tibbers:3,
+  Gwen:5,Nunu:5,Zeri:5,Nidalee:5,Rakan:7,Sona:7});
+function costOf(name){ return COST[name]||1; }
+function zhName(name){ return ZH[name]||name; }
+var FRONT = {};
+["Taric","Yorick","Zac","Nasus","Vi","Leona","K'Sante","Kennen","Gragas","Graves","Braum",
+ "Illaoi","Swain","Olaf","Amumu","Briar","Yasuo","Yone","Camille","Garen","Galio","Gnar",
+ "Locke","Smeech","Alistar","Pyke","Rell","Sett","Wukong","Lee Sin","Dr. Mundo","Shyvana",
+ "Kobuko","Ekko","Jax","Viego","Kayn","Akali","Qiyana","Evelynn","Mordekaiser","Neeko",
+ "Nidalee","Gwen","Renekton","Tibbers","Nunu"]
+ .forEach(function(n){ FRONT[n]=true; });
+
+
+/* official Riot champion portraits (Data Dragon / game assets), saved under assets/champions/ */
+var CHAMP_FILE = {
+  "K'Sante":"KSante","Kai'Sa":"Kaisa","Dr. Mundo":"DrMundo","Miss Fortune":"MissFortune",
+  "Twisted Fate":"TwistedFate","Lee Sin":"LeeSin","Renata Glasc":"Renata","Wukong":"MonkeyKing"
+};
+
+/* ===== 公開圖片來源（GitHub Pages 版）：圖片改為絕對網址，不再依賴本地 assets/ =====
+   角色頭像：Riot Data Dragon 16.24.1（一般角色），Community Dragon（Baron Nashor / Tibbers /
+   Kobuko / Alune），tft.ninja Set 19（Smeech）。
+   裝備：Data Dragon 16.24.1（一般裝備），Community Dragon TFT 物品圖（TFT 專屬裝備），
+   tft.tools Set 19（6 個轉職徽章、古風雙卷軸）。
+   徽章/特性圖：tft.ninja Set 19（SVG）。
+   以下三個對照表的所有網址都已用 curl 驗證回 200 且為圖片。 */
+var CHAMP_IMG = {
+  "Ahri":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png",
+  "Akali":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akali.png",
+  "Alistar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Alistar.png",
+  "Alune":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_alune/tft18_alune_square.png",
+  "Amumu":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Amumu.png",
+  "Annie":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Annie.png",
+  "Aphelios":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png",
+  "Ashe":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+  "Aurora":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aurora.png",
+  "Bard":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Bard.png",
+  "Baron Nashor":"https://raw.communitydragon.org/latest/game/assets/characters/tft16_baronnashor/hud/tft16_baronnashor_square.png",
+  "Braum":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Braum.png",
+  "Briar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Briar.png",
+  "Camille":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+  "Dr. Mundo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+  "Draven":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Draven.png",
+  "Ekko":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ekko.png",
+  "Elise":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Elise.png",
+  "Evelynn":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Evelynn.png",
+  "Ezreal":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ezreal.png",
+  "Galio":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Galio.png",
+  "Garen":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Garen.png",
+  "Gnar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gnar.png",
+  "Gragas":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gragas.png",
+  "Graves":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Graves.png",
+  "Gwen":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gwen.png",
+  "Illaoi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Illaoi.png",
+  "Janna":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Janna.png",
+  "Jax":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jax.png",
+  "Jhin":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jhin.png",
+  "Jinx":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png",
+  "K'Sante":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KSante.png",
+  "Kai'Sa":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+  "Karthus":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karthus.png",
+  "Katarina":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Katarina.png",
+  "Kayle":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayle.png",
+  "Kayn":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayn.png",
+  "Kennen":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kennen.png",
+  "Kobuko":"https://raw.communitydragon.org/latest/game/assets/characters/tft15_kobuko/hud/tft15_kobuko_square.png",
+  "Lee Sin":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+  "Leona":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leona.png",
+  "Lillia":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lillia.png",
+  "Locke":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Locke.png",
+  "Lucian":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lucian.png",
+  "Lulu":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lulu.png",
+  "Lux":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lux.png",
+  "Malzahar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malzahar.png",
+  "Mel":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mel.png",
+  "Miss Fortune":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MissFortune.png",
+  "Mordekaiser":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mordekaiser.png",
+  "Nasus":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nasus.png",
+  "Neeko":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Neeko.png",
+  "Nidalee":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nidalee.png",
+  "Nunu":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nunu.png",
+  "Olaf":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Olaf.png",
+  "Pyke":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pyke.png",
+  "Qiyana":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Qiyana.png",
+  "Rakan":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rakan.png",
+  "Rell":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rell.png",
+  "Renata Glasc":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renata.png",
+  "Renekton":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renekton.png",
+  "Samira":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Samira.png",
+  "Senna":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Senna.png",
+  "Seraphine":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png",
+  "Sett":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sett.png",
+  "Shyvana":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shyvana.png",
+  "Smeech":"https://tft.ninja/img/sets/19/champions/smeech.webp",
+  "Sona":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sona.png",
+  "Swain":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png",
+  "Syndra":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Syndra.png",
+  "Taliyah":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taliyah.png",
+  "Taric":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taric.png",
+  "Teemo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
+  "Thresh":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
+  "Tibbers":"https://raw.communitydragon.org/latest/game/assets/characters/tft16_annietibbers/hud/tft16_annietibbers_square.png",
+  "Tristana":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+  "Twisted Fate":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TwistedFate.png",
+  "Varus":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Varus.png",
+  "Vayne":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vayne.png",
+  "Vi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vi.png",
+  "Viego":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viego.png",
+  "Vladimir":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vladimir.png",
+  "Wukong":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MonkeyKing.png",
+  "Xayah":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xayah.png",
+  "Yasuo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png",
+  "Yone":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yone.png",
+  "Yorick":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yorick.png",
+  "Yunara":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yunara.png",
+  "Yuumi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yuumi.png",
+  "Zac":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zac.png",
+  "Zeri":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zeri.png",
+  "Ziggs":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ziggs.png",
+  "Zoe":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zoe.png"
+};
+var STEM_IMG = {
+  "Ahri":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png",
+  "AkaliKDA":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akali.png",
+  "AkaliTrueDamage":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akali.png",
+  "Alistar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Alistar.png",
+  "Alune":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_alune/tft18_alune_square.png",
+  "Amumu":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Amumu.png",
+  "Annie":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Annie.png",
+  "Aphelios":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png",
+  "Ashe":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+  "Aurora":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aurora.png",
+  "Bard":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Bard.png",
+  "BaronNashor":"https://raw.communitydragon.org/latest/game/assets/characters/tft16_baronnashor/hud/tft16_baronnashor_square.png",
+  "Braum":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Braum.png",
+  "Briar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Briar.png",
+  "Camille":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+  "DrMundo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+  "Draven":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Draven.png",
+  "Ekko":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ekko.png",
+  "Elise":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Elise.png",
+  "Evelynn":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Evelynn.png",
+  "Ezreal":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ezreal.png",
+  "Galio":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Galio.png",
+  "Garen":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Garen.png",
+  "Gnar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gnar.png",
+  "Gragas":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gragas.png",
+  "Graves":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Graves.png",
+  "Gwen":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gwen.png",
+  "Illaoi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Illaoi.png",
+  "Janna":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Janna.png",
+  "Jax":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jax.png",
+  "Jhin":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jhin.png",
+  "Jinx":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png",
+  "KSante":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KSante.png",
+  "Kaisa":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+  "Karthus":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karthus.png",
+  "Katarina":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Katarina.png",
+  "Kayle":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayle.png",
+  "Kayn":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayn.png",
+  "Kennen":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kennen.png",
+  "Kobuko":"https://raw.communitydragon.org/latest/game/assets/characters/tft15_kobuko/hud/tft15_kobuko_square.png",
+  "LeeSin":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+  "Leona":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leona.png",
+  "Lillia":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lillia.png",
+  "Locke":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Locke.png",
+  "Lucian":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lucian.png",
+  "Lulu":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lulu.png",
+  "Lux":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lux.png",
+  "Malzahar":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malzahar.png",
+  "Mel":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mel.png",
+  "MissFortune":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MissFortune.png",
+  "MonkeyKing":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MonkeyKing.png",
+  "Mordekaiser":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mordekaiser.png",
+  "Nasus":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nasus.png",
+  "Neeko":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Neeko.png",
+  "Nidalee":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nidalee.png",
+  "Nunu":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nunu.png",
+  "Olaf":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Olaf.png",
+  "Pyke":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pyke.png",
+  "Qiyana":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Qiyana.png",
+  "Rakan":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rakan.png",
+  "Rell":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rell.png",
+  "Renata":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renata.png",
+  "Renekton":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renekton.png",
+  "Samira":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Samira.png",
+  "Senna":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Senna.png",
+  "Seraphine":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png",
+  "Sett":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sett.png",
+  "Shyvana":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shyvana.png",
+  "Smeech":"https://tft.ninja/img/sets/19/champions/smeech.webp",
+  "Sona":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sona.png",
+  "Swain":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png",
+  "Syndra":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Syndra.png",
+  "Taliyah":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taliyah.png",
+  "Taric":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taric.png",
+  "Teemo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
+  "Thresh":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
+  "Tibbers":"https://raw.communitydragon.org/latest/game/assets/characters/tft16_annietibbers/hud/tft16_annietibbers_square.png",
+  "Tristana":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+  "TwistedFate":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TwistedFate.png",
+  "Varus":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Varus.png",
+  "Vayne":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vayne.png",
+  "Vi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vi.png",
+  "Viego":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viego.png",
+  "Vladimir":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vladimir.png",
+  "Xayah":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xayah.png",
+  "Yasuo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png",
+  "Yone":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yone.png",
+  "Yorick":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yorick.png",
+  "Yunara":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yunara.png",
+  "Yuumi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yuumi.png",
+  "Zac":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zac.png",
+  "Zeri":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zeri.png",
+  "Ziggs":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ziggs.png",
+  "Zoe":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zoe.png"
+};
+var ITEM_IMG = {
+  "adaptive":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/228004.png",
+  "archangel":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3003.png",
+  "bfsword":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1038.png",
+  "blue":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bluebuff.png",
+  "bramble":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3076.png",
+  "bt":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3072.png",
+  "chalice":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_chalice.png",
+  "crownguard":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png",
+  "dawncore":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6621.png",
+  "db":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/228003.png",
+  "dcap":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3089.png",
+  "dclaw":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_dragonsclaw.png",
+  "emblem-beachpop":"https://ap.tft.tools/img/items_s14/da_oceansong19_emblem.jpg?w=36",
+  "emblem-hitmaker":"https://ap.tft.tools/img/items_s14/da_hitmaker19_emblem.jpg?w=36",
+  "emblem-illbeats":"https://ap.tft.tools/img/items_s14/da_illbeats19_emblem.jpg?w=36",
+  "emblem-kda":"https://ap.tft.tools/img/items_s14/da_kda19_emblem.jpg?w=36",
+  "emblem-prodigy":"https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_prodigy.png",
+  "emblem-rock":"https://ap.tft.tools/img/items_s14/da_demonvision19_emblem.jpg?w=36",
+  "emblem-swiftstriker":"https://ap.tft.tools/img/items_s14/da_swiftstriker19_emblem.jpg?w=36",
+  "eon":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3814.png",
+  "evenshroud":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3001.png",
+  "flail":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png",
+  "gargoyle":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3193.png",
+  "goldcollector":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6676.png",
+  "gs":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_madredsbloodrazor.png",
+  "guinsoo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3124.png",
+  "gunblade":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3146.png",
+  "hoj":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png",
+  "ie":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+  "ionic":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/773178.png",
+  "jg":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png",
+  "kraken":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_krakenslayer.png",
+  "lw":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3035.png",
+  "morello":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3165.png",
+  "nashor":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3115.png",
+  "protector":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png",
+  "qss":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
+  "recurvebow":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1043.png",
+  "redbuff":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rapidfirecannon.png",
+  "scrollbeast":"https://ap.tft.tools/img/items_s14/da_heavenscale19_dangerousitem.jpg?w=36",
+  "scrollheaven":"https://ap.tft.tools/img/items_s14/da_heavenscale19_heavenlyprayer.jpg?w=36",
+  "shojin":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3161.png",
+  "spiritvisage":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3065.png",
+  "steadfast":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_nightharvester.png",
+  "sterak":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3053.png",
+  "sunfire":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/773068.png",
+  "tacticianscrown":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_forceofnature.png",
+  "thief":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png",
+  "titan":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png",
+  "voidstaff":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3135.png",
+  "warmog":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3083.png",
+  "zekes":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_zekesherald.png"
+};
+var TRAIT_IMG = {
+  "arcanist":"https://tft.ninja/img/sets/19/traits/arcanist.svg",
+  "beach-pop":"https://tft.ninja/img/sets/19/traits/beach-pop.svg",
+  "bodyguard":"https://tft.ninja/img/sets/19/traits/bodyguard.svg",
+  "choreographer":"https://tft.ninja/img/sets/19/traits/choreographer.svg",
+  "classical":"https://tft.ninja/img/sets/19/traits/classical.svg",
+  "frontman":"https://tft.ninja/img/sets/19/traits/frontman.svg",
+  "heartsteel":"https://tft.ninja/img/sets/19/traits/heartsteel.svg",
+  "hitmaker":"https://tft.ninja/img/sets/19/traits/hitmaker.svg",
+  "hyperpop":"https://tft.ninja/img/sets/19/traits/hyperpop.svg",
+  "illbeats":"https://tft.ninja/img/sets/19/traits/illbeats.svg",
+  "ionic-spark":"https://tft.ninja/img/sets/19/traits/ionic-spark.svg",
+  "jazz":"https://tft.ninja/img/sets/19/traits/jazz.svg",
+  "juggernaut":"https://tft.ninja/img/sets/19/traits/juggernaut.svg",
+  "k-da":"https://tft.ninja/img/sets/19/traits/k-da.svg",
+  "manager":"https://tft.ninja/img/sets/19/traits/manager.svg",
+  "pentakill":"https://tft.ninja/img/sets/19/traits/pentakill.svg",
+  "prodigy":"https://tft.ninja/img/sets/19/traits/prodigy.svg",
+  "renegade":"https://tft.ninja/img/sets/19/traits/renegade.svg",
+  "rock":"https://tft.ninja/img/sets/19/traits/rock.svg",
+  "slayer":"https://tft.ninja/img/sets/19/traits/slayer.svg",
+  "swiftstriker":"https://tft.ninja/img/sets/19/traits/swiftstriker.svg",
+  "true-damage":"https://tft.ninja/img/sets/19/traits/true-damage.svg"
+};
+function champImgByName(name){
+  var n = String(name).replace(/\\u0026/g, "&").replace(/ \(.*\)$/, "").replace("Nunu & Willump", "Nunu");
+  return CHAMP_IMG[n] || (CHAMP_FILE[n] && CHAMP_IMG[CHAMP_FILE[n]]) || CHAMP_IMG[CHAMP_FILE[name]] || null;
+}
+function champImgByStem(stem){ return STEM_IMG[stem] || null; }
+function iconSrc(name){ return champImgByName(name) || "assets/champions/"+(CHAMP_FILE[name]||name)+".png"; }
+function tileImg(name){
+  return '<img src="'+iconSrc(name)+'" alt="'+esc(zhName(name))+'" loading="lazy" decoding="async">';
+}
+
+/* name, zh name, OP Score tier, OP Score rank, style, difficulty, avgPlace, pickRate (per lobby),
+   winRate, top4Rate, games, units, target stars, item holders [unit index, role, items], Academy guide slug, OP.GG team planner code */
+var COMPS = [
+ ["Juggernaut Ashe", "重裝戰士艾希", "S", 6, "Lvl 6", "Easy", 4.07, 0.2734, 10.91, 59.49, 28274, ["Ashe", "Annie", "Lulu", "Taric", "Zac", "Syndra", "Ziggs", "Yorick"], [3, 3, 3, 3, 1, 2, 2, 1], [[0, "carry", ["ie", "lw", "db"]], [1, "tank", ["gargoyle", "crownguard", "spiritvisage"]], [2, "sub", ["shojin", "archangel", "blue"]], [3, "tank", ["warmog", "gargoyle", "spiritvisage"]]], "set-19-ashe-lulu", "024304443f23f041642e44243f000000TFTSet19"],
+ ["Choreographer Mordekaiser/Mel", "編舞者魔鬥凱薩/梅爾", "S", 3, "Fast 9", "Hard", 4.14, 0.2094, 15.08, 56.14, 21662, ["Mordekaiser", "Mel", "Yorick", "Garen", "Nidalee", "Rell", "Viego", "Karthus", "Olaf"], [2, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "eon", "bt"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["sterak", "gargoyle", "spiritvisage"]]], "set-19-chordekaiser", "0244740b43941943f40144b41d422000TFTSet19"],
+ ["Renegade Qiyana", "叛徒姬亞娜", "S", 4, "Lvl 6", "Easy", 4.19, 0.3451, 13.67, 56.44, 35696, ["Qiyana", "Gragas", "Evelynn", "Graves", "Ekko", "K'Sante", "Kennen"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["hoj", "eon", "db"]], [1, "tank", ["gargoyle", "evenshroud", "sunfire"]], [2, "sub", ["dcap", "nashor", "jg"]], [3, "sub", ["hoj", "sterak", "bt"]]], "set-19-samira-qiyana", "0240f4214033fe3fc411449000000000TFTSet19"],
+ ["Bodyguard Jax", "保鑣賈克斯", "S", 1, "Lvl 6", "Easy", 4.24, 0.513, 19.23, 54.22, 53063, ["Jax", "Seraphine", "Nasus", "Lillia", "Kennen", "Leona", "K'Sante", "Vi"], [3, 3, 3, 3, 3, 1, 2, 1], [[0, "carry", ["titan", "shojin", "bt"]], [1, "sub", ["morello", "voidstaff", "shojin"]], [2, "tank", ["spiritvisage", "warmog", "crownguard"]]], "set-19-jaxdd", "0241340f40742744a411412438000000TFTSet19"],
+ ["Illbeats Draven", "IllBeats達瑞文", "S", 2, "Lvl 7", "Medium", 4.27, 0.3195, 16.86, 53.19, 33048, ["Draven", "Kai'Sa", "Braum", "Swain", "Vayne", "Illaoi", "Olaf"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "flail"]], [1, "sub", ["guinsoo", "kraken", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "sunfire"]]], "set-19-draven-kaisa", "024474053fa40a3f642d437000000000TFTSet19"],
+ ["Slayer Viego", "殺戮者維爾戈", "A", 13, "Lvl 7", "Medium", 4.28, 0.1306, 12.61, 53.31, 13509, ["Viego", "Briar", "Amumu", "Yasuo", "Yone", "Camille", "Kayn"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "hoj", "eon"]], [1, "sub", ["titan", "sterak", "bt"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "sub", ["hoj", "ie", "bt"]]], "set-19-slayer-viego", "0240e3f84393f73ef43d43e000000000TFTSet19"],
+ ["Juggernaut Vayne", "重裝戰士汎", "A", 12, "Fast 8", "Medium", 4.34, 0.5657, 10.29, 54.35, 58511, ["Vayne", "Graves", "Zac", "Pyke", "Twisted Fate", "Yorick", "Gnar", "Olaf", "Taric"], [2, 2, 2, 1, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "kraken", "lw"]], [1, "sub", ["sterak", "hoj", "flail"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "hoj", "sterak"]]], "set-19-vayne-graves", "0240244743043744944243f420435000TFTSet19"],
+ ["Prodigy Malzahar", "不世之才馬爾札哈", "A", 11, "Lvl 7", "Medium", 4.35, 0.1514, 13.66, 52.24, 15663, ["Malzahar", "Amumu", "Alune", "Ekko", "Braum", "Lux", "Neeko"], [3, 3, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "flail", "dcap"]], [1, "tank", ["gargoyle", "spiritvisage", "emblem-prodigy"]], [2, "sub", ["morello", "shojin", "voidstaff"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-malzahar-prodigy", "0241c4174183ef3fc3f63ee000000000TFTSet19"],
+ ["Swiftstriker Kayle", "迅捷先鋒凱爾", "B", 19, "Fast 8", "Medium", 4.38, 0.423, 7.51, 53.78, 43747, ["Kayle", "Yorick", "Locke", "Galio", "Bard", "Swain", "Olaf", "Mel", "Rell"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["jg", "guinsoo", "flail"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["thief"]], [7, "sub", ["voidstaff", "shojin", "morello"]]], "set-19-jazz-pentakill", "024474003f442d40d43f414419422000TFTSet19"],
+ ["Choreographer Ahri", "編舞者阿璃", "A", 9, "Fast 8", "Medium", 4.4, 0.3595, 13.12, 51.87, 37178, ["Ahri", "Garen", "Alune", "Dr. Mundo", "Nidalee", "Leona", "Yone", "Malzahar", "K'Sante"], [2, 2, 2, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["sterak", "gargoyle", "crownguard"]], [2, "sub", ["morello", "voidstaff", "shojin"]], [3, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-ahri-alune", "024184113e94013ee41243e3fb41d000TFTSet19"],
+ ["Ionic Spark Jinx", "IonicSpark吉茵珂絲", "A", 10, "Fast 8", "Medium", 4.4, 0.3625, 13.06, 50.76, 37495, ["Jinx", "Shyvana", "Gwen", "Miss Fortune", "Leona", "Tibbers", "Annie", "Aurora", "Elise"], [2, 2, 1, 1, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "hoj", "morello"]]], "set-19-ionic-spark", "023fd3f04334094294123f340441a000TFTSet19"],
+ ["Beach Pop Taliyah/Graves", "海灘流行樂塔莉雅/葛雷夫", "B", 18, "Fast 9", "Medium", 4.43, 0.1122, 11.12, 51.5, 11603, ["Taliyah", "Graves", "Zac", "Yuumi", "Pyke", "Syndra", "Renekton", "Illaoi", "Taric"], [1, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "dcap"]], [1, "sub", ["sterak", "hoj", "eon"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "sub", ["emblem-beachpop", "voidstaff", "morello"]]], "set-19-beach-rock", "0243042440542e44944244142f420000TFTSet19"],
+ ["Classical Jhin", "古典樂燼", "A", 14, "Fast 8", "Medium", 4.44, 0.5653, 10.66, 51.42, 58468, ["Jhin", "Thresh", "Vladimir", "Mel", "Galio", "K'Sante", "Nasus", "Lucian", "Rell"], [2, 2, 1, 2, 2, 2, 2, 2, 1], [[0, "carry", ["ie", "lw", "db"]], [1, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [2, "sub", ["morello", "blue", "adaptive"]], [3, "sub", ["morello", "voidstaff", "shojin"]]], "set-19-jhin-flex", "0244a41540041140843241943a422000TFTSet19"],
+ ["Bodyguard Ahri", "保鑣阿璃", "A", 8, "Fast 8", "Medium", 4.45, 0.2698, 14.35, 50.59, 27903, ["Ahri", "Yuumi", "Garen", "Leona", "Galio", "K'Sante", "Lucian", "Illaoi", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["jg", "shojin", "flail"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "sterak", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]], [8, "sup", ["emblem-hitmaker"]]], "set-19-ahri-yuumi", "024154054004113e944140141242a000TFTSet19"],
+ ["Arcanist Bard", "奧術大師巴德", "B", 25, "Lvl 7", "Medium", 4.47, 0.0373, 10.45, 50.89, 3857, ["Bard", "Amumu", "Mel", "Galio", "Swain", "K'Sante", "Jax"], [3, 3, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [2, "sub", ["voidstaff", "morello", "shojin"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-sad-sax", "024073f43ef40042d411419000000000TFTSet19"],
+ ["Prodigy Malzahar", "不世之才馬爾札哈（雙核）", "B", 17, "Lvl 7", "Medium", 4.48, 0.0152, 14.46, 50.48, 1577, ["Malzahar", "Malzahar", "Amumu", "Amumu", "Alune", "Ekko", "Lux", "Braum", "Neeko"], [3, 2, 3, 2, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "flail", "dcap"]], [2, "tank", ["gargoyle", "spiritvisage", "emblem-prodigy"]], [4, "sub", ["morello", "shojin", "voidstaff"]], [5, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-malzahar-prodigy", "0241c4174184183ef3ef3fc3f63ee000TFTSet19"],
+ ["Trickshot Draven/Kai'Sa", "炫技射手達瑞文/凱莎", "B", 16, "Lvl 7", "Medium", 4.49, 0.0502, 14.63, 49.05, 5187, ["Draven", "Kai'Sa", "Braum", "Yorick", "Gragas", "Gnar", "Olaf"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "sub", ["guinsoo", "kraken", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-draven-kaisa", "024024474033fa40a3f643f000000000TFTSet19"],
+ ["Juggernaut Yuumi", "重裝戰士悠咪", "B", 23, "Fast 8", "Medium", 4.51, 0.015, 11.95, 50.06, 1548, ["Yuumi", "Zac", "Taliyah", "Yorick", "Vi", "Mel", "Braum", "Annie", "Taric"], [2, 2, 1, 2, 1, 2, 2, 2, 2], [[0, "carry", ["jg", "archangel", "shojin"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["shojin", "jg", "voidstaff"]], [3, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-ap-juggs-yuumi", "024303f03f644144243f41942f438000TFTSet19"],
+ ["Arcanist Jinx", "奧術大師吉茵珂絲", "B", 24, "Fast 8", "Medium", 4.52, 0.222, 8.53, 50.11, 22958, ["Jinx", "Shyvana", "Yuumi", "Mel", "Galio", "Braum", "Lucian", "Annie", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "shojin", "blue"]], [3, "sub", ["morello", "voidstaff", "shojin"]]], "set-19-ionic-spazz", "024153f04003f640942944141942a000TFTSet19"],
+ ["Hyperpop Seraphine", "超流行瑟菈紛", "S", 5, "Lvl 5", "Easy", 4.54, 0.2809, 16.77, 48.16, 29052, ["Seraphine", "Ziggs", "Kobuko", "Teemo", "Lulu", "Tristana", "Garen", "Swain"], [3, 3, 3, 1, 3, 3, 2, 2], [[0, "carry", ["voidstaff", "shojin", "morello"]], [1, "sub", ["guinsoo", "jg", "flail"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["jg", "shojin", "flail"]]], "set-19-hyperpop-reroll", "0244441042741643442d401431000000TFTSet19"],
+ ["Gu Feng Xayah", "古風剎雅", "A", 7, "Fast 8", "Hard", 4.58, 0.2424, 16.42, 46.72, 25073, ["Xayah", "Wukong", "Janna", "Lee Sin", "Dr. Mundo", "Miss Fortune", "Leona", "Alune", "K'Sante"], [2, 2, 1, 1, 1, 1, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["morello", "shojin", "blue"]], [3, "sub", ["bt", "sterak", "eon"]]], "set-19-gu-feng", "0241143c43b4123ee40644f3fb41a000TFTSet19"],
+ ["Arcanist Aurora", "奧術大師歐羅拉", "B", 22, "Fast 8", "Medium", 4.63, 0.2342, 9.84, 48.89, 24226, ["Aurora", "Alistar", "Pyke", "Locke", "Mel", "Galio", "Bard", "Swain"], [2, 2, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["protector", "gargoyle", "spiritvisage"]], [2, "sub", ["eon", "bt", "sterak"]], [3, "sub", ["thief"]]], "set-19-backstage-access", "024003f442d3f33ed414419420000000TFTSet19"],
+ ["Pentakill Kayle", "殺五社凱爾", "C", 29, "Fast 8", "Medium", 4.72, 0.1533, 8.58, 45.2, 15857, ["Kayle", "Yorick", "Mordekaiser", "Locke", "Viego", "Swain", "Karthus", "Gnar", "Olaf"], [2, 2, 1, 2, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "jg", "voidstaff"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["guinsoo", "eon", "bt"]], [3, "sub", ["hoj", "jg", "eon"]]], "set-19-pentakayle", "0240244740b43942d40d43f41444b000TFTSet19"],
+ ["K/DA Seraphine", "K/DA瑟菈紛", "B", 21, "Lvl 5", "Easy", 4.8, 0.1283, 13.34, 44.38, 13275, ["Seraphine", "Neeko", "Gragas", "Evelynn", "Lillia", "Leona", "Ekko"], [3, 3, 3, 2, 3, 1, 2], [[0, "carry", ["voidstaff", "morello", "emblem-kda"]], [1, "sub", ["jg", "shojin", "flail"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "sub", ["jg", "flail", "dcap"]]], "set-19-kda-reroll", "0241c4134274033fe3fc412000000000TFTSet19"],
+ ["True Damage Senna", "TrueDamage姍娜", "C", 28, "Lvl 7", "Medium", 4.83, 0.0881, 11.49, 43.47, 9107, ["Senna", "Amumu", "Akali", "Yasuo", "Ekko", "Yone", "Kennen", "Xayah"], [3, 3, 1, 2, 3, 2, 2, 2], [[0, "carry", ["shojin", "ie", "blue"]], [1, "tank", ["gargoyle", "crownguard", "spiritvisage"]], [2, "sub", ["jg", "eon", "hoj"]], [3, "sub", ["sterak", "hoj", "bt"]]], "set-19-sad-senna", "0240f4263ef3fc43d43e43c3ea000000TFTSet19"],
+ ["Juggernaut Kayle/Graves", "重裝戰士凱爾/葛雷夫", "D", 36, "Fast 8", "Medium", 4.87, 0.0156, 6.24, 44.68, 1618, ["Kayle", "Graves", "Zac", "Pyke", "Locke", "Yorick", "Olaf", "Taric"], [2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "jg", "redbuff"]], [1, "sub", ["emblem-swiftstriker", "hoj", "eon"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "sterak", "hoj"]]], "set-19-swiftstriker-graves", "0244743040d44944241443f420000000TFTSet19"],
+ ["Encore Ezreal", "要不要來首安可曲伊澤瑞爾", "D", 41, "Lvl 6", "Easy", 4.95, 0.0137, 5.1, 39.87, 1412, ["Ezreal", "Lucian", "Nasus", "K'Sante", "Yuumi", "Jhin", "Galio", "Sett"], [3, 3, 3, 2, 1, 1, 2, 2], [[0, "carry", ["ie", "blue", "flail"]], [1, "sub", ["lw", "shojin", "redbuff"]], [2, "tank", ["gargoyle", "crownguard", "warmog"]], [3, "tank", ["gargoyle", "crownguard", "warmog"]]], "set-19-lucian-ez", "024283ff41544a411400441408000000TFTSet19"],
+ ["Juggernaut Syndra/Malzahar", "重裝戰士星朵拉/馬爾札哈", "D", 38, "Lvl 7", "Medium", 4.98, 0.011, 7.53, 40.02, 1142, ["Syndra", "Malzahar", "Braum", "Zac", "Garen", "Ekko", "Taric"], [3, 3, 3, 2, 1, 2, 2], [[0, "carry", ["jg", "nashor", "dcap"]], [1, "sub", ["jg", "morello", "blue"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], null, "0243042e4183f63fc442401000000000TFTSet19"],
+ ["Renegade Graves", "叛徒葛雷夫", "D", 34, "Fast 8", "Medium", 4.97, 0.0164, 10.49, 40.66, 1697, ["Graves", "Aurora", "Zac", "Pyke", "Yorick", "Evelynn", "Taric", "Samira"], [2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["hoj", "sterak", "lw"]], [1, "sub", ["shojin", "morello", "jg"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "hoj", "bt"]]], "set-19-graves-juggs", "024304253fe4493f344243f420000000TFTSet19"],
+ ["Heartsteel Aphelios/Alune", "心鋼之聲亞菲利歐/亞盧妮", "D", 32, "Fast 9", "Medium", 4.98, 0.2286, 8.08, 40.21, 23645, ["Aphelios", "Alune", "Yone", "Leona", "Dr. Mundo", "K'Sante", "Ezreal", "Sett", "Kayn"], [1, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "sub", ["morello", "shojin", "jg"]], [2, "sub", ["bt", "eon", "hoj"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-heartsteel", "0242840e3ff4113ee43e4123f13fb000TFTSet19"],
+ ["Juggernaut Karthus", "重裝戰士卡爾瑟斯", "D", 37, "Lvl 6", "Easy", 5.01, 0.0162, 7.84, 41.41, 1671, ["Karthus", "Seraphine", "Annie", "Taric", "Yorick", "Olaf", "Zac", "Braum"], [3, 3, 3, 3, 1, 2, 1, 2], [[0, "carry", ["jg", "shojin", "dcap"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "warmog", "crownguard"]]], "set-19-jugg-karthus", "0243044740b4273f03f643f442000000TFTSet19"],
+ ["Encore Xayah", "要不要來首安可曲剎雅", "D", 39, "Fast 8", "Medium", 5.07, 0.0185, 8.3, 38.28, 1915, ["Xayah", "Wukong", "Yuumi", "Yone", "Rell", "Galio", "Lucian", "Illaoi"], [2, 2, 2, 2, 1, 2, 2, 2], [[0, "carry", ["shojin", "ie", "lw"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["morello", "voidstaff", "shojin"]], [3, "sub", ["bt", "titan", "hoj"]]], "set-19-xayah-flex", "0241540540043c43b44143e422000000TFTSet19"],
+ ["Frontman Ashe", "主唱艾希", "D", 40, "Lvl 6", "Easy", 5.12, 0.015, 8.12, 37.95, 1552, ["Ashe", "Illaoi", "Renekton", "Seraphine", "Taric", "Bard", "Braum"], [3, 3, 3, 3, 3, 2, 2], [[0, "carry", ["ie", "guinsoo", "lw"]], [1, "tank", ["protector", "gargoyle", "spiritvisage"]], [2, "tank", ["evenshroud", "gargoyle", "sunfire"]], [3, "sub", ["morello", "shojin", "voidstaff"]]], "set-19-ashe-reroll", "024303f24054244273f43f6000000000TFTSet19"],
+ ["Swiftstriker Zeri", "迅捷先鋒婕莉", "C", 30, "Fast 9", "Hard", 5.14, 0.232, 11.72, 36.32, 23993, ["Zeri", "Dr. Mundo", "Nunu", "Vi", "Leona", "Galio", "Bard", "Jax", "Gragas"], [2, 2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["shojin", "ie", "lw"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["morello", "adaptive", "ionic"]], [3, "sub", ["bt", "sterak", "titan"]]], "set-19-goth-baddie", "024074034003f44124433fb41e438000TFTSet19"],
+ ["Arcanist Mel", "奧術大師梅爾", "D", 42, "Fast 8", "Medium", 5.42, 0.0343, 4.46, 31.11, 3546, ["Mel", "Vladimir", "Rell", "Swain", "Annie", "Karthus", "Shyvana", "Zoe"], [2, 1, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "voidstaff"]], [1, "sub", ["jg", "shojin", "blue"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-r-and-b-arcanist", "024453f040b42d41942943a422000000TFTSet19"],
+ ["K/DA Ahri", "K/DA阿璃", "D", 43, "Lvl 7", "Medium", 5.56, 0.0328, 5.01, 28.63, 3395, ["Ahri", "Leona", "Akali", "Evelynn", "Neeko", "Lillia", "Gragas", "Kai'Sa"], [2, 2, 1, 2, 3, 3, 3, 2], [[0, "carry", ["jg", "shojin", "voidstaff"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["eon", "ie", "hoj"]], [3, "sub", ["jg", "hoj", "dcap"]]], "set-19-firestarter", "0241c4134033fe40a3e94123ec000000TFTSet19"]
+].map(function(r){
+  return {name:r[0],zh:r[1],tier:r[2],rank:r[3],style:r[4],diff:r[5],avg:r[6],pick:r[7],win:r[8],top4:r[9],
+    games:r[10],units:r[11],stars:r[12],holders:r[13],acad:r[14],code:r[15]};
+});
+
+function compZh(c){ return c.zh || c.name; }
+function styleLabel(s){ return s.indexOf("Lvl ")===0 ? s.slice(4)+" 等慢刷" : s; }
+function diffLabel(d){ return {Easy:"簡單",Medium:"中等",Hard:"困難"}[d]||d; }
+
+/* items: key -> [zh-TW name, English name, recipe] ; icons are official Riot item art in assets/items/ */
+var ITEMS = {
+  ie:["無盡之刃","Infinity Edge","暴風之劍＋格鬥手套"],
+  lw:["最後耳語","Last Whisper","反曲弓＋格鬥手套"],
+  guinsoo:["鬼索的狂暴之刃","Guinsoo's Rageblade","反曲弓＋巨型魔棒"],
+  kraken:["海妖之怒","Kraken's Fury","反曲弓＋負極斗篷"],
+  gs:["巨人殺手","Giant Slayer","暴風之劍＋反曲弓"],
+  db:["死神之刃","Deathblade","暴風之劍＋暴風之劍"],
+  hoj:["正義手套","Hand of Justice","女神之淚＋格鬥手套"],
+  titan:["泰坦的決意","Titan's Resolve","鎖子甲＋反曲弓"],
+  bt:["嗜血者","Bloodthirster","暴風之劍＋負極斗篷"],
+  eon:["夜色緣界","Edge of Night","暴風之劍＋鎖子甲"],
+  redbuff:["紅Buff","Red Buff","反曲弓＋巨人腰帶"],
+  shojin:["精進之矛","Spear of Shojin","暴風之劍＋女神之淚"],
+  sterak:["史特拉克手套","Sterak's Gage","暴風之劍＋巨人腰帶"],
+  gunblade:["海克斯科技槍刃","Hextech Gunblade","暴風之劍＋巨型魔棒"],
+  dcap:["死亡之帽","Rabadon's Deathcap","巨型魔棒＋巨型魔棒"],
+  jg:["寶石手套","Jeweled Gauntlet","巨型魔棒＋格鬥手套"],
+  blue:["藍Buff","Blue Buff","女神之淚＋女神之淚"],
+  archangel:["大天使之杖","Archangel's Staff","巨型魔棒＋女神之淚"],
+  nashor:["納什之牙","Nashor's Tooth","巨人腰帶＋反曲弓"],
+  ionic:["離子火花","Ionic Spark","巨型魔棒＋負極斗篷"],
+  morello:["黑魔禁書","Morellonomicon","巨型魔棒＋巨人腰帶"],
+  voidstaff:["虛空之杖","Void Staff","反曲弓＋女神之淚"],
+  warmog:["好戰者鎧甲","Warmog's Armor","巨人腰帶＋巨人腰帶"],
+  bramble:["刺藤胸甲","Bramble Vest","鎖子甲＋鎖子甲"],
+  dclaw:["龍之爪","Dragon's Claw","負極斗篷＋負極斗篷"],
+  gargoyle:["石像鬼磐核","Gargoyle Stoneplate","鎖子甲＋負極斗篷"],
+  sunfire:["日炎斗篷","Sunfire Cape","鎖子甲＋巨人腰帶"],
+  crownguard:["皇冠守衛","Crownguard","鎖子甲＋巨型魔棒"],
+  protector:["保衛者之誓","Protector's Vow","鎖子甲＋女神之淚"],
+  chalice:["力量聖杯","Chalice of Power","女神之淚＋負極斗篷"],
+  zekes:["錫柯的號角","Zeke's Herald",""],
+  evenshroud:["均等法衣","Evenshroud","負極斗篷＋巨人腰帶"],
+  spiritvisage:["振奮盔甲","Spirit Visage","巨人腰帶＋女神之淚"],
+  qss:["水銀兜帽","Quicksilver","負極斗篷＋格鬥手套"],
+  thief:["竊賊手套","Thief's Gloves","格鬥手套＋格鬥手套"],
+  flail:["打手連枷","Striker's Flail","巨人腰帶＋格鬥手套"],
+  adaptive:["適性神盔","Adaptive Helm","女神之淚＋負極斗篷"],
+  "emblem-prodigy":["不世之才徽章","Prodigy Emblem","平底鍋＋女神之淚"],
+  "emblem-beachpop":["海灘流行樂徽章","Beach Pop Emblem","鍋鏟＋女神之淚"],
+  "emblem-kda":["K/DA徽章","K/DA Emblem","鍋鏟＋巨型魔棒"],
+  "emblem-swiftstriker":["迅捷先鋒徽章","Swiftstriker Emblem","平底鍋＋反曲弓"],
+  "emblem-hitmaker":["金曲製造機徽章","Hitmaker Emblem","平底鍋＋暴風之劍"],
+  "emblem-illbeats":["IllBeats徽章","IllBeats Emblem","鍋鏟＋巨人腰帶"],
+  steadfast:["堅定之心","Steadfast Heart","鎖子甲＋格鬥手套"],
+  tacticianscrown:["棋手皇冠","Tactician's Crown","鍋鏟＋鍋鏟"],
+  bfsword:["暴風之劍","B.F. Sword","基礎裝備"],
+  recurvebow:["反曲弓","Recurve Bow","基礎裝備"],
+  scrollbeast:["饕餮之卷","Scroll of the Beast","神器（無法合成）"],
+  scrollheaven:["天祈之卷","Scroll of Heavenly Prayer","神器（無法合成）"],
+  dawncore:["破曉之核","Dawncore","神器（無法合成）"],
+  goldcollector:["金幣蒐集者","Gold Collector","神器（無法合成）"],
+  "emblem-rock":["搖滾徽章","Rock Emblem","鍋鏟＋格鬥手套"]
+};
+function itemZh(k){ return ITEMS[k] ? ITEMS[k][0] : k; }
+function itemIcon(k){ return ITEM_IMG[k] || "assets/items/"+k+".png"; }
+
+/* OP.GG main-carry 3-item build per champion (for the builder suggestion) */
+var BUILD = {
+  "Ashe":["ie","lw","db"],"Mordekaiser":["guinsoo","eon","bt"],"Qiyana":["hoj","eon","db"],
+  "Jax":["titan","shojin","bt"],"Draven":["ie","shojin","flail"],"Viego":["ie","hoj","eon"],
+  "Vayne":["guinsoo","kraken","lw"],"Malzahar":["jg","flail","dcap"],"Kayle":["jg","guinsoo","flail"],
+  "Ahri":["jg","shojin","flail"],"Jinx":["guinsoo","ie","lw"],"Taliyah":["jg","shojin","dcap"],
+  "Jhin":["ie","lw","db"],"Bard":["jg","shojin","flail"],"Yuumi":["jg","archangel","shojin"],
+  "Seraphine":["voidstaff","shojin","morello"],"Xayah":["ie","shojin","lw"],"Aurora":["jg","shojin","flail"],
+  "Senna":["shojin","ie","blue"],"Ezreal":["ie","blue","flail"],"Syndra":["jg","nashor","dcap"],
+  "Graves":["hoj","sterak","lw"],"Aphelios":["guinsoo","ie","lw"],"Karthus":["jg","shojin","dcap"],
+  "Zeri":["shojin","ie","lw"],"Mel":["jg","shojin","voidstaff"]
+};
+var ROLE_ZH = { carry:"主 C", sub:"副 C", tank:"主坦", sup:"輔助" };
+/* OP.GG item holders per comp: [champion, role, items, unit index] — carry / sub carry / main tank */
+function holdersOf(c){
+  return c.holders.map(function(h){ return [c.units[h[0]], h[1], h[2], h[0]]; });
+}
+function holderItems(c){
+  var m={};
+  holdersOf(c).forEach(function(h){ m[h[3]]={items:h[2],role:h[1]}; });
+  return m;
+}
+
+/* ============ trait emblems (轉職徽章), Patch 19.2 ============
+   key -> [zh trait name, English trait name, trait icon file, recipe]
+   16 craftable (spatula / frying pan + component), 6 elusive (augment / encounter only) */
+var EMBLEMS = {
+  beachpop:["海灘流行樂","Beach Pop","beach-pop","鍋鏟＋女神之淚"],
+  illbeats:["IllBeats","IllBeats","illbeats","鍋鏟＋巨人腰帶"],
+  ionic:["Ionic Spark","Ionic Spark","ionic-spark","鍋鏟＋負極斗篷"],
+  kda:["K/DA","K/DA","k-da","鍋鏟＋巨型魔棒"],
+  classical:["古典樂","Classical","classical","鍋鏟＋反曲弓"],
+  heartsteel:["心鋼之聲","Heartsteel","heartsteel","鍋鏟＋鎖子甲"],
+  rock:["搖滾樂","Rock","rock","鍋鏟＋格鬥手套"],
+  pentakill:["殺五社","Pentakill","pentakill","鍋鏟＋暴風之劍"],
+  prodigy:["不世之才","Prodigy","prodigy","平底鍋＋女神之淚"],
+  frontman:["主唱","Frontman","frontman","平底鍋＋巨人腰帶"],
+  bodyguard:["保鑣","Bodyguard","bodyguard","平底鍋＋鎖子甲"],
+  renegade:["叛徒","Renegade","renegade","平底鍋＋格鬥手套"],
+  arcanist:["奧術大師","Arcanist","arcanist","平底鍋＋巨型魔棒"],
+  slayer:["殺戮者","Slayer","slayer","平底鍋＋負極斗篷"],
+  swiftstriker:["迅捷先鋒","Swiftstriker","swiftstriker","平底鍋＋反曲弓"],
+  hitmaker:["金曲製造機","Hitmaker","hitmaker","平底鍋＋暴風之劍"],
+  truedamage:["True Damage","True Damage","true-damage","無法合成（增幅／奇遇取得）"],
+  jazz:["爵士樂","Jazz","jazz","無法合成（增幅／奇遇取得）"],
+  manager:["經紀人","Manager","manager","無法合成（增幅／奇遇取得）"],
+  choreographer:["編舞者","Choreographer","choreographer","無法合成（增幅／奇遇取得）"],
+  hyperpop:["超流行","Hyperpop","hyperpop","無法合成（增幅／奇遇取得）"],
+  juggernaut:["重裝戰士","Juggernaut","juggernaut","無法合成（增幅／奇遇取得）"]
+};
+function emblemZh(k){ return EMBLEMS[k][0]+"徽章"; }
+function emblemIcon(k){ return TRAIT_IMG[EMBLEMS[k][2]] || "assets/traits/"+EMBLEMS[k][2]+".png"; }
+var EMBLEM_LEVEL = { core:"必備徽章", rec:"推薦徽章", opt:"可選 · 無需徽章" };
+/* per-comp emblem need, parallel to COMPS:
+   [level, emblem key, holder, breakpoint, note, alt emblem key, alt holder, alt note]
+   core = emblem already in the OP.GG recommended build;
+   rec  = one emblem takes a core trait to its next breakpoint;
+   opt  = comp is complete without an emblem, best use if one drops.
+   Breakpoints/holders derived from the 19.2 trait roster. */
+var COMP_EMBLEM = [
+ ["rec","beachpop","Lulu","海灘流行樂 4 → 5","第二個樂器，艾希的攻速與回魔再跳一檔","hyperpop","Ashe","超流行 2 → 3，熱潮累積更快"],
+ ["rec","choreographer","Mordekaiser","編舞者 3 → 4","前排護盾與後排傷害增幅跳檔","slayer","Mordekaiser","開殺戮者 2，魔鬥凱薩多攻速與全能吸血"],
+ ["rec","renegade","Ekko","叛徒 3 → 4","叛徒暴擊率與暴擊傷害跳檔","kda","Qiyana","K/DA 星等 6 → 9，跨過 7 星歌曲檔位"],
+ ["opt","swiftstriker","Vi","迅捷先鋒 1 → 2","保鑣已 6 滿，無徽章即可成形；有徽章開迅捷給全隊攻速","juggernaut","Nasus","開重裝戰士 2"],
+ ["rec","illbeats","Vayne","IllBeats 3 → 4","IllBeats 混音跳檔且效果增強 50%","rock","Draven","搖滾樂 3 → 4，煉獄偶像開始回血"],
+ ["rec","heartsteel","Briar","心鋼之聲 2 → 3","解鎖第一個心鋼偏好強化","choreographer","Yasuo","開編舞者 2"],
+ ["rec","rock","Graves","搖滾樂 3 → 4","煉獄偶像開始回復搖滾英雄的傷害","renegade","Vayne","叛徒 2 → 3"],
+ ["core","prodigy","Amumu","不世之才核心裝備","OP.GG 主坦推薦裝備已含此徽章；沒有時阿姆姆改出好戰者鎧甲",null,null,null],
+ ["rec","swiftstriker","Mel","迅捷先鋒 3 → 4","迅捷攻速疊加跳檔","jazz","Kayle","爵士樂 2 → 3"],
+ ["rec","choreographer","Dr. Mundo","編舞者 3 → 4","前排護盾與後排傷害增幅跳檔","manager","Ahri","經紀人 3 → 4，聚光燈開始掉金錢"],
+ ["opt","arcanist","Gwen","奧術大師 1 → 2","Ionic Spark 已 7，無徽章即可成形；有徽章開奧術給全隊魔攻","manager","Jinx","開經紀人 2"],
+ ["core","beachpop","Yuumi","海灘流行樂 6 → 7","OP.GG 推薦裝備已含此徽章；海風定時回血回魔",null,null,null],
+ ["rec","hitmaker","Jhin","金曲製造機 1 → 2","燼成為大人物，物攻大幅跳檔","slayer","Jhin","殺戮者徽章給燼，攻速與全能吸血（不跳檔也強）"],
+ ["core","hitmaker","Smeech","金曲製造機 1 → 2","OP.GG 推薦裝備已含此徽章，斯米奇成為大人物",null,null,null],
+ ["rec","swiftstriker","Mel","迅捷先鋒 2 → 3","迅捷攻速疊加跳檔","jazz","Mel","爵士樂 2 → 3"],
+ ["core","prodigy","Amumu","不世之才核心裝備","OP.GG 主坦推薦裝備已含此徽章；沒有時阿姆姆改出好戰者鎧甲",null,null,null],
+ ["rec","illbeats","Kai'Sa","IllBeats 2 → 3","IllBeats 混音跳檔","kda","Draven","K/DA 星等 5 → 8，跨過 7 星歌曲檔位"],
+ ["opt","illbeats","Taliyah","IllBeats 2 → 3","重裝戰士已 6 滿，無徽章即可成形；有徽章補 IllBeats 混音",null,null,null],
+ ["rec","illbeats","Jinx","IllBeats 2 → 3","IllBeats 混音跳檔","jazz","Jinx","爵士樂 3 → 4"],
+ ["rec","swiftstriker","Seraphine","迅捷先鋒 1 → 2","開迅捷給全隊攻速，瑟菈紛攻速疊加","choreographer","Seraphine","編舞者 2 → 3"],
+ ["rec","prodigy","Xayah","不世之才 2 → 3","全隊魔力回復跳檔","manager","Xayah","經紀人 3 → 4，聚光燈開始掉金錢"],
+ ["rec","renegade","Locke","叛徒 2 → 3","叛徒暴擊跳檔","rock","Aurora","搖滾樂 3 → 4，煉獄偶像開始回血"],
+ ["rec","swiftstriker","Mordekaiser","迅捷先鋒 2 → 3","迅捷攻速疊加跳檔","rock","Kayle","搖滾樂 3 → 4，煉獄偶像開始回血"],
+ ["core","kda","Seraphine","K/DA 星等 12 → 15","OP.GG 主 C 推薦裝備已含此徽章，跨到 15 星歌曲檔位",null,null,null],
+ ["rec","bodyguard","Amumu","保鑣 1 → 2","開保鑣給全隊雙防，阿姆姆雙防轉雙攻","prodigy","Senna","開不世之才 2，全隊魔力回復"],
+ ["core","swiftstriker","Graves","迅捷先鋒 2 → 3","OP.GG 副 C 推薦裝備已含此徽章",null,null,null],
+ ["rec","hitmaker","Ezreal","金曲製造機 1 → 2","伊澤瑞爾成為大人物，物攻跳檔","jazz","Ezreal","爵士樂 2 → 3"],
+ ["rec","prodigy","Syndra","不世之才 2 → 3","全隊魔力回復跳檔","choreographer","Malzahar","編舞者 2 → 3"],
+ ["rec","juggernaut","Graves","重裝戰士 3 → 4","重裝續戰力跳檔","classical","Graves","開古典樂 2"],
+ ["rec","prodigy","Aphelios","不世之才 1 → 2","開不世之才給全隊魔力回復","manager","Aphelios","經紀人 3 → 4，聚光燈開始掉金錢"],
+ ["rec","beachpop","Karthus","海灘流行樂 2 → 3","第一個樂器，卡爾瑟斯攻速與回魔","illbeats","Karthus","開 IllBeats 2"],
+ ["rec","illbeats","Xayah","IllBeats 2 → 3","IllBeats 混音跳檔","jazz","Xayah","爵士樂 2 → 3"],
+ ["rec","illbeats","Ashe","IllBeats 2 → 3","IllBeats 混音跳檔","swiftstriker","Seraphine","迅捷先鋒 2 → 3"],
+ ["rec","swiftstriker","Vi","迅捷先鋒 3 → 4","迅捷攻速疊加跳檔","jazz","Zeri","爵士樂 2 → 3"],
+ ["opt","ionic","Mel","Ionic Spark 2 → 3","奧術大師已 6 滿，無徽章即可成形；有徽章開 Ionic Spark 3","classical","Mel","開古典樂 2"],
+ ["opt","manager","Ahri","經紀人 1 → 2","全員 K/DA 且星等已 18，無徽章即可成形；有徽章開聚光燈","prodigy","Ahri","開不世之才 2，全隊魔力回復"]
+];
+function emblemOf(c){ return COMP_EMBLEM[COMPS.indexOf(c)]; }
+function emblemLineHTML(c){
+  var e=emblemOf(c); if(!e) return "";
+  var em=EMBLEMS[e[1]];
+  return '<span class="emblem-line level-'+e[0]+'" title="'+esc(EMBLEM_LEVEL[e[0]]+"："+emblemZh(e[1])+"（"+em[1]+" Emblem）給"+zhName(e[2])+"，"+e[3]+"；"+em[3])+'">'
+    + '<span class="eicon"><img src="'+emblemIcon(e[1])+'" alt="" loading="lazy" decoding="async"></span>'
+    + '<span class="etext"><b>'+EMBLEM_LEVEL[e[0]]+'：'+esc(emblemZh(e[1]))+'</b> → 給'+esc(zhName(e[2]))
+    + '<span class="esub">'+esc(e[3])+' · '+esc(em[3])+'</span></span></span>';
+}
+function emblemDetailHTML(c){
+  var e=emblemOf(c); if(!e) return "";
+  var em=EMBLEMS[e[1]];
+  var alt = e[5]
+    ? '<div class="ealt">替代選擇：<b>'+esc(emblemZh(e[5]))+'</b> → 給'+esc(zhName(e[6]))+'，'+esc(e[7])
+      +'（'+esc(EMBLEMS[e[5]][3])+'）</div>' : "";
+  return '<div class="detail detail-emblem"><h4>轉職徽章需求</h4>'
+    + '<div class="emblem-card level-'+e[0]+'">'
+    +   '<span class="eicon-lg"><img src="'+emblemIcon(e[1])+'" alt="'+esc(emblemZh(e[1]))+'" loading="lazy" decoding="async"></span>'
+    +   '<div class="ebody"><div class="ename">'+esc(emblemZh(e[1]))
+    +     '<span class="emblem-level level-'+e[0]+'">'+EMBLEM_LEVEL[e[0]]+'</span></div>'
+    +     '<div class="emeta">給 <b>'+esc(zhName(e[2]))+'</b> · '+esc(e[3])+'<br>'+esc(e[4])
+    +     '<br>取得方式：'+esc(em[3])+'</div>'+alt+'</div>'
+    +   '<div class="eholder"><span class="tile">'+tileImg(e[2])+'</span>'
+    +     '<div><div class="hname">'+esc(zhName(e[2]))+'</div>'
+    +     '<div class="hsub">徽章持有者 · '+costOf(e[2])+' 費</div></div></div>'
+    + '</div></div>';
+}
+
+/* ============ champion gear rankings: OP.GG champion list snapshot, global Platinum+ last 72h, 2026-12-17 08:48
+   (OP.GG champion pages label Patch 19.1c). Per champion: OP.GG recommended items top 5, in OP.GG order.
+   [en name, zh name, OP.GG champion id, cost, avgPlace, top4Rate, winRate, games, item keys, portrait file stem] ============ */
+var CHAMP_GEAR = [
+ ["Sona", "索娜", "DA_Sona19", 7, 2.84, 76.7, 42.8, 46681, ["adaptive", "blue", "jg", "shojin", "voidstaff"], "Sona"],
+ ["Rakan", "銳空", "DA_Rakan19", 7, 2.11, 94.0, 41.3, 72839, ["thief", "morello", "jg", "adaptive", "protector"], "Rakan"],
+ ["Baron Nashor", "巴龍納什", "DA_BaronNashor19", 7, 2.7, 82.7, 32.7, 17900, ["ie", "bt", "sterak", "gs", "hoj"], "BaronNashor"],
+ ["Smeech", "斯米奇", "DA_Smeech19", 7, 2.93, 80.4, 27.7, 177379, ["bt", "sterak", "titan", "eon", "hoj"], "Smeech"],
+ ["Vi", "菲艾", "DA_Vi19", 5, 3.6, 65.5, 26.1, 210091, ["bt", "sterak", "thief", "titan", "hoj"], "Vi"],
+ ["Nidalee", "奈德麗", "DA_Nidalee19", 5, 3.41, 70.2, 25.0, 122185, ["jg", "thief", "shojin", "dcap", "hoj"], "Nidalee"],
+ ["Lee Sin", "李星", "DA_LeeSin19", 5, 3.55, 66.0, 24.7, 55834, ["scrollbeast", "bt", "sterak", "scrollheaven", "titan"], "LeeSin"],
+ ["Akali (True Damage)", "阿卡莉 (True Damage)", "DA_Akali_TrueDamage19", 5, 3.45, 69.8, 23.4, 45032, ["jg", "hoj", "eon", "dcap", "morello"], "AkaliTrueDamage"],
+ ["Teemo", "提摩", "DA_Teemo19", 5, 3.66, 63.7, 23.0, 71104, ["jg", "shojin", "flail", "dcap", "blue"], "Teemo"],
+ ["Zeri", "婕莉", "DA_Zeri19", 5, 3.89, 60.5, 22.2, 162482, ["shojin", "ie", "lw", "guinsoo", "db"], "Zeri"],
+ ["Nunu \\u0026 Willump", "努努和威朗普", "DA_Nunu19", 5, 3.98, 58.6, 21.3, 161741, ["morello", "thief", "adaptive", "ionic", "jg"], "Nunu"],
+ ["Rell", "銳兒", "DA_Rell19", 5, 3.72, 64.5, 21.2, 208305, ["gargoyle", "spiritvisage", "warmog", "crownguard", "thief"], "Rell"],
+ ["Miss Fortune", "好運姐", "DA_MissFortune19", 5, 3.95, 59.3, 20.8, 155472, ["shojin", "ie", "lw", "redbuff", "guinsoo"], "MissFortune"],
+ ["Janna", "珍娜", "DA_Janna19", 5, 4.13, 55.1, 20.5, 67168, ["morello", "shojin", "blue", "jg", "voidstaff"], "Janna"],
+ ["Dr. Mundo", "蒙多醫生", "DA_DrMundo19", 5, 4.04, 57.5, 20.3, 312912, ["gargoyle", "warmog", "spiritvisage", "crownguard", "sunfire"], "DrMundo"],
+ ["Akali (K/DA)", "阿卡莉 (K/DA)", "DA_AkaliKDA19", 5, 3.97, 58.9, 20.0, 37468, ["eon", "hoj", "bt", "ie", "thief"], "AkaliKDA"],
+ ["Seraphine", "瑟菈紛", "DA_Seraphine19_Indie", 2, 4.24, 54.0, 19.7, 273338, ["voidstaff", "morello", "shojin", "jg", "blue"], "Seraphine"],
+ ["Twisted Fate", "逆命", "DA_TwistedFate19", 5, 3.65, 66.9, 19.5, 216973, ["guinsoo", "jg", "voidstaff", "redbuff", "gs"], "TwistedFate"],
+ ["Tristana", "崔絲塔娜", "DA_Tristana19", 2, 4.27, 53.4, 19.2, 83572, ["ie", "db", "thief", "guinsoo", "gs"], "Tristana"],
+ ["Kobuko", "柯布柯", "DA_Kobuko19", 1, 4.32, 52.4, 18.7, 87738, ["gargoyle", "spiritvisage", "warmog", "crownguard", "dclaw"], "Kobuko"],
+ ["Lillia", "莉莉亞", "DA_Lillia19", 1, 4.38, 51.8, 18.0, 230844, ["thief", "gargoyle", "warmog", "spiritvisage", "crownguard"], "Lillia"],
+ ["Jax", "賈克斯", "DA_Jax19", 2, 4.4, 51.1, 17.7, 278600, ["titan", "shojin", "bt", "hoj", "dawncore"], "Jax"],
+ ["Leona", "雷歐娜", "DA_Leona19", 4, 4.26, 53.6, 17.4, 607880, ["gargoyle", "spiritvisage", "warmog", "crownguard", "thief"], "Leona"],
+ ["Nasus", "納瑟斯", "DA_Nasus19", 2, 4.24, 54.5, 17.0, 354717, ["spiritvisage", "gargoyle", "warmog", "crownguard", "steadfast"], "Nasus"],
+ ["Kennen", "凱能", "DA_Kennen19", 1, 4.31, 53.1, 16.9, 255866, ["thief", "gargoyle", "jg", "warmog", "spiritvisage"], "Kennen"],
+ ["Garen", "蓋倫", "DA_Garen19", 4, 4.14, 56.6, 16.9, 299885, ["gargoyle", "sterak", "warmog", "spiritvisage", "crownguard"], "Garen"],
+ ["Wukong", "悟空", "DA_Wukong19", 4, 4.52, 47.8, 16.3, 87309, ["gargoyle", "spiritvisage", "warmog", "crownguard", "protector"], "MonkeyKing"],
+ ["K'Sante", "卡桑帝", "DA_KSante19", 3, 4.28, 53.8, 15.8, 710251, ["gargoyle", "thief", "warmog", "spiritvisage", "sunfire"], "KSante"],
+ ["Lulu", "露璐", "DA_Lulu19", 2, 4.14, 57.0, 15.7, 154701, ["shojin", "archangel", "blue", "adaptive", "dcap"], "Lulu"],
+ ["Vladimir", "弗拉迪米爾", "DA_Vladimir19", 5, 4.14, 56.5, 15.6, 207591, ["morello", "blue", "adaptive", "shojin", "jg"], "Vladimir"],
+ ["Draven", "達瑞文", "DA_Draven19", 3, 4.32, 53.3, 15.3, 133048, ["ie", "shojin", "lw", "flail", "db"], "Draven"],
+ ["Kai'Sa", "凱莎", "DA_Kaisa19", 3, 4.42, 51.0, 15.1, 121541, ["guinsoo", "kraken", "lw", "emblem-illbeats", "redbuff"], "Kaisa"],
+ ["Ziggs", "希格斯", "DA_Ziggs19", 1, 4.23, 55.7, 14.9, 173387, ["guinsoo", "jg", "flail", "gs", "dcap"], "Ziggs"],
+ ["Jhin", "燼", "DA_Jhin19", 4, 4.18, 56.0, 14.8, 195051, ["ie", "lw", "db", "gs", "guinsoo"], "Jhin"],
+ ["Thresh", "瑟雷西", "DA_Thresh19", 4, 4.22, 55.2, 14.7, 199931, ["gargoyle", "spiritvisage", "crownguard", "warmog", "protector"], "Thresh"],
+ ["Gwen", "關", "DA_Gwen19", 5, 4.1, 56.6, 14.7, 90622, ["jg", "hoj", "morello", "voidstaff", "dcap"], "Gwen"],
+ ["Xayah", "剎雅", "DA_Xayah19", 4, 4.6, 46.9, 14.6, 114178, ["ie", "shojin", "lw", "guinsoo", "db"], "Xayah"],
+ ["Illaoi", "伊羅旖", "DA_Illaoi19", 2, 4.5, 49.7, 14.5, 175506, ["protector", "gargoyle", "spiritvisage", "warmog", "crownguard"], "Illaoi"],
+ ["Ahri", "阿璃", "DA_19_Ahri", 4, 4.34, 52.8, 14.4, 201555, ["jg", "shojin", "flail", "dcap", "blue"], "Ahri"],
+ ["Taliyah", "塔莉雅", "DA_Taliyah19", 5, 3.93, 61.6, 14.4, 45738, ["jg", "shojin", "dcap", "voidstaff", "blue"], "Taliyah"],
+ ["Tibbers", "泰貝爾", "DA_Tibbers19", 3, 4.24, 54.2, 14.2, 86881, ["gargoyle", "warmog", "spiritvisage", "thief", "sunfire"], "Tibbers"],
+ ["Evelynn", "伊芙琳", "DA_Evelynn19", 3, 4.39, 52.1, 14.2, 145336, ["dcap", "jg", "nashor", "hoj", "flail"], "Evelynn"],
+ ["Amumu", "阿姆姆", "DA_Amumu19", 3, 4.36, 52.3, 14.1, 121837, ["gargoyle", "spiritvisage", "crownguard", "warmog", "evenshroud"], "Amumu"],
+ ["Mordekaiser", "魔鬥凱薩", "DA_Mordekaiser19", 5, 4.08, 57.5, 14.1, 73974, ["guinsoo", "eon", "bt", "qss", "titan"], "Mordekaiser"],
+ ["Yuumi", "悠咪", "DA_Yuumi19", 4, 4.25, 54.7, 14.0, 151629, ["voidstaff", "morello", "jg", "shojin", "blue"], "Yuumi"],
+ ["Aurora", "歐羅拉", "DA_Aurora19", 4, 4.21, 55.9, 13.9, 210841, ["jg", "shojin", "flail", "morello", "dcap"], "Aurora"],
+ ["Alune", "亞盧妮", "DA_Alune19", 4, 4.42, 51.0, 13.8, 247796, ["morello", "voidstaff", "shojin", "jg", "redbuff"], "Alune"],
+ ["Lucian", "路西恩", "DA_Lucian19", 2, 4.37, 52.3, 13.7, 317203, ["lw", "ie", "bfsword", "shojin", "redbuff"], "Lucian"],
+ ["Ekko", "艾克", "DA_Ekko19", 3, 4.46, 50.6, 13.7, 260541, ["gargoyle", "evenshroud", "sunfire", "spiritvisage", "crownguard"], "Ekko"],
+ ["Yasuo", "犽宿", "DA_Yasuo19", 4, 4.37, 51.8, 13.6, 87887, ["hoj", "bt", "sterak", "ie", "titan"], "Yasuo"],
+ ["Mel", "梅爾", "DA_Mel19", 4, 4.22, 55.5, 13.5, 499595, ["voidstaff", "morello", "shojin", "jg", "redbuff"], "Mel"],
+ ["Gragas", "古拉格斯", "DA_Gragas19", 2, 4.61, 48.0, 13.4, 222729, ["gargoyle", "spiritvisage", "warmog", "crownguard", "evenshroud"], "Gragas"],
+ ["Malzahar", "馬爾札哈", "DA_Malzahar19", 3, 4.39, 52.2, 13.3, 154989, ["jg", "dcap", "flail", "gunblade", "archangel"], "Malzahar"],
+ ["Pyke", "派克", "DA_Pyke19", 5, 4.1, 58.8, 13.3, 264866, ["eon", "thief", "hoj", "bt", "sterak"], "Pyke"],
+ ["Yone", "犽凝", "DA_Yone19", 4, 4.35, 52.6, 13.3, 220943, ["bt", "thief", "eon", "hoj", "titan"], "Yone"],
+ ["Galio", "加里歐", "DA_Galio19", 3, 4.39, 52.1, 13.2, 634170, ["gargoyle", "thief", "warmog", "spiritvisage", "sunfire"], "Galio"],
+ ["Briar", "布蕾爾", "DA_Briar19", 3, 4.47, 50.0, 13.1, 60580, ["titan", "bt", "sterak", "hoj", "db"], "Briar"],
+ ["Swain", "斯溫", "DA_Swain19", 3, 4.39, 52.3, 12.9, 466136, ["gargoyle", "warmog", "spiritvisage", "thief", "sunfire"], "Swain"],
+ ["Braum", "布郎姆", "DA_Braum19", 3, 4.44, 51.1, 12.9, 257595, ["gargoyle", "spiritvisage", "warmog", "crownguard", "protector"], "Braum"],
+ ["Vayne", "汎", "DA_Vayne19", 4, 4.18, 56.7, 12.9, 239952, ["guinsoo", "kraken", "lw", "ie", "db"], "Vayne"],
+ ["Aphelios", "亞菲利歐", "DA_Aphelios19", 5, 4.36, 51.8, 12.9, 64673, ["guinsoo", "ie", "lw", "kraken", "db"], "Aphelios"],
+ ["Viego", "維爾戈", "DA_Viego19", 3, 4.37, 52.5, 12.7, 191721, ["ie", "hoj", "eon", "flail", "db"], "Viego"],
+ ["Neeko", "妮可", "DA_Neeko19", 1, 4.71, 46.1, 12.7, 104588, ["jg", "shojin", "flail", "dcap", "voidstaff"], "Neeko"],
+ ["Qiyana", "姬亞娜", "DA_Qiyana19", 2, 4.48, 50.6, 12.7, 115102, ["hoj", "eon", "db", "ie", "goldcollector"], "Qiyana"],
+ ["Graves", "葛雷夫", "DA_Graves19", 4, 4.12, 58.3, 12.6, 251148, ["hoj", "sterak", "eon", "bt", "flail"], "Graves"],
+ ["Shyvana", "希瓦娜", "DA_Shyvana19", 4, 4.39, 51.6, 12.4, 195071, ["gargoyle", "spiritvisage", "warmog", "crownguard", "protector"], "Shyvana"],
+ ["Bard", "巴德", "DA_Bard19", 3, 4.46, 51.4, 12.1, 325960, ["voidstaff", "morello", "shojin", "jg", "redbuff"], "Bard"],
+ ["Jinx", "吉茵珂絲", "DA_Jinx19", 4, 4.44, 50.6, 12.1, 164302, ["guinsoo", "ie", "lw", "db", "kraken"], "Jinx"],
+ ["Alistar", "亞歷斯塔", "DA_Alistar19", 4, 4.44, 52.2, 12.0, 91469, ["protector", "gargoyle", "spiritvisage", "warmog", "crownguard"], "Alistar"],
+ ["Elise", "伊莉絲", "DA_Elise19", 1, 4.62, 47.2, 11.9, 96631, ["jg", "hoj", "gargoyle", "spiritvisage", "thief"], "Elise"],
+ ["Lux", "拉克絲", "DA_Lux19", 2, 4.62, 47.4, 11.8, 57852, ["jg", "shojin", "voidstaff", "dcap", "morello"], "Lux"],
+ ["Yunara", "尤娜拉", "DA_Yunara19", 1, 5.08, 39.3, 11.8, 24088, ["guinsoo", "ie", "lw", "kraken", "db"], "Yunara"],
+ ["Syndra", "星朵拉", "DA_Syndra19", 3, 4.14, 58.3, 11.8, 102444, ["jg", "shojin", "morello", "dcap", "voidstaff"], "Syndra"],
+ ["Senna", "姍娜", "DA_Senna19", 3, 4.82, 43.6, 11.7, 62631, ["shojin", "ie", "lw", "blue", "db"], "Senna"],
+ ["Yorick", "約瑞科", "DA_Yorick19", 4, 4.17, 57.3, 11.7, 443634, ["gargoyle", "spiritvisage", "warmog", "protector", "crownguard"], "Yorick"],
+ ["Olaf", "歐拉夫", "DA_Olaf19", 1, 4.27, 55.2, 11.6, 436923, ["guinsoo", "gargoyle", "ie", "thief", "kraken"], "Olaf"],
+ ["Karthus", "卡爾瑟斯", "DA_Karthus19", 2, 4.51, 49.9, 11.5, 87237, ["jg", "shojin", "dcap", "archangel", "blue"], "Karthus"],
+ ["Zac", "札克", "DA_Zac19", 4, 4.11, 59.0, 11.4, 264041, ["gargoyle", "spiritvisage", "warmog", "crownguard", "protector"], "Zac"],
+ ["Locke", "洛克", "DA_Locke19", 4, 4.22, 56.4, 11.3, 262335, ["thief", "eon", "jg", "hoj", "bt"], "Locke"],
+ ["Gnar", "吶兒", "DA_Gnar19", 1, 4.35, 54.3, 11.1, 196071, ["guinsoo", "lw", "tacticianscrown", "redbuff", "emblem-rock"], "Gnar"],
+ ["Kayle", "凱爾", "DA_Kayle19", 4, 4.21, 56.5, 10.9, 193005, ["jg", "guinsoo", "flail", "redbuff", "voidstaff"], "Kayle"],
+ ["Renata Glasc", "睿娜妲．格萊斯克", "DA_RenataGlasc19", 2, 4.95, 42.2, 10.9, 40811, ["archangel", "gunblade", "morello", "voidstaff", "blue"], "Renata"],
+ ["Annie", "安妮", "DA_Annie19", 2, 4.41, 52.2, 10.9, 248458, ["gargoyle", "crownguard", "spiritvisage", "warmog", "jg"], "Annie"],
+ ["Kayn", "慨影", "DA_Kayn19", 1, 4.64, 47.5, 10.6, 87355, ["hoj", "ie", "sterak", "thief", "bt"], "Kayn"],
+ ["Samira", "煞蜜拉", "DA_Samira19", 2, 4.78, 45.8, 10.4, 57896, ["lw", "ie", "shojin", "db", "guinsoo"], "Samira"],
+ ["Taric", "塔里克", "DA_Taric19", 1, 4.35, 54.4, 10.2, 268651, ["gargoyle", "warmog", "spiritvisage", "sunfire", "evenshroud"], "Taric"],
+ ["Camille", "卡蜜兒", "DA_Camille19", 2, 4.55, 49.4, 10.0, 55974, ["thief", "bt", "hoj", "sterak", "titan"], "Camille"],
+ ["Ashe", "艾希", "DA_Ashe19", 2, 4.21, 57.1, 10.0, 102028, ["ie", "lw", "db", "guinsoo", "kraken"], "Ashe"],
+ ["Renekton", "雷尼克頓", "DA_Renekton19", 2, 4.77, 45.9, 8.8, 75156, ["sterak", "hoj", "ie", "gargoyle", "bt"], "Renekton"],
+ ["Katarina", "卡特蓮娜", "DA_Katarina19", 1, 5.34, 35.6, 8.4, 18381, ["jg", "hoj", "eon", "dcap", "bt"], "Katarina"],
+ ["Sett", "賽特", "DA_Sett19", 1, 5.1, 38.9, 8.4, 80561, ["ie", "gargoyle", "hoj", "flail", "warmog"], "Sett"],
+ ["Ezreal", "伊澤瑞爾", "DA_Ezreal19", 2, 5.03, 40.0, 7.8, 51442, ["ie", "blue", "shojin", "lw", "guinsoo"], "Ezreal"],
+ ["Zoe", "柔依", "DA_Zoe19", 1, 5.1, 40.2, 7.1, 29944, ["jg", "shojin", "dcap", "voidstaff", "blue"], "Zoe"],
+ ["Varus", "法洛士", "DA_Varus19", 1, 5, 41.6, 6.6, 19217, ["shojin", "ie", "lw", "guinsoo", "redbuff"], "Varus"]
+];
+
+/* ============ TFT Academy tier list snapshot, Patch 19.2, updated 2026-12-17 (56 guides) ============
+   [tier, zh name, Academy title, style, difficulty, main champion, guide slug, final-comp units (*3 = 3-star)] */
+var ACADEMY = [
+ ["S", "保鑣賈克斯慢刷", "JAXDD", "2-Cost Reroll", "Easy", "Jax", "set-19-jaxdd", "Kennen*3,Lillia*3,Jax*3,Nasus*3,Seraphine*3,K'Sante,Leona,Vi"],
+ ["S", "艾希露璐慢刷", "Ashe Lulu", "2-Cost Reroll", "Medium", "Ashe", "set-19-ashe-lulu", "Taric,Ziggs,Annie*3,Ashe*3,Lulu*3,Syndra"],
+ ["A", "迅捷先鋒凱爾", "Swiftstriker Kayle", "4-Cost Fast 8", "Easy", "Kayle", "set-19-jazz-pentakill", "Olaf,Bard,Galio,Swain,Locke,Mel,Kayle,Yorick"],
+ ["A", "重裝戰士汎葛雷夫", "Vayne Graves", "4-Cost Fast 8", "Medium", "Vayne", "set-19-vayne-graves", "Gnar,Vayne,Taric,Zac,Yorick,Graves,Pyke,Olaf"],
+ ["A", "後台通行歐羅拉洛克", "Backstage Access", "4-Cost Fast 8", "Medium", "Aurora", "set-19-backstage-access", "Galio,Swain,Bard,Mel,Locke,Alistar,Aurora,Pyke"],
+ ["A", "叛徒姬亞娜慢刷", "Renegade Reroll", "2-Cost Reroll", "Medium", "Qiyana", "set-19-samira-qiyana", "Kennen,Gragas*3,Qiyana*3,Ekko,K'Sante,Evelynn*3,Aurora,Graves"],
+ ["A", "炫技射手達瑞文凱莎", "Draven Kai'Sa", "3-Cost Reroll", "Medium", "Draven", "set-19-draven-kaisa", "Olaf,Illaoi,Swain,Braum*3,Draven*3,Kai'Sa*3,Vayne,Twisted Fate"],
+ ["A", "炫技重裝汎", "Trickshot Juggs", "4-Cost Fast 8", "Medium", "Vayne", "set-19-ad-juggs-vayne", "Gnar,Olaf,Braum,Draven,Zac,Vayne,Yorick,Pyke,Twisted Fate"],
+ ["A", "編舞者魔鬥凱薩", "Chordekaiser", "4-Cost Fast 8", "Hard", "Mordekaiser", "set-19-chordekaiser", "Olaf,Garen,Mordekaiser,Nidalee,Yorick,Karthus,Viego,Mel"],
+ ["A", "K/DA 阿璃悠咪", "Ahri Yuumi", "4-Cost Fast 8", "Easy", "Ahri", "set-19-ahri-yuumi", "Illaoi,Lucian,Galio,K'Sante,Leona,Yuumi,Ahri,Garen,Smeech"],
+ ["B", "哥德婕莉 Fast 9", "Goth Baddie", "Fast 9", "Hard", "Zeri", "set-19-goth-baddie", "Jax,Bard,Galio,Leona,Vi,Dr. Mundo,Nunu,Zeri,Smeech"],
+ ["B", "海灘流行葛雷夫", "Beach Beats", "4-Cost Fast 8", "Medium", "Graves", "set-19-beach-rock", "Taric,Zoe,Renekton,Illaoi,Graves,Zac,Yuumi,Pyke,Taliyah"],
+ ["B", "古典爵士燼", "Jazz Jhin", "4-Cost Fast 8", "Medium", "Jhin", "set-19-jhin-flex", "Lucian,Nasus,Galio,K'Sante,Mel,Jhin,Thresh,Vladimir"],
+ ["B", "超流行希格斯慢刷", "Hyperpop Reroll", "1-Cost Reroll", "Easy", "Ziggs", "set-19-hyperpop-reroll", "Kobuko*3,Ziggs*3,Tristana,Seraphine*3,Teemo,Lulu*3,Swain"],
+ ["B", "K/DA 伊芙琳慢刷", "K/DA RE/ROLL", "1-Cost Reroll", "Easy", "Evelynn", "set-19-kda-reroll", "Lillia*3,Neeko*3,Seraphine*3,Gragas*3,Ekko,Kai'Sa,Evelynn*3,Leona"],
+ ["B", "離子火花吉茵珂絲關恩", "Ionic Spark", "4-Cost Fast 8", "Medium", "Gwen", "set-19-ionic-spark", "Jinx,Miss Fortune,Shyvana,Gwen,K'Sante,Aurora,Annie,Elise,Tibbers"],
+ ["B", "爵士吉茵珂絲悠咪", "Jazz Jinx Yuumi", "4-Cost Fast 8", "Medium", "Jinx", "set-19-ionic-spazz", "Annie,Mel,Braum,Galio,Yuumi,Jinx,Lucian,Shyvana,Smeech"],
+ ["B", "不世之才馬爾札哈", "Malzahar Prodigy", "3-Cost Reroll", "Medium", "Malzahar", "set-19-malzahar-prodigy", "Neeko,Lux,Braum*3,Ekko,Amumu*3,Malzahar*3,Alune,Dr. Mundo"],
+ ["B", "殺戮者維爾戈布蕾爾", "Slayer Viego", "3-Cost Reroll", "Medium", "Viego", "set-19-slayer-viego", "Kayn,Camille,Amumu*3,Briar*3,Viego*3,Yone,Yasuo,Garen"],
+ ["B", "True Damage 姍娜慢刷", "Sad Senna", "3-Cost Reroll", "Hard", "Senna", "set-19-sad-senna", "Kennen,Ekko,Amumu*3,Senna*3,Yone,Xayah,Yasuo,Akali"],
+ ["B", "爵士剎雅彈性陣", "Xayah Flex", "4-Cost Fast 8", "Hard", "Xayah", "set-19-xayah-flex", "Illaoi,Lucian,Galio,Yone,Wukong,Xayah,Yuumi,Rell,Smeech"],
+ ["B", "R&B 秘術梅爾銳兒", "R&B Arcanist", "4-Cost Fast 8", "Medium", "Mel", "set-19-r-and-b-arcanist", "Mel,Rell,Vladimir,Nunu,Annie,Nasus,Swain,Dr. Mundo,Leona"],
+ ["B", "心鋼之聲亞菲利歐", "Heartsteel", "4-Cost Fast 8", "Easy", "Yone", "set-19-heartsteel", "Kayn,Sett,Neeko,K'Sante,Yone,Leona,Aphelios,Dr. Mundo,Alune"],
+ ["B", "心鋼之聲殺戮者", "Heartsteel Slayers", "4-Cost Fast 8", "Easy", "Yone", "", "Kayn,K'Sante,Alune,Leona,Yone,Dr. Mundo,Aphelios,Yasuo,Viego"],
+ ["B", "K/DA 凱莎慢刷", "K/DA Kai'Sa", "3-Cost Reroll", "Easy", "Kai'Sa", "set-19-kda-eve-kaisa", "Lillia,Neeko,Samira,Gragas*3,Ekko,Evelynn*3,Kai'Sa*3,Leona,Akali"],
+ ["B", "五殺凱爾", "PentaKayle", "4-Cost Fast 8", "Easy", "Kayle", "set-19-pentakayle", "Olaf,Karthus,Swain,Viego,Locke,Kayle,Yorick,Mordekaiser"],
+ ["B", "古典搖滾燼汎", "Classic Rock", "4-Cost Fast 8", "Medium", "Jhin", "set-19-classic-rock", "Varus,Samira,Jhin,Thresh,Vayne,Pyke,Vladimir,Swain"],
+ ["B", "炫技達瑞文維爾戈", "DIEGO", "3-Cost Reroll", "Medium", "Draven", "set-19-draven-viego", "Gnar,Kai'Sa,Braum*3,Draven*3,Viego*3,Yone,Yorick,Twisted Fate"],
+ ["B", "爵士婕莉弗拉迪米爾", "Goth Vladdies", "Fast 9", "Hard", "Zeri", "set-19-vlad-romance", "Nasus,Bard,Galio,K'Sante,Swain,Rell,Vladimir,Zeri,Smeech"],
+ ["B", "編舞爵士阿璃", "Foxtrot Ahri", "4-Cost Fast 8", "Easy", "Ahri", "set-19-foxtrot-ahri", "Galio,K'Sante,Swain,Viego,Garen,Ahri,Leona,Mel,Smeech"],
+ ["B", "K/DA 阿璃亞盧妮", "Ahri Alune", "4-Cost Fast 8", "Easy", "Ahri", "set-19-ahri-alune", "K'Sante,Malzahar,Viego,Leona,Yone,Ahri,Alune,Garen"],
+ ["B", "迅捷先鋒葛雷夫", "Swiftstriker Graves", "4-Cost Fast 8", "Medium", "Graves", "set-19-swiftstriker-graves", "Locke,Pyke,Zac,Kayle,Olaf,Yorick,Graves,Taric"],
+ ["B", "海灘流行葛雷夫歐羅拉", "Beach Spark", "4-Cost Fast 8", "Medium", "Graves", "set-19-beach-spark", "Zoe,Annie,Ezreal,Renekton,Shyvana,Aurora,Graves,Zac,Taliyah"],
+ ["B", "爵士汎斯米奇", "Jazz Vayne", "4-Cost Fast 8", "Medium", "Vayne", "set-19-jazz-vayne", "Smeech,Rell,Vayne,Pyke,Vladimir,Swain,Galio,Yone,Samira"],
+ ["C", "重裝戰士悠咪", "AP Juggs (Yuumi)", "4-Cost Fast 8", "Medium", "Zac", "set-19-ap-juggs-yuumi", "Taric,Annie,Braum,Ekko,Yorick,Yuumi,Zac,Taliyah"],
+ ["C", "阿姆姆巴德慢刷", "Sad Sax", "3-Cost Reroll", "Easy", "Bard", "set-19-sad-sax", "Jax,Galio,K'Sante,Swain,Amumu*3,Bard*3,Mel"],
+ ["C", "保鑣睿娜妲慢刷", "Renata Guards", "2-Cost Reroll", "Easy", "Renata Glasc", "set-19-renata-guards", "Lillia,Jax*3,Nasus*3,Renata Glasc*3,Garen,K'Sante,Leona"],
+ ["C", "安可伊澤瑞爾慢刷", "Encore Ezreal", "2-Cost Reroll", "Medium", "Ezreal", "set-19-lucian-ez", "Sett,Ezreal*3,Lucian*3,Nasus*3,Galio,K'Sante,Jhin,Yuumi"],
+ ["C", "True Damage 阿卡莉收割", "True Damage Cashout", "4-Cost Fast 8", "Hard", "Akali", "set-19-gu-damage", "Kennen,Qiyana,Ekko,Yone,Yasuo,Yorick,Akali,Pyke"],
+ ["C", "K/DA 阿璃阿卡莉", "FIRE/STARTER", "4-Cost Fast 8", "Easy", "Akali", "set-19-firestarter", "Lillia,Neeko,Gragas,Evelynn*3,Kai'Sa*3,Garen,Ahri,Leona,Akali"],
+ ["C", "殺戮者慨影卡特蓮娜", "Kaynarina", "1-Cost Reroll", "Easy", "Kayn", "set-19-kaynarina", "Elise*3,Katarina*3,Kayn*3,Sett*3,Camille,Nasus,Briar,K'Sante"],
+ ["C", "搖滾偶像汎洛克", "Rock Idol", "4-Cost Fast 8", "Easy", "Vayne", "set-19-rock-idol", "Olaf,Varus,Camille,Swain,Locke,Vayne,Yorick,Twisted Fate,Pyke"],
+ ["C", "重裝戰士卡爾瑟斯", "Karthus Juggs", "2-Cost Reroll", "Easy", "Karthus", "set-19-jugg-karthus", "Olaf,Taric*3,Annie*3,Karthus*3,Seraphine*3,Braum,Yorick,Zac"],
+ ["C", "心鋼 True Damage 姍娜", "Senna Steel", "3-Cost Reroll", "Hard", "Senna", "set-19-senna-steel", "Kennen,Sett,Ezreal,Lucian*3,Galio,K'Sante*3,Senna*3,Akali"],
+ ["C", "重裝戰士凱爾", "AP Juggs (Kayle)", "4-Cost Fast 8", "Medium", "Zac", "set-19-ap-juggs-kayle", "Jax,Braum,Yorick,Kayle,Zac,Vi,Annie,Olaf"],
+ ["C", "雷尼克頓艾希賈克斯", "Ashe Strikers", "2-Cost Reroll", "Medium", "Ashe", "set-19-ashe-reroll", "Ashe,Jax*3,Renekton*3,Bard,Galio,K'Sante,Zac,Vi"],
+ ["C", "叛徒重裝葛雷夫", "ReneGraves", "4-Cost Fast 8", "Medium", "Graves", "set-19-graves-juggs", "Taric,Samira,Evelynn,Yorick,Aurora,Graves,Zac,Vi,Pyke"],
+ ["X", "索娜上限陣", "Sona Max Cap", "Fast 9", "Hard", "Sona", "set-19-sona-max-cap", "Galio,K'Sante,Swain,Garen,Mel,Leona,Dr. Mundo,Smeech,Rakan,Sona"],
+ ["X", "古風剎雅 Fast 9", "BEAST Gu Feng", "Fast 9", "Hard", "Xayah", "set-19-gu-feng", "K'Sante,Alune,Leona,Wukong,Xayah,Dr. Mundo,Miss Fortune,Janna,Lee Sin"],
+ ["X", "救生員雷尼克頓慢刷", "Lifeguard on Duty Renekton", "2-Cost Reroll", "Easy", "Renekton", "set-19-lifeguard-on-duty-renekton", "Ashe*3,Jax,Renekton*3,Bard,Taric,K'Sante,Vi,Galio"],
+ ["X", "起舞莉莉亞慢刷", "Dancin N Prancin Lillia", "1-Cost Reroll", "Easy", "Lillia", "set-19-dancin-n-prancin-lillia", "Lillia*3,Neeko*3,Gragas*3,Ekko,Evelynn,Seraphine*3,Leona,Ahri"],
+ ["X", "電氣凱能慢刷", "He's Electric Kennen", "1-Cost Reroll", "Easy", "Kennen", "set-19-hes-electric-kennen", "Lillia,Kennen*3,Jax,Nasus,K'Sante,Leona,Akali,Ekko"],
+ ["X", "斧頭漸強歐拉夫慢刷", "Axe Crescendo Olaf", "1-Cost Reroll", "Easy", "Olaf", "set-19-axe-crescendo-olaf", "Olaf*3,Taric*3,Annie*3,Karthus*3,Braum,Yorick,Zac"],
+ ["X", "笑點賽特慢刷", "Punch Line Sett", "1-Cost Reroll", "Easy", "Sett", "set-19-punch-line-sett", "Kayn,Sett*3,Ezreal,K'Sante,Alune,Yone,Leona,Aphelios"],
+ ["X", "咬痕伊莉絲慢刷", "Bite Marks Elise", "1-Cost Reroll", "Easy", "Elise", "set-19-bite-marks-elise", "Elise*3,Annie,Swain,Tibbers,Aurora,Jinx,Shyvana,Gwen"],
+ ["X", "提伯斯安妮英雄增幅", "Tibbers, I Can't See the Stage Annie", "2-Cost Reroll", "Easy", "Annie", "set-19-tibbers-i-cant-see-the-stage-annie", "Tibbers*3,Gwen,K'Sante,Elise,Shyvana,Lux,Annie*3,Aurora,Swain"]
+].map(function(r){return {tier:r[0],zh:r[1],title:r[2],style:r[3],diff:r[4],main:r[5],slug:r[6],units:r[7].split(',').map(function(u){var p=u.split('*');return {n:p[0],s:p[1]?3:0};})};});
+
+/* closest Academy guide for each OP.GG comp (slug stored on the comp record) */
+function academyOf(c){
+  var slug=c.acad; if(!slug) return null;
+  for(var i=0;i<ACADEMY.length;i++) if(ACADEMY[i].slug===slug) return ACADEMY[i];
+  return null;
+}
+function academyUrl(a){ return "https://tftacademy.com/tierlist/comps"+(a.slug?"/"+a.slug:""); }
+
+
+/* ============ app UI (bottom-tab layout) ============ */
+var FRONT_SET = FRONT;
+function shortStyle(s){ return s.indexOf("Lvl ")===0 ? "重抽 "+s.slice(4) : s; }
+function pickPct(c){ return (c.pick/8*100).toFixed(2); }
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2400);
+}
+function copyText(text, okMsg){
+  function done(){ toast(okMsg); }
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("複製失敗，請手動選取"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+function unitHTML(name, stars, items, role){
+  var cost=costOf(name);
+  var itemHtml = items && items.length
+    ? '<span class="items" role="img" aria-label="'+esc(zhName(name))+' 推薦裝備：'+esc(items.map(itemZh).join("、"))+'">'
+      + items.map(function(k){
+          return '<img src="'+itemIcon(k)+'" alt="'+esc(itemZh(k))+'" title="'+esc(itemZh(k))+'" loading="lazy" decoding="async">';
+        }).join("")+'</span>'
+    : '<span class="items" aria-hidden="true"></span>';
+  return '<span class="unit cost-'+cost+(role?" role-"+role:"")+'" title="'+esc(zhName(name))+' · '+cost+' 費">'
+    + '<span class="tile">'+tileImg(name)
+    + (stars?'<span class="stars">'+stars+'</span>':"")
+    + '</span>'+itemHtml
+    + '<span class="uname">'+esc(zhName(name))+'</span></span>';
+}
+function rhythmText(c){
+  if(c.style==="Lvl 5") return "5 等慢刷：前期存錢，3-1 前後在 5 等刷出主 C 三星，再慢慢升等補羈絆。血量與經濟都要顧，刷不到三星就果斷轉升等保前四。";
+  if(c.style==="Lvl 6") return "6 等慢刷：2-1 升 4、2-5 升 5，3-2 升 6 後停下來慢刷主 C 與前排三星，刷滿再升 7、8 補齊陣容。";
+  if(c.style==="Lvl 7") return "7 等慢刷：正常升等節奏，3-2 升 6、4-1 升 7，在 7 等慢刷核心英雄三星，後期升 8 補高費卡。";
+  if(c.style==="Fast 8") return "Fast 8：前期用強勢過渡陣容保血存錢，4-2 升 8 大刷一波找齊核心四費卡，穩住後再升 9。";
+  return "Fast 9：前期連勝或連敗存經濟，快速升 9 找五費核心；對經濟與血量管理要求高，適合拿到經濟類增幅時玩。";
+}
+function boardHTML(c){
+  var cells={};
+  var front=c.units.filter(function(u,i){return i>0 && FRONT_SET[u];});
+  var back=c.units.filter(function(u,i){return i>0 && !FRONT_SET[u];});
+  var carry=c.units[0];
+  var frontCols=[3,2,4,1,5,0,6], backCols=[5,1,4,2,6,0,3];
+  front.forEach(function(u,i){
+    if(i<7) cells["0,"+frontCols[i]]=u; else cells["1,"+frontCols[i-7]]=u;
+  });
+  if(FRONT_SET[carry]) cells["1,3"]=carry; else cells["3,0"]=carry;
+  back.forEach(function(u,i){
+    var col=backCols[i%backCols.length];
+    if(cells["3,"+col]) col=(col+1)%7;
+    cells[i<6?"3,"+col:"2,"+col]=u;
+  });
+  var html='<div class="board" role="img" aria-label="'+esc(compZh(c))+' 建議站位">';
+  for(var r=0;r<4;r++){
+    html+='<div class="brow'+(r%2?" offset":"")+'">';
+    for(var col=0;col<7;col++){
+      var u=cells[r+","+col];
+      html+= u
+        ? '<div class="hexcell filled cost-'+costOf(u)+'"><div class="hex-in" style="background-image:linear-gradient(180deg,rgba(8,8,10,.25),rgba(8,8,10,.72)),url('+iconSrc(u)+')"><div><div class="hu">'+esc(zhName(u))+'</div><div class="hz">'+costOf(u)+' 費</div></div></div></div>'
+        : '<div class="hexcell"></div>';
+    }
+    html+='</div>';
+  }
+  return html+'</div>';
+}
+function holderHTML(h){
+  var name=h[0], role=h[1], items=h[2]||[];
+  return '<div class="holder cost-'+costOf(name)+'">'
+    + '<div class="holder-head"><span class="tile">'+tileImg(name)+'</span>'
+    + '<div><div class="holder-name">'+esc(zhName(name))+' · '+costOf(name)+' 費</div>'
+    + '<span class="role-tag role-'+role+'">'+ROLE_ZH[role]+'</span></div></div>'
+    + items.map(function(k){
+        var it=ITEMS[k]||[k,k,""];
+        return '<div class="item-row"><img src="'+itemIcon(k)+'" alt="'+esc(it[0])+'" loading="lazy" decoding="async">'
+          + '<div><div class="iname">'+esc(it[0])+'</div>'
+          + '<div class="irecipe">'+esc(it[2]||it[1])+'</div></div></div>';
+      }).join("")+'</div>';
+}
+
+function traitChipLabel(bp, key){
+  var m=String(bp).match(/^(.+?)\s*(\d+)\s*→/);
+  if(m) return m[1]+" "+m[2];
+  var n=String(bp).match(/(\d+)/);
+  if(n && String(bp).indexOf("開")===0) return EMBLEMS[key][0]+" "+n[1];
+  return EMBLEMS[key][0];
+}
+function compCardHTML(c, reason){
+  var idx=COMPS.indexOf(c);
+  var hItems=holderItems(c);
+  var units=c.units.map(function(u,i){
+    var stars=c.stars[i]===3?"★★★":(i===0?"★★":"");
+    var h=hItems[i];
+    return unitHTML(u, stars, h?h.items:null, h?h.role:null);
+  }).join("");
+  var equipLines=holdersOf(c).map(function(h){
+    var cls=h[1]==="tank"?" tank":(h[1]==="sup"?" sup":"");
+    return '<div class="equip-line"><span class="who'+cls+'">'+ROLE_ZH[h[1]]+' '+esc(zhName(h[0]))+'：</span>'
+      + h[2].map(function(k){
+          return '<span>'+esc(itemZh(k))+'</span><img src="'+itemIcon(k)+'" alt="" loading="lazy" decoding="async">';
+        }).join("")+'</div>';
+  }).join("");
+  var emb=emblemOf(c);
+  var embPill=emb
+    ? '<div class="emblem-pill level-'+emb[0]+'"><img src="'+emblemIcon(emb[1])+'" alt="" loading="lazy" decoding="async">'
+      + '<div><b>'+EMBLEM_LEVEL[emb[0]]+'：'+esc(emblemZh(emb[1]))+'</b> → 給'+esc(zhName(emb[2]))
+      + '<span> · '+esc(emb[3])+' · '+esc(EMBLEMS[emb[1]][3])+'</span></div></div>'
+    : "";
+  var acad=academyOf(c);
+  var traitChips="";
+  if(emb){
+    traitChips='<div class="trait-chips"><span class="trait-chip">'+esc(traitChipLabel(emb[3],emb[1]))+'</span>'
+      +(emb[5]?'<span class="trait-chip">'+esc(traitChipLabel(emb[7],emb[5]))+'</span>':"")
+      +(acad?'<span class="trait-chip acad">Academy '+acad.tier+(acad.tier==="X"?" 情境":" 級")+'</span>':"")
+      +'</div>';
+  }
+  var copySummary=c.units.map(function(u){return zhName(u);}).join("、")
+    +"｜"+holdersOf(c).map(function(h){return ROLE_ZH[h[1]]+zhName(h[0])+"："+h[2].map(itemZh).join("、");}).join("；");
+  var embDetail=emb
+    ? '<h3>轉職徽章需求</h3><p><b>'+esc(emblemZh(emb[1]))+'</b>（'+EMBLEM_LEVEL[emb[0]]+'）給 <b>'
+      +esc(zhName(emb[2]))+'</b>，'+esc(emb[3])+'。'+esc(emb[4])+'<br>取得方式：'+esc(EMBLEMS[emb[1]][3])
+      +(emb[5]?'<br>替代選擇：'+esc(emblemZh(emb[5]))+' → 給'+esc(zhName(emb[6]))+'，'+esc(emb[7])
+        +'（'+esc(EMBLEMS[emb[5]][3])+'）':"")+'</p>'
+    : "";
+  return (reason?'<p class="match-reason">'+esc(reason)+'</p>':"")
+    + '<article class="comp tier-'+c.tier+'" data-idx="'+idx+'">'
+    + '<div class="comp-top"><span class="tier-badge">'+c.tier+'</span>'
+    + '<div class="comp-name"><h2>'+esc(compZh(c))+'</h2>'
+    + '<div class="comp-sub">'+esc(shortStyle(c.style))+' · '+diffLabel(c.diff)+' · 全球白金以上</div></div>'
+    + '<button class="guide-btn" data-guide aria-expanded="false">攻略</button></div>'
+    + '<div class="units">'+units+'</div>'
+    + '<div class="equip-label">最佳完美裝備</div>'+equipLines
+    + traitChips
+    + embPill
+    + '<div class="comp-stats">平均 <b>'+c.avg.toFixed(2)+'</b> 名 · 前四 <b>'+c.top4.toFixed(1)+'%</b> · 吃雞 <b>'
+    + c.win.toFixed(1)+'%</b> · 選用率 <b>'+pickPct(c)+'%</b> · 樣本 '+c.games.toLocaleString("en-US")+' 場</div>'
+    + '<hr class="comp-divider">'
+    + '<div class="copy-label">陣容規劃代碼</div>'
+    + '<div class="copy-box">'+esc(c.code||copySummary)+'</div>'
+    + '<div class="copy-row"><button class="ghost-btn" data-copycode="'+idx+'">複製代碼</button>'
+    + '<button class="ghost-btn" data-copy="'+idx+'">複製攻略</button></div>'
+    + '<div class="comp-detail">'
+    +   '<h3>建議站位</h3>'+boardHTML(c)
+    +   '<p style="color:var(--faint);font-size:12.5px;margin-top:9px">前排（上排）承傷、後排輸出，主 C 放角落避開刺客與範圍技能；實際站位依對手陣容左右對調。</p>'
+    +   '<h3>升等節奏</h3><p>'+rhythmText(c)+'</p>'
+    +   embDetail
+    +   '<h3>裝備推薦與合成</h3><div class="holder-grid">'+holdersOf(c).map(holderHTML).join("")+'</div>'
+    +   '<h3>數據表現</h3><ul>'
+    +   '<li>OP.GG 梯隊 <b>'+c.tier+' 級</b>（OP Score 第 '+c.rank+' 名）· 平均名次 '+c.avg.toFixed(2)+' · 前四率 '+c.top4.toFixed(2)+'% · 勝率 '+c.win.toFixed(2)+'%</li>'
+    +   (acad?'<li>TFT Academy（19.2）評為 <b>'+acad.tier+(acad.tier==="X"?" 級情境限定":" 級")
+        +'</b>：<a class="ext-link" href="'+academyUrl(acad)+'" target="_blank" rel="noopener">'+esc(acad.zh)+' 攻略</a></li>'
+        :'<li>TFT Academy（19.2）專家榜未收錄這套</li>')
+    +   '<li>'+(c.pick>=0.35?"熱門陣容，容易被同行卡牌，提早確認沒人搶再投入。"
+        :c.pick<=0.1?"冷門陣容，較少人搶牌，刷三星的成功率更高。"
+        :"選用率適中，留意大廳是否有人同行。")+'</li></ul>'
+    + '</div></article>';
+}
+function copyComp(idx){
+  var c=COMPS[idx];
+  var emb=emblemOf(c);
+  var lines=[compZh(c)+"（"+c.tier+" 級 · "+shortStyle(c.style)+" · "+diffLabel(c.diff)+"）",
+    c.units.map(function(u){return zhName(u)+"（"+costOf(u)+"費）";}).join("、")];
+  if(emb) lines.push("轉職徽章（"+EMBLEM_LEVEL[emb[0]]+"）："+emblemZh(emb[1])+" → 給"+zhName(emb[2])
+    +"（"+emb[3]+"；"+EMBLEMS[emb[1]][3]+"）");
+  lines.push("最佳完美裝備");
+  holdersOf(c).forEach(function(h){
+    lines.push(ROLE_ZH[h[1]]+" "+zhName(h[0])+"："+h[2].map(itemZh).join("、"));
+  });
+  lines.push("平均 "+c.avg.toFixed(2)+" 名 · 前四 "+c.top4.toFixed(1)+"% · 吃雞 "+c.win.toFixed(1)
+    +"%（OP.GG 19.2 白金以上快照）");
+  if(c.code) lines.push("陣容規劃代碼："+c.code);
+  copyText(lines.join("\n"), "已複製 "+compZh(c)+" 攻略");
+}
+
+/* ---------- tab switching ---------- */
+var VIEWS=["home","mine","hex","emblem","prism","academy"];
+function showView(v){
+  VIEWS.forEach(function(x){
+    document.getElementById("view-"+x).hidden = x!==v;
+  });
+  document.querySelectorAll(".bottomnav button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-tab")===v);
+  });
+  window.scrollTo({top:0});
+}
+document.querySelectorAll(".bottomnav button").forEach(function(b){
+  b.addEventListener("click", function(){ showView(b.getAttribute("data-tab")); });
+});
+function jumpToComp(idx){
+  homeState.tier="all"; homeState.q="";
+  $("#homeSearch").value="";
+  document.querySelectorAll("#tierChips .chip").forEach(function(x){
+    x.classList.toggle("active", x.getAttribute("data-tier")==="all");
+  });
+  renderHome();
+  showView("home");
+  var card=document.querySelector('#compList .comp[data-idx="'+idx+'"]');
+  if(card){
+    card.classList.add("open");
+    var btn=card.querySelector("[data-guide]");
+    if(btn){ btn.textContent="收起"; btn.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+    setTimeout(function(){ card.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  }
+}
+document.addEventListener("click", function(e){
+  var guide=e.target.closest("[data-guide]");
+  if(guide){
+    var card=guide.closest(".comp");
+    var open=card.classList.toggle("open");
+    guide.textContent=open?"收起":"攻略";
+    guide.classList.toggle("open",open);
+    guide.setAttribute("aria-expanded",open?"true":"false");
+    return;
+  }
+  var copy=e.target.closest("[data-copy]");
+  if(copy){ copyComp(+copy.getAttribute("data-copy")); return; }
+  var copyCode=e.target.closest("[data-copycode]");
+  if(copyCode){ var cc=COMPS[+copyCode.getAttribute("data-copycode")];
+    copyText(cc.code||"", "已複製 "+compZh(cc)+" 規劃代碼"); return; }
+  var jump=e.target.closest("[data-jump]");
+  if(jump){ jumpToComp(+jump.getAttribute("data-jump")); return; }
+  var gj=e.target.closest("[data-gearjump]");
+  if(gj){ jumpToGear(+gj.getAttribute("data-gearjump")); return; }
+  var row=e.target.closest("[data-rowtoggle]");
+  if(row){ row.closest(".list-row").classList.toggle("open"); return; }
+});
+
+/* ---------- header menu ---------- */
+var menu=$("#menu");
+$("#menuBtn").addEventListener("click", function(e){
+  e.stopPropagation();
+  var open=menu.hidden;
+  menu.hidden=!open;
+  $("#menuBtn").setAttribute("aria-expanded",open?"true":"false");
+});
+document.addEventListener("click", function(e){
+  if(!menu.hidden && !e.target.closest("#menu")) menu.hidden=true;
+});
+$("#plusBtn").addEventListener("click", function(){ showView("mine"); setMineTab("pick"); });
+$("#handBtn").addEventListener("click", function(){ showView("mine"); setMineTab("pick"); });
+$("#updateBtn").addEventListener("click", function(){
+  toast("目前顯示 12/17 08:48 OP.GG 快照，點右上 ⋯ 可開即時榜單");
+});
+$("#menuSource").addEventListener("click", function(){
+  menu.hidden=true; showView("home");
+  setTimeout(function(){ $("#sourceNote").scrollIntoView({behavior:"smooth"}); },60);
+});
+var academyRendered=false;
+$("#menuAcademy").addEventListener("click", function(){
+  menu.hidden=true;
+  if(!academyRendered){ renderAcademyAll(); academyRendered=true; }
+  showView("academy");
+});
+$("#academyBack").addEventListener("click", function(){ showView("home"); });
+
+/* ---------- home ---------- */
+var homeState={sort:"avg",tier:"all",q:""};
+function renderHome(){
+  var q=homeState.q.trim().toLowerCase();
+  var list=COMPS.filter(function(c){
+    if(homeState.tier==="core"){
+      var emb=emblemOf(c); if(!emb||emb[0]!=="core") return false;
+    } else if(homeState.tier!=="all" && c.tier!==homeState.tier) return false;
+    if(q){
+      var emb2=emblemOf(c);
+      var hay=(c.name+" "+compZh(c)+" "+c.units.join(" ")+" "
+        +c.units.map(function(u){return ZH[u]||"";}).join(" ")
+        +(emb2?" 徽章 "+emblemZh(emb2[1])+" "+EMBLEMS[emb2[1]][1]:"")).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    return homeState.sort==="rank" ? a.rank-b.rank : a.avg-b.avg;
+  });
+  $("#compList").innerHTML=list.length
+    ? list.map(function(c){return compCardHTML(c);}).join("")
+    : '<div class="empty"><b>找不到符合的陣容</b>換個關鍵字，或清除梯隊篩選再試。</div>';
+}
+document.querySelectorAll("#view-home .seg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#view-home .seg button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); homeState.sort=b.getAttribute("data-sort"); renderHome();
+  });
+});
+document.querySelectorAll("#tierChips .chip").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#tierChips .chip").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); homeState.tier=b.getAttribute("data-tier"); renderHome();
+  });
+});
+$("#homeSearch").addEventListener("input", function(e){ homeState.q=e.target.value; renderHome(); });
+
+/* ---------- champions derived from gear data ---------- */
+function baseName(en){
+  return en.replace(/ \(.*\)$/,"").replace("Nunu & Willump","Nunu");
+}
+var CHAMPS=[];
+(function(){
+  var seen={};
+  CHAMP_GEAR.forEach(function(g,i){
+    var base=baseName(g[0]);
+    if(seen[base]) return;
+    seen[base]=true;
+    CHAMPS.push({
+      name:base,
+      zh:g[1].replace(/ \(.*\)$/,""),
+      cost:g[3],
+      stem:base==="Akali"?"Akali":g[9],
+      gearIdx:i
+    });
+  });
+})();
+function champByName(n){
+  for(var i=0;i<CHAMPS.length;i++) if(CHAMPS[i].name===n) return CHAMPS[i];
+  return null;
+}
+function costChipsHTML(){
+  var html='<button class="chip active" data-cost="all">全部費用</button>';
+  [1,2,3,4,5,7].forEach(function(c){
+    html+='<button class="chip" data-cost="'+c+'">'+c+' 費</button>';
+  });
+  return html;
+}
+function wireCostChips(el, state, render){
+  el.innerHTML=costChipsHTML();
+  el.querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      el.querySelectorAll(".chip").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active"); state.cost=b.getAttribute("data-cost"); render();
+    });
+  });
+}
+
+/* ---------- mine: pick ---------- */
+function setMineTab(t){
+  document.querySelectorAll("#view-mine .seg button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-mine")===t);
+  });
+  $("#mine-pick").hidden=t!=="pick";
+  $("#mine-gear").hidden=t!=="gear";
+}
+document.querySelectorAll("#view-mine .seg button").forEach(function(b){
+  b.addEventListener("click", function(){ setMineTab(b.getAttribute("data-mine")); });
+});
+var pickState={cost:"all",q:""};
+var hand=[];
+function renderHand(){
+  $("#handCount").textContent=hand.length;
+  $("#handPicked").innerHTML=hand.map(function(n){
+    var ch=champByName(n);
+    return '<button class="picked-chip" data-unpick="'+esc(n)+'">'+esc(ch?ch.zh:zhName(n))+'<i>×</i></button>';
+  }).join("");
+  document.querySelectorAll("[data-unpick]").forEach(function(b){
+    b.addEventListener("click", function(){ toggleHand(b.getAttribute("data-unpick")); });
+  });
+  var box=$("#handResults");
+  if(!hand.length){ box.innerHTML=""; return; }
+  var list=COMPS.filter(function(c){
+    return hand.every(function(n){ return c.units.indexOf(n)>-1; });
+  }).sort(function(a,b){return a.avg-b.avg;});
+  box.innerHTML='<h3 class="sec-title">同時包含這些棋子的陣容 <span class="count-pill">'+list.length+' 套</span></h3>'
+    + (list.length
+      ? list.map(function(c){return compCardHTML(c);}).join("")
+      : '<div class="empty"><b>沒有陣容同時包含這些棋子</b>拿掉一位棋子，或換個核心再試。</div>');
+}
+function toggleHand(n){
+  var i=hand.indexOf(n);
+  if(i>-1) hand.splice(i,1); else hand.push(n);
+  renderHand(); renderPickGrid();
+}
+function renderPickGrid(){
+  var q=pickState.q.trim().toLowerCase();
+  var html="";
+  [1,2,3,4,5,7].forEach(function(cost){
+    if(pickState.cost!=="all" && +pickState.cost!==cost) return;
+    var list=CHAMPS.filter(function(ch){
+      if(ch.cost!==cost) return false;
+      if(!q) return true;
+      return ch.name.toLowerCase().indexOf(q)>-1 || ch.zh.indexOf(q)>-1;
+    }).sort(function(a,b){return a.zh.localeCompare(b.zh,"zh-Hant");});
+    if(!list.length) return;
+    html+='<div class="cost-head">'+cost+' 費</div><div class="pick-grid">'
+      + list.map(function(ch){
+          var on=hand.indexOf(ch.name)>-1;
+          return '<button class="pick cost-'+ch.cost+(on?" on":"")+'" data-pick="'+esc(ch.name)
+            +'" aria-pressed="'+on+'" title="'+esc(ch.zh)+' · '+ch.cost+' 費">'
+            + '<span class="check">✓</span>'
+            + '<span class="tile"><img src="'+champImgByStem(ch.stem)+'" alt="'+esc(ch.zh)
+            +'" loading="lazy" decoding="async"></span>'
+            + '<span class="uname">'+esc(ch.zh)+'</span></button>';
+        }).join("")+'</div>';
+  });
+  $("#pickGrid").innerHTML=html||'<div class="empty"><b>找不到這位棋子</b>換個中文名再試。</div>';
+  document.querySelectorAll("[data-pick]").forEach(function(b){
+    b.addEventListener("click", function(){ toggleHand(b.getAttribute("data-pick")); });
+  });
+}
+wireCostChips($("#pickCostChips"), pickState, renderPickGrid);
+$("#pickSearch").addEventListener("input", function(e){ pickState.q=e.target.value; renderPickGrid(); });
+
+/* ---------- mine: gear ---------- */
+var gearState={cost:"all",q:""};
+function gearRowHTML(g, gi){
+  var name=g[0], zh=g[1], id=g[2], cost=g[3], avg=g[4], top4=g[5], win=g[6], games=g[7], items=g[8], stem=g[9];
+  var url="https://op.gg/zh-tw/tft/meta-trends/champion/"+id+"?region=global&tier=PLATINUM%2B&window=72";
+  var trio=items.slice(0,3).map(function(k){
+    return '<span class="trio-item"><img src="'+itemIcon(k)+'" alt="" loading="lazy" decoding="async">'
+      +esc(itemZh(k))+'</span>';
+  }).join("");
+  var rows=items.map(function(k,i){
+    var it=ITEMS[k]||[k,k,""];
+    var core=i<3;
+    return '<div class="gear-item'+(core?" core":"")+'"><span class="rank">'+(i+1)+'</span>'
+      + '<img src="'+itemIcon(k)+'" alt="'+esc(it[0])+'" loading="lazy" decoding="async">'
+      + '<div><div class="iname">'+esc(it[0])+'</div>'
+      + '<div class="irecipe">'+esc(it[2]||it[1])+'</div></div>'
+      + '<span class="gear-tag '+(core?"core":"alt")+'">'+(core?"核心":"替代")+'</span></div>';
+  }).join("");
+  return '<div class="list-row cost-'+cost+'" data-gidx="'+gi+'">'
+    + '<button class="list-row-main" data-rowtoggle aria-label="'+esc(zh)+' 裝備排行">'
+    + '<span class="tile"><img src="'+champImgByStem(stem)+'" alt="'+esc(zh)+'" loading="lazy" decoding="async"></span>'
+    + '<span class="row-name"><b>'+esc(zh)+' · '+cost+' 費</b>'
+    + '<span>點看推薦三件套與裝備排行</span></span>'
+    + '<span class="chev" aria-hidden="true">›</span></button>'
+    + '<div class="row-detail">'
+    + '<div class="gear-stats">平均名次 <b>'+avg.toFixed(2)+'</b> · 前四率 <b>'+top4.toFixed(1)
+    + '%</b> · 勝率 <b>'+win.toFixed(1)+'%</b> · 樣本 '+games.toLocaleString("en-US")+' 場（OP.GG 白金以上近 72 小時）</div>'
+    + '<div class="equip-label">推薦三件套</div><div class="trio">'+trio+'</div>'
+    + '<div class="equip-label">裝備排行（OP.GG 推薦順序）</div>'+rows
+    + '<p style="margin:11px 0 0"><a class="ext-link" href="'+url+'" target="_blank" rel="noopener">在 OP.GG 看 '+esc(zh)+' 完整出裝 →</a></p>'
+    + '</div></div>';
+}
+function renderGear(){
+  var q=gearState.q.trim().toLowerCase();
+  var list=CHAMP_GEAR.map(function(g,i){return {g:g,i:i};}).filter(function(o){
+    var g=o.g;
+    if(gearState.cost!=="all" && g[3]!==+gearState.cost) return false;
+    if(!q) return true;
+    var hay=(g[0]+" "+g[1]+" "+g[8].map(function(k){
+      var it=ITEMS[k]; return it?it[0]+" "+it[1]:k; }).join(" ")).toLowerCase();
+    return hay.indexOf(q)>-1;
+  });
+  list.sort(function(a,b){ return b.g[3]-a.g[3] || a.i-b.i; });
+  $("#gearList").innerHTML=list.length
+    ? list.map(function(o){return gearRowHTML(o.g,o.i);}).join("")
+    : '<div class="empty"><b>找不到符合的棋子或裝備</b>換個關鍵字，或清除費用篩選再試。</div>';
+}
+wireCostChips($("#gearCostChips"), gearState, renderGear);
+$("#gearSearch").addEventListener("input", function(e){ gearState.q=e.target.value; renderGear(); });
+function jumpToGear(gi){
+  gearState.cost="all"; gearState.q="";
+  $("#gearSearch").value="";
+  document.querySelectorAll("#gearCostChips .chip").forEach(function(x){
+    x.classList.toggle("active", x.getAttribute("data-cost")==="all");
+  });
+  renderGear();
+  showView("mine"); setMineTab("gear");
+  var row=document.querySelector('#gearList .list-row[data-gidx="'+gi+'"]');
+  if(row){
+    row.classList.add("open");
+    setTimeout(function(){ row.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  }
+}
+
+/* ---------- emblem helpers ---------- */
+var LEVEL_LABEL={core:"必備",rec:"推薦",opt:"可選",alt:"替代"};
+var LEVEL_WEIGHT={core:0,rec:1,alt:2,opt:3};
+function emblemComps(key){
+  var out=[];
+  COMPS.forEach(function(c,i){
+    var e=COMP_EMBLEM[i];
+    if(!e) return;
+    if(e[1]===key) out.push({c:c,level:e[0],holder:e[2],bp:e[3],note:e[4]});
+    else if(e[5]===key) out.push({c:c,level:"alt",holder:e[6],bp:e[7],note:e[7]});
+  });
+  out.sort(function(a,b){
+    return LEVEL_WEIGHT[a.level]-LEVEL_WEIGHT[b.level] || a.c.avg-b.c.avg;
+  });
+  return out;
+}
+function miniCompHTML(o){
+  var c=o.c;
+  return '<button class="mini-comp" data-jump="'+COMPS.indexOf(c)+'">'
+    + '<span class="tier-pill t-'+c.tier+'">'+c.tier+'</span>'
+    + '<span class="mc-name"><b>'+esc(compZh(c))+'</b>'
+    + '<span>'+LEVEL_LABEL[o.level]+' · 給'+esc(zhName(o.holder))+' · '+esc(o.bp)+'</span></span>'
+    + '<span class="mc-avg"><b>'+c.avg.toFixed(2)+'</b>平均名次</span></button>';
+}
+function emblemTileHTML(key, on, dataAttr){
+  return '<button class="emblem-tile'+(on?" on":"")+'" '+dataAttr+'="'+key+'" aria-pressed="'+!!on+'">'
+    + '<span class="check">✓</span>'
+    + '<img src="'+emblemIcon(key)+'" alt="" loading="lazy" decoding="async">'
+    + '<span>'+esc(emblemZh(key))+'</span></button>';
+}
+
+/* ---------- hex ---------- */
+var ELUSIVE=["hyperpop","slayer","choreographer","juggernaut","manager","truedamage","jazz"];
+/* slayer is craftable; elusive six per data: */
+ELUSIVE=["hyperpop","choreographer","juggernaut","manager","truedamage","jazz"];
+var hexSel=null;
+function renderHex(){
+  $("#hexEmblemGrid").innerHTML=ELUSIVE.map(function(k){
+    return emblemTileHTML(k, hexSel===k, "data-hexemb");
+  }).join("");
+  document.querySelectorAll("[data-hexemb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k=b.getAttribute("data-hexemb");
+      hexSel=hexSel===k?null:k;
+      renderHex();
+    });
+  });
+  var box=$("#hexResults");
+  if(!hexSel){
+    box.innerHTML='<p class="note">先選一種無法合成的徽章，這裡會顯示拿到它時最適合的陣容。</p>';
+  } else {
+    var list=emblemComps(hexSel).slice(0,5);
+    box.innerHTML='<h3 class="sec-title">拿到'+esc(emblemZh(hexSel))+'時優先考慮</h3>'
+      + (list.length?list.map(miniCompHTML).join("")
+        :'<div class="empty"><b>目前榜單沒有陣容推薦這枚徽章</b>可以先當作轉陣容的彈性選項。</div>');
+  }
+  var core=[];
+  COMPS.forEach(function(c,i){
+    var e=COMP_EMBLEM[i];
+    if(e&&e[0]==="core") core.push({c:c,level:"core",holder:e[2],bp:emblemZh(e[1])+" · "+e[3]});
+  });
+  core.sort(function(a,b){return a.c.avg-b.c.avg;});
+  $("#hexCoreList").innerHTML=core.map(miniCompHTML).join("");
+  var fast=COMPS.filter(function(c){return c.style.indexOf("Fast")===0;}).length;
+  var roll=COMPS.filter(function(c){return c.style.indexOf("Lvl")===0;}).length;
+  var need=COMPS.filter(function(c,i){
+    var e=COMP_EMBLEM[i]; return e&&(e[0]==="core"||e[0]==="rec");
+  }).length;
+  var guides=[
+    ["經濟類增幅","適合 Fast 8／Fast 9 陣容（榜上 "+fast+" 套）：先存錢升等，靠高費核心上限吃雞。拿到經濟增幅時，優先往古典樂燼、編舞者阿璃這類升等陣容靠。"],
+    ["戰力／刷牌類增幅","適合慢刷陣容（榜上 "+roll+" 套）：在 5～7 等刷出三星主 C。拿到重抽或戰力增幅時，優先考慮重裝戰士艾希、保鑣賈克斯、叛徒姬亞娜。"],
+    ["徽章類增幅","榜上 "+need+" 套陣容是必備或推薦徽章。增幅出現羈絆徽章時，先到「徽章神器 → 徽章開局」選下你手上的徽章，看最適合的前 5 名再決定。"]
+  ];
+  $("#hexGuide").innerHTML=guides.map(function(g){
+    return '<div class="list-row"><div style="padding:15px">'
+      + '<div style="font-weight:900;font-size:16px;margin-bottom:5px">'+g[0]+'</div>'
+      + '<div style="color:var(--muted);font-size:13.5px;line-height:1.7">'+g[1]+'</div></div></div>';
+  }).join("");
+}
+
+/* ---------- emblem tab ---------- */
+function setEmbTab(t){
+  document.querySelectorAll("#view-emblem .seg button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-emb")===t);
+  });
+  ["effect","artifact","start"].forEach(function(x){
+    document.getElementById("emb-"+x).hidden=x!==t;
+  });
+}
+document.querySelectorAll("#view-emblem .seg button").forEach(function(b){
+  b.addEventListener("click", function(){ setEmbTab(b.getAttribute("data-emb")); });
+});
+var EMBLEM_ORDER=["hyperpop","slayer","choreographer","hitmaker","juggernaut",
+  "bodyguard","manager","swiftstriker","frontman","illbeats",
+  "renegade","pentakill","truedamage","rock","classical",
+  "heartsteel","beachpop","ionic","arcanist","prodigy","kda","jazz"];
+function renderEmblemEffect(){
+  var rows=EMBLEM_ORDER.map(function(k){
+    var list=emblemComps(k);
+    var best=list.length?Math.min.apply(null,list.map(function(o){return o.c.avg;})):99;
+    return {k:k,list:list,best:best};
+  }).filter(function(r){return r.list.length;})
+    .sort(function(a,b){return a.best-b.best;});
+  $("#emblemEffectList").innerHTML=rows.map(function(r){
+    return '<div class="list-row">'
+      + '<button class="list-row-main" data-rowtoggle>'
+      + '<span class="tile" style="border-color:#333845"><img src="'+emblemIcon(r.k)
+      + '" alt="" loading="lazy" decoding="async" style="object-fit:contain;padding:7px"></span>'
+      + '<span class="row-name"><b>'+esc(emblemZh(r.k))+'</b>'
+      + '<span>'+esc(EMBLEMS[r.k][3])+'</span></span>'
+      + '<span class="row-side keep">最佳 <b>'+r.best.toFixed(2)+'</b> 名 · '+r.list.length+' 套</span>'
+      + '<span class="chev" aria-hidden="true">›</span></button>'
+      + '<div class="row-detail">'+r.list.map(miniCompHTML).join("")+'</div></div>';
+  }).join("");
+}
+var ARTIFACTS=[
+  ["dawncore","神器（無法合成）"],["goldcollector","神器（無法合成）"],
+  ["scrollbeast","神器（無法合成）"],["scrollheaven","神器（無法合成）"],
+  ["thief","特殊裝備"],["tacticianscrown","特殊裝備"]
+];
+function renderArtifacts(){
+  var rows=ARTIFACTS.map(function(a){
+    var key=a[0], users=[];
+    CHAMP_GEAR.forEach(function(g,i){
+      var pos=g[8].indexOf(key);
+      if(pos>-1) users.push({g:g,i:i,pos:pos});
+    });
+    users.sort(function(x,y){return x.g[4]-y.g[4];});
+    var best=users.length?users[0].g[4]:99;
+    return {key:key,kind:a[1],users:users,best:best};
+  }).filter(function(r){return r.users.length;})
+    .sort(function(a,b){return a.best-b.best;});
+  $("#artifactList").innerHTML=rows.map(function(r){
+    var detail=r.users.map(function(u){
+      var g=u.g;
+      return '<button class="mini-comp" data-gearjump="'+u.i+'">'
+        + '<span class="tile cost-'+g[3]+'" style="width:42px;height:42px;flex:none;border-radius:10px;position:relative;overflow:hidden;border:2.5px solid #4a4a52;background:#14161c;display:block">'
+        + '<img src="'+champImgByStem(g[9])+'" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%"></span>'
+        + '<span class="mc-name"><b>'+esc(g[1])+' · '+g[3]+' 費</b>'
+        + '<span>推薦裝備第 '+(u.pos+1)+' 件 · 前四 '+g[5].toFixed(1)+'% · 勝率 '+g[6].toFixed(1)+'%</span></span>'
+        + '<span class="mc-avg"><b>'+g[4].toFixed(2)+'</b>平均名次</span></button>';
+    }).join("");
+    return '<div class="list-row">'
+      + '<button class="list-row-main" data-rowtoggle>'
+      + '<span class="tile" style="border-color:#6b5830"><img src="'+itemIcon(r.key)
+      + '" alt="" loading="lazy" decoding="async"></span>'
+      + '<span class="row-name"><b>'+esc(itemZh(r.key))+'</b><span>'+r.kind+'</span></span>'
+      + '<span class="row-side keep">最佳 <b>'+r.best.toFixed(2)+'</b> 名 · '+r.users.length+' 位</span>'
+      + '<span class="chev" aria-hidden="true">›</span></button>'
+      + '<div class="row-detail">'+detail+'</div></div>';
+  }).join("");
+}
+var embStartSel=[];
+function renderEmbStart(){
+  $("#embStartCount").textContent="已選 "+embStartSel.length+"/3";
+  $("#embStartGrid").innerHTML=EMBLEM_ORDER.map(function(k){
+    return emblemTileHTML(k, embStartSel.indexOf(k)>-1, "data-startemb");
+  }).join("");
+  document.querySelectorAll("[data-startemb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k=b.getAttribute("data-startemb");
+      var i=embStartSel.indexOf(k);
+      if(i>-1) embStartSel.splice(i,1);
+      else if(embStartSel.length>=3){ toast("最多選 3 個徽章"); return; }
+      else embStartSel.push(k);
+      renderEmbStart();
+    });
+  });
+  var box=$("#embStartResults");
+  if(!embStartSel.length){
+    box.innerHTML='<p class="note">先選徽章，這裡會顯示最適合的陣容。</p>';
+    return;
+  }
+  var scored=[];
+  COMPS.forEach(function(c,i){
+    var e=COMP_EMBLEM[i];
+    if(!e) return;
+    var score=0, hits=[];
+    if(embStartSel.indexOf(e[1])>-1){
+      score+=e[0]==="core"?30:e[0]==="rec"?22:10;
+      hits.push(emblemZh(e[1])+"（"+LEVEL_LABEL[e[0]]+"，給"+zhName(e[2])+"）");
+    }
+    if(e[5]&&embStartSel.indexOf(e[5])>-1){
+      score+=14;
+      hits.push(emblemZh(e[5])+"（替代，給"+zhName(e[6])+"）");
+    }
+    if(score>0) scored.push({c:c,score:score-c.avg,hits:hits});
+  });
+  scored.sort(function(a,b){return b.score-a.score;});
+  var top=scored.slice(0,5);
+  box.innerHTML='<h3 class="sec-title">最適合的陣容前 '+top.length+' 名</h3>'
+    + (top.length
+      ? top.map(function(o){
+          return compCardHTML(o.c,"命中："+o.hits.join("、"));
+        }).join("")
+      : '<div class="empty"><b>這組徽章沒有對應的上榜陣容</b>換一枚徽章，或到「徽章效益」看單枚徽章的排行。</div>');
+}
+
+/* ---------- prism ---------- */
+function renderPrism(){
+  var groups={};
+  COMPS.forEach(function(c,i){
+    var e=COMP_EMBLEM[i];
+    if(!e) return;
+    if(!groups[e[1]]) groups[e[1]]={key:e[1],bps:{},list:[]};
+    groups[e[1]].bps[e[3]]=true;
+    groups[e[1]].list.push({c:c,level:e[0],holder:e[2],bp:e[3]});
+  });
+  var rows=Object.keys(groups).map(function(k){
+    var g=groups[k];
+    g.list.sort(function(a,b){return a.c.avg-b.c.avg;});
+    g.best=g.list[0].c.avg;
+    g.target=0;
+    Object.keys(g.bps).forEach(function(bp){
+      var m=bp.match(/→\s*(\d+)/);
+      if(m) g.target=Math.max(g.target,+m[1]);
+    });
+    return g;
+  }).sort(function(a,b){ return b.target-a.target || a.best-b.best; });
+  $("#prismList").innerHTML=rows.map(function(g){
+    var chips=Object.keys(g.bps).map(function(bp){
+      return '<span class="bp-chip">'+esc(bp)+'</span>';
+    }).join("");
+    return '<div class="list-row">'
+      + '<button class="list-row-main" data-rowtoggle>'
+      + '<span class="tile" style="border-color:#333845"><img src="'+emblemIcon(g.key)
+      + '" alt="" loading="lazy" decoding="async" style="object-fit:contain;padding:7px"></span>'
+      + '<span class="row-name"><b>'+esc(EMBLEMS[g.key][0])+'</b>'
+      + '<span class="bp-chips">'+chips+'</span></span>'
+      + '<span class="row-side keep">'+g.list.length+' 套可跳檔<br>最佳平均 <b>'+g.best.toFixed(2)+'</b> 名</span>'
+      + '<span class="chev" aria-hidden="true">›</span></button>'
+      + '<div class="row-detail"><p class="note" style="margin-top:0">取得方式：'+esc(EMBLEMS[g.key][3])
+      + '。以下陣容拿到'+esc(emblemZh(g.key))+'可跳一檔，點陣容看攻略。</p>'
+      + g.list.map(miniCompHTML).join("")+'</div></div>';
+  }).join("");
+}
+
+/* ---------- academy ---------- */
+var TIER_RANK={S:0,A:1,B:2,C:3,D:4,X:4};
+function verdictOf(c,a){
+  if(a.tier==="X") return ["situational","情境限定 · 分歧大"];
+  if(c.tier==="S"&&a.tier==="A") return ["consensus","共識強勢"];
+  if(TIER_RANK[a.tier]===TIER_RANK[c.tier]) return ["same","兩榜一致"];
+  if(TIER_RANK[a.tier]>TIER_RANK[c.tier]) return ["lower","Academy 較保守"];
+  return ["higher","Academy 更看好"];
+}
+function tierPill(t){ return '<span class="tier-pill t-'+t+'" style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-weight:900;font-size:13px;color:#241d12;margin-right:7px;vertical-align:-6px">'+t+'</span>'; }
+function acadStyleLabel(s){
+  return s.replace("Reroll","慢刷").replace("-Cost"," 費").replace("  "," ");
+}
+function renderAcademyAll(){
+  var rows=COMPS.slice().sort(function(a,b){return a.avg-b.avg;}).map(function(c){
+    var a=academyOf(c);
+    var left='<div class="side-name">'+tierPill(c.tier)+esc(compZh(c))+'</div>'
+      + '<div class="side-sub">OP.GG 19.2 · OP Score 第 '+c.rank+' 名 · 平均名次 '+c.avg.toFixed(2)
+      + ' · 前四率 '+c.top4.toFixed(2)+'%</div>';
+    if(!a){
+      return '<div class="compare-row">'+left
+        + '<div class="side-name" style="margin-top:7px">Academy 未收錄</div>'
+        + '<span class="verdict situational">僅 OP.GG 有</span></div>';
+    }
+    var v=verdictOf(c,a);
+    return '<div class="compare-row">'+left
+      + '<div class="side-name" style="margin-top:7px">'+tierPill(a.tier)
+      + '<a href="'+academyUrl(a)+'" target="_blank" rel="noopener">'+esc(a.zh)+'</a></div>'
+      + '<div class="side-sub">Academy 19.2 · '+esc(a.title)+' · '+esc(acadStyleLabel(a.style))+'</div>'
+      + '<span class="verdict '+v[0]+'">'+v[1]+'</span></div>';
+  }).join("");
+  $("#compareTable").innerHTML=rows;
+  renderAcadList("");
+}
+function renderAcadList(q){
+  q=(q||"").trim().toLowerCase();
+  var tierName={S:"S 級",A:"A 級",B:"B 級",C:"C 級",X:"X 級（情境限定）"};
+  var html="";
+  ["S","A","B","C","X"].forEach(function(t){
+    var list=ACADEMY.filter(function(a){
+      if(a.tier!==t) return false;
+      if(!q) return true;
+      var hay=(a.zh+" "+a.title+" "+a.units.map(function(u){
+        return u.n+" "+zhName(u.n); }).join(" ")).toLowerCase();
+      return hay.indexOf(q)>-1;
+    });
+    if(!list.length) return;
+    html+='<h3 class="sec-title">'+tierPill(t)+tierName[t]+' <span class="count-pill">'+list.length+' 套</span></h3>'
+      + list.map(function(a){
+          var units=a.units.map(function(u){
+            return unitHTML(u.n, u.s?"★★★":"", null, null);
+          }).join("");
+          return '<article class="acad-card"><h4>'
+            + '<a href="'+academyUrl(a)+'" target="_blank" rel="noopener">'+esc(a.zh)+'</a></h4>'
+            + '<div class="acad-en">'+esc(a.title)+' · '+esc(acadStyleLabel(a.style))+' · '
+            + diffLabel(a.diff)+' · 主 C '+esc(zhName(a.main))+'（'+costOf(a.main)+' 費）</div>'
+            + '<div class="acad-units">'+units+'</div></article>';
+        }).join("");
+  });
+  $("#acadList").innerHTML=html||'<div class="empty"><b>找不到符合的陣容</b>換個關鍵字再試。</div>';
+}
+$("#acadSearch").addEventListener("input", function(e){ renderAcadList(e.target.value); });
+
+/* ---------- init ---------- */
+renderHome();
+renderHand();
+renderPickGrid();
+renderGear();
+renderHex();
+renderEmblemEffect();
+renderArtifacts();
+renderEmbStart();
+renderPrism();
+
+</script>
+</body>
+</html>
