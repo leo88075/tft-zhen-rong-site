@@ -1297,21 +1297,79 @@ function rhythmText(c){
   if(c.style==="Fast 8") return "Fast 8：前期用強勢過渡陣容保血存錢，4-2 升 8 大刷一波找齊核心四費卡，穩住後再升 9。";
   return "Fast 9：前期連勝或連敗存經濟，快速升 9 找五費核心；對經濟與血量管理要求高，適合拿到經濟類增幅時玩。";
 }
+/* ============ 建議站位（OP.GG 站位數據，2026-12-18 更新） ============
+   OP.GG 陣容詳情頁 guide.positioning（global_unit_positions_deck_independent，
+   7 欄 x 4 列，displayRowOrder front_to_back）。cell = row*7+col，row 0 = 前排（上排），
+   row 3 = 後排（下排）。有 OP.GG 站位的 27 套用此表；無站位的 11 套為 null，
+   boardHTML 會沿用原本的啟發式站位（前排集合 + 固定欄位）。
+   無 OP.GG 站位：保鑣賈克斯、保鑣阿璃、編舞者阿璃、不世之才馬爾札哈（雙核）、
+   超流行瑟菈紛、K/DA瑟菈紛、R&B索娜、重裝戰士卡爾瑟斯、主唱艾希、奧術大師梅爾、K/DA阿璃。
+   OP.GG 回傳 positioning.available=false（reason: source_unavailable），卡爾瑟斯
+   則已不在 OP.GG 目前榜單（v53），無陣容頁可抓。 */
+var COMP_POS = [
+  {"Zac":0,"Yorick":1,"Annie":3,"Taric":8,"Syndra":14,"Ashe":21,"Lulu":22,"Ziggs":27}, // [0] 重裝戰士艾希
+  {"Rell":0,"Olaf":1,"Viego":2,"Yorick":3,"Garen":4,"Mordekaiser":20,"Nidalee":21,"Karthus":22,"Mel":25}, // [1] 殺五社魔鬥凱薩
+  {"Qiyana":0,"Ekko":1,"Gragas":2,"Evelynn":3,"Kennen":4,"K'Sante":5,"Graves":7}, // [2] 叛徒姬亞娜
+  null, // [3] 保鑣賈克斯：無 OP.GG 站位，沿用啟發式站位
+  {"Illaoi":0,"Olaf":1,"Braum":3,"Swain":4,"Vayne":21,"Kai'Sa":22,"Draven":27}, // [4] IllBeats達瑞文
+  {"Galio":0,"Olaf":1,"Locke":2,"Yorick":3,"Swain":4,"Kayle":21,"Bard":22,"Mel":25,"Smeech":26}, // [5] 迅捷先鋒凱爾
+  {"Viego":2,"Amumu":3,"Kayn":21,"Camille":22,"Yasuo":23,"Yone":24,"Briar":26}, // [6] 殺戮者維爾戈
+  {"Galio":0,"Nasus":1,"K'Sante":2,"Thresh":3,"Vladimir":17,"Lucian":21,"Mel":25,"Smeech":26,"Jhin":27}, // [7] 古典樂燼
+  {"Braum":0,"Ekko":1,"Amumu":3,"Neeko":21,"Lux":23,"Alune":25,"Malzahar":26}, // [8] 不世之才馬爾札哈
+  {"Yorick":0,"Olaf":1,"Gragas":2,"Braum":3,"Gnar":21,"Kai'Sa":22,"Draven":27}, // [9] 重裝戰士達瑞文/凱莎
+  {"Zac":0,"Olaf":1,"Yorick":3,"Graves":7,"Taric":8,"Pyke":17,"Gnar":21,"Twisted Fate":26,"Vayne":27}, // [10] 重裝戰士汎
+  {"Annie":0,"Galio":1,"Braum":2,"Shyvana":3,"Lucian":21,"Smeech":22,"Mel":25,"Yuumi":26,"Jinx":27}, // [11] 爵士樂吉茵珂絲
+  {"Annie":0,"Leona":1,"Shyvana":3,"Gwen":10,"Elise":14,"Tibbers":17,"Aurora":21,"Miss Fortune":22,"Jinx":27}, // [12] IonicSpark吉茵珂絲
+  null, // [13] 保鑣阿璃：無 OP.GG 站位，沿用啟發式站位
+  null, // [14] 編舞者阿璃：無 OP.GG 站位，沿用啟發式站位
+  {"Illaoi":0,"Zac":3,"Graves":7,"Taric":8,"Renekton":14,"Syndra":15,"Pyke":17,"Taliyah":21,"Yuumi":26}, // [15] 海灘流行樂塔莉雅/葛雷夫
+  {"Braum":0,"Yorick":1,"Annie":2,"Zac":3,"Vi":4,"Taric":8,"Taliyah":21,"Mel":25,"Yuumi":26}, // [16] 重裝戰士悠咪
+  null, // [17] 不世之才馬爾札哈（雙核）：無 OP.GG 站位，沿用啟發式站位
+  {"Galio":1,"K'Sante":2,"Amumu":3,"Swain":4,"Jax":7,"Bard":21,"Mel":25}, // [18] 奧術大師巴德
+  {"Galio":0,"Alistar":1,"Locke":2,"Swain":4,"Pyke":17,"Aurora":21,"Bard":22,"Mel":25}, // [19] 奧術大師歐羅拉
+  null, // [20] 超流行瑟菈紛：無 OP.GG 站位，沿用啟發式站位
+  {"Lee Sin":0,"Dr. Mundo":1,"K'Sante":2,"Leona":3,"Wukong":4,"Miss Fortune":21,"Alune":25,"Janna":26,"Xayah":27}, // [21] 古風剎雅
+  {"Locke":0,"Olaf":1,"Viego":2,"Yorick":3,"Swain":4,"Mordekaiser":20,"Kayle":21,"Karthus":22,"Gnar":23}, // [22] 殺五社凱爾
+  null, // [23] K/DA瑟菈紛：無 OP.GG 站位，沿用啟發式站位
+  {"Ekko":1,"Amumu":3,"Kennen":4,"Akali":14,"Senna":21,"Yasuo":23,"Yone":24,"Xayah":27}, // [24] TrueDamage姍娜
+  null, // [25] R&B索娜：無 OP.GG 站位，沿用啟發式站位
+  {"Sett":0,"Dr. Mundo":1,"K'Sante":2,"Leona":3,"Kayn":21,"Ezreal":22,"Yone":24,"Alune":25,"Aphelios":27}, // [26] 心鋼之聲亞菲利歐/亞盧妮
+  {"Sett":0,"Galio":1,"K'Sante":2,"Nasus":3,"Ezreal":21,"Lucian":22,"Yuumi":26,"Jhin":27}, // [27] 要不要來首安可曲伊澤瑞爾
+  {"Yorick":0,"Olaf":1,"Locke":2,"Zac":3,"Graves":7,"Taric":8,"Pyke":17,"Kayle":21}, // [28] 重裝戰士葛雷夫/凱爾
+  {"Rell":0,"Galio":1,"Illaoi":3,"Wukong":4,"Lucian":21,"Smeech":22,"Yone":24,"Yuumi":26,"Xayah":27}, // [29] 要不要來首安可曲剎雅
+  {"Galio":1,"Shyvana":3,"Wukong":4,"Elise":17,"Jinx":21,"Lucian":22,"Miss Fortune":23,"Xayah":27}, // [30] 金曲製造機剎雅
+  {"Evelynn":0,"Yorick":1,"Zac":3,"Graves":7,"Taric":8,"Pyke":17,"Aurora":21,"Samira":22}, // [31] 叛徒葛雷夫/歐羅拉
+  null, // [32] 重裝戰士卡爾瑟斯：無 OP.GG 站位，沿用啟發式站位
+  null, // [33] 主唱艾希：無 OP.GG 站位，沿用啟發式站位
+  {"Dr. Mundo":0,"Galio":1,"Gragas":2,"Leona":3,"Vi":4,"Jax":7,"Nunu":13,"Bard":21,"Zeri":27}, // [34] 迅捷先鋒婕莉
+  {"Nasus":0,"Galio":1,"K'Sante":2,"Rell":3,"Swain":4,"Vladimir":17,"Bard":21,"Smeech":26,"Zeri":27}, // [35] 爵士樂婕莉
+  null, // [36] 奧術大師梅爾：無 OP.GG 站位，沿用啟發式站位
+  null, // [37] K/DA阿璃：無 OP.GG 站位，沿用啟發式站位
+];
 function boardHTML(c){
   var cells={};
-  var front=c.units.filter(function(u,i){return i>0 && FRONT_SET[u];});
-  var back=c.units.filter(function(u,i){return i>0 && !FRONT_SET[u];});
-  var carry=c.units[0];
-  var frontCols=[3,2,4,1,5,0,6], backCols=[5,1,4,2,6,0,3];
-  front.forEach(function(u,i){
-    if(i<7) cells["0,"+frontCols[i]]=u; else cells["1,"+frontCols[i-7]]=u;
-  });
-  if(FRONT_SET[carry]) cells["1,3"]=carry; else cells["3,0"]=carry;
-  back.forEach(function(u,i){
-    var col=backCols[i%backCols.length];
-    if(cells["3,"+col]) col=(col+1)%7;
-    cells[i<6?"3,"+col:"2,"+col]=u;
-  });
+  var pos=COMP_POS[COMPS.indexOf(c)];
+  if(pos){
+    c.units.forEach(function(u){
+      var cell=pos[u];
+      if(cell==null) return;
+      cells[Math.floor(cell/7)+","+cell%7]=u;
+    });
+  } else {
+    var front=c.units.filter(function(u,i){return i>0 && FRONT_SET[u];});
+    var back=c.units.filter(function(u,i){return i>0 && !FRONT_SET[u];});
+    var carry=c.units[0];
+    var frontCols=[3,2,4,1,5,0,6], backCols=[5,1,4,2,6,0,3];
+    front.forEach(function(u,i){
+      if(i<7) cells["0,"+frontCols[i]]=u; else cells["1,"+frontCols[i-7]]=u;
+    });
+    if(FRONT_SET[carry]) cells["1,3"]=carry; else cells["3,0"]=carry;
+    back.forEach(function(u,i){
+      var col=backCols[i%backCols.length];
+      if(cells["3,"+col]) col=(col+1)%7;
+      cells[i<6?"3,"+col:"2,"+col]=u;
+    });
+  }
   var html='<div class="board" role="img" aria-label="'+esc(compZh(c))+' 建議站位">';
   for(var r=0;r<4;r++){
     html+='<div class="brow'+(r%2?" offset":"")+'">';
@@ -1408,7 +1466,7 @@ function compCardHTML(c, reason){
     + '<button class="ghost-btn" data-copy="'+idx+'">複製攻略</button></div>'
     + '<div class="comp-detail">'
     +   '<h3>建議站位</h3>'+boardHTML(c)
-    +   '<p style="color:var(--faint);font-size:12.5px;margin-top:9px">前排（上排）承傷、後排輸出，主 C 放角落避開刺客與範圍技能；實際站位依對手陣容左右對調。</p>'
+    +   '<p style="color:var(--faint);font-size:12.5px;margin-top:9px">'+(COMP_POS[COMPS.indexOf(c)]?"站位來自 OP.GG 數據（2026-12-18 更新），前排在上、後排在下；實際站位依對手陣容左右對調。":"前排（上排）承傷、後排輸出，主 C 放角落避開刺客與範圍技能；實際站位依對手陣容左右對調。")+'</p>'
     +   '<h3>升等節奏</h3><p>'+rhythmText(c)+'</p>'
     +   embDetail
     +   '<h3>裝備推薦與合成</h3><div class="holder-grid">'+holdersOf(c).map(holderHTML).join("")+'</div>'
