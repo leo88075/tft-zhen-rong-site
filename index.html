@@ -358,7 +358,7 @@
   <header class="appbar">
     <button class="round-btn" id="plusBtn" aria-label="挑我手上的棋子">＋</button>
     <div class="app-title">
-      <b>TFT 牌組（37 套）</b>
+      <b>TFT 牌組（38 套）</b>
       <span>Set 19 · Patch 19.2 · OP.GG 白金以上</span>
     </div>
     <button class="round-btn dots" id="menuBtn" aria-label="更多選項" aria-expanded="false">•••</button>
@@ -371,18 +371,18 @@
 
   <!-- ===== 即時推薦 ===== -->
   <section class="page" id="view-home">
-    <div class="home-meta"><b>Set 19 · Patch 19.2</b><span>12/17 17:50 更新</span></div>
+    <div class="home-meta"><b>Set 19 · Patch 19.2</b><span>12/18 17:50 更新</span></div>
     <div class="home-head">
       <h1>目前熱門牌組</h1>
       <button class="hand-btn" id="handBtn">依手牌推薦 →</button>
       <button class="yellow-btn" id="updateBtn">更新</button>
     </div>
-    <p class="desc">數據來自 OP.GG 全球白金以上、近 72 小時對局（分析 1,187,303 個棋盤）；頭像下方就是該角色的推薦裝備，點「攻略」看站位、轉職徽章與裝備合成。</p>
+    <p class="desc">數據來自 OP.GG 全球白金以上、近 72 小時對局（分析 2,371,375 個棋盤）；頭像下方就是該角色的推薦裝備，點「攻略」看站位、轉職徽章與裝備合成。</p>
     <div class="seg" role="group" aria-label="排序方式">
       <button data-sort="avg" class="active">平均名次排序</button>
       <button data-sort="rank">OP Score 排序</button>
     </div>
-    <p class="note">目前顯示白金以上數據（2026/12/17 17:50 快照）；OP.GG 未提供鑽石／翡翠分段，所以上方切換改為排序方式。卡片下方有 OP.GG 陣容規劃代碼，可複製後匯入遊戲內的隊伍規劃器。梯隊為 OP.GG 的 OP Score 分級 S／A／B／C／D。OP.GG 本次改進陣容歸類方式：改依主 C 與核心棋子歸類，未能成型的對戰也會計入原本想組的陣容，榜單因此由 36 套增為 37 套（新增「殺五社魔鬥凱薩/凱爾」），部分陣容的選取率等數字隨歸類改變而變動，不宜直接視為環境劇變。</p>
+    <p class="note">目前顯示白金以上數據（2026/12/18 17:50 快照）；OP.GG 未提供鑽石／翡翠分段，所以上方切換改為排序方式。卡片下方有 OP.GG 陣容規劃代碼，可複製後匯入遊戲內的隊伍規劃器。梯隊為 OP.GG 的 OP Score 分級 S／A／B／C／D。OP.GG 本次改進陣容歸類方式：改依主 C 與核心棋子歸類，未能成型的對戰也會計入原本想組的陣容，榜單目前為 38 套（新增 R&B索娜、金曲製造機剎雅、爵士樂婕莉；移除 殺五社魔鬥凱薩/凱爾、重裝戰士星朵拉/馬爾札哈），部分陣容的選取率等數字隨歸類改變而變動，不宜直接視為環境劇變。</p>
     <div class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="homeSearch" type="search" placeholder="搜尋陣容、棋子或徽章…" aria-label="搜尋陣容">
@@ -478,7 +478,7 @@
     <button class="back-btn" id="academyBack">← 返回即時推薦</button>
     <h2 class="sec-title" style="font-size:22px">TFT Academy 陣容榜對照</h2>
     <p class="desc">TFT Academy 專家榜（Patch 19.2，2026/12/17 更新，56 套：S 級 2、A 級 8、B 級 24、C 級 13、X 級情境限定 9）與 OP.GG 數據榜（Patch 19.2，白金以上）放在一起看：哪裡是共識、哪裡看法不同。</p>
-    <h3 class="sec-title">雙榜對照：OP.GG 37 套 × Academy 評級</h3>
+    <h3 class="sec-title">雙榜對照：OP.GG 38 套 × Academy 評級</h3>
     <div class="compare" id="compareTable"></div>
     <h3 class="sec-title">TFT Academy 完整榜單（56 套）</h3>
     <div class="search">
@@ -489,7 +489,7 @@
   </section>
 
   <footer id="sourceNote">
-    數據為 2026/12/17 17:50 自 <a href="https://op.gg/zh-tw/tft/meta-trends/comps?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG TFT 陣容頁</a>（Patch 19.2、全球、白金以上、近 3 天、分析 1,187,303 個棋盤）擷取的快照；「裝備排行」為同日 08:48 <a href="https://op.gg/zh-tw/tft/meta-trends/champion?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG 角色榜</a>快照（角色頁標示 Patch 19.1c）。轉職徽章分級依 19.2 羈絆檔位整理：「必備」為 OP.GG 推薦裝備已含徽章，「推薦」為一枚徽章可讓核心羈絆跳一檔，「可選」為無徽章也能成形；編舞者、重裝戰士、超流行、爵士樂、經紀人、True Damage 六種徽章無法合成，只能靠增幅或奇遇取得。Academy 對照為 <a href="https://tftacademy.com/tierlist/comps" target="_blank" rel="noopener">TFT Academy</a> Patch 19.2 專家榜快照（2026/12/17 更新，56 套）。<br>
+    數據為 2026/12/18 17:50 自 <a href="https://op.gg/zh-tw/tft/meta-trends/comps?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG TFT 陣容頁</a>（Patch 19.2、全球、白金以上、近 3 天、分析 2,371,375 個棋盤）擷取的快照；「裝備排行」為 2026/12/17 08:48 <a href="https://op.gg/zh-tw/tft/meta-trends/champion?region=global&tier=PLATINUM%2B&window=72" target="_blank" rel="noopener">OP.GG 角色榜</a>快照（角色頁標示 Patch 19.1c）。轉職徽章分級依 19.2 羈絆檔位整理：「必備」為 OP.GG 推薦裝備已含徽章，「推薦」為一枚徽章可讓核心羈絆跳一檔，「可選」為無徽章也能成形；編舞者、重裝戰士、超流行、爵士樂、經紀人、True Damage 六種徽章無法合成，只能靠增幅或奇遇取得。Academy 對照為 <a href="https://tftacademy.com/tierlist/comps" target="_blank" rel="noopener">TFT Academy</a> Patch 19.2 專家榜快照（2026/12/17 更新，56 套）。<br>
     本站為玩家自製整理頁，與 Riot Games、OP.GG 及 TFT Academy 無隸屬關係；英雄與裝備名稱、角色頭像及裝備圖示為 Riot Games 官方遊戲圖像，版權屬 Riot Games 所有。
   </footer>
 </div>
@@ -555,7 +555,6 @@ var CHAMP_FILE = {
   "K'Sante":"KSante","Kai'Sa":"Kaisa","Dr. Mundo":"DrMundo","Miss Fortune":"MissFortune",
   "Twisted Fate":"TwistedFate","Lee Sin":"LeeSin","Renata Glasc":"Renata","Wukong":"MonkeyKing"
 };
-
 /* ===== 公開圖片來源（GitHub Pages 版）：圖片改為絕對網址，不再依賴本地 assets/ =====
    角色頭像：Riot Data Dragon 16.24.1（一般角色），Community Dragon（Baron Nashor / Tibbers /
    Kobuko / Alune），tft.ninja Set 19（Smeech）。
@@ -768,6 +767,7 @@ var ITEM_IMG = {
   "dcap":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3089.png",
   "dclaw":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_dragonsclaw.png",
   "emblem-beachpop":"https://ap.tft.tools/img/items_s14/da_oceansong19_emblem.jpg?w=36",
+  "emblem-frontman":"https://ap.tft.tools/img/items_s14/da_frontman19_emblem.jpg?w=36",
   "emblem-hitmaker":"https://ap.tft.tools/img/items_s14/da_hitmaker19_emblem.jpg?w=36",
   "emblem-illbeats":"https://ap.tft.tools/img/items_s14/da_illbeats19_emblem.jpg?w=36",
   "emblem-kda":"https://ap.tft.tools/img/items_s14/da_kda19_emblem.jpg?w=36",
@@ -845,43 +845,44 @@ function tileImg(name){
 /* name, zh name, OP Score tier, OP Score rank, style, difficulty, avgPlace, pickRate (per lobby),
    winRate, top4Rate, games, units, target stars, item holders [unit index, role, items], Academy guide slug, OP.GG team planner code */
 var COMPS = [
- ["Choreographer Mordekaiser/Mel", "編舞者魔鬥凱薩/梅爾", "S", 3, "Fast 9", "Hard", 3.95, 0.11, 15.89, 59.8, 16411, ["Mordekaiser", "Mel", "Yorick", "Garen", "Nidalee", "Rell", "Viego", "Karthus", "Olaf"], [2, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "eon", "bt"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["sterak", "gargoyle", "spiritvisage"]]], "set-19-chordekaiser", "0244740b43941943f40144b41d422000TFTSet19"],
- ["Juggernaut Ashe", "重裝戰士艾希", "S", 6, "Lvl 6", "Easy", 4.09, 0.29, 10.77, 59.09, 42731, ["Ashe", "Annie", "Lulu", "Taric", "Zac", "Syndra", "Ziggs", "Yorick"], [3, 3, 3, 3, 1, 2, 2, 1], [[0, "carry", ["ie", "lw", "db"]], [1, "tank", ["gargoyle", "crownguard", "spiritvisage"]], [2, "sub", ["shojin", "archangel", "blue"]], [3, "tank", ["warmog", "gargoyle", "spiritvisage"]]], "set-19-ashe-lulu", "024304443f23f041642e44243f000000TFTSet19"],
- ["Renegade Qiyana", "叛徒姬亞娜", "S", 4, "Lvl 6", "Easy", 4.21, 0.35, 13.34, 55.86, 52773, ["Qiyana", "Gragas", "Evelynn", "Graves", "Ekko", "K'Sante", "Kennen"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["hoj", "eon", "db"]], [1, "tank", ["gargoyle", "evenshroud", "sunfire"]], [2, "sub", ["dcap", "nashor", "jg"]], [3, "sub", ["hoj", "sterak", "bt"]]], "set-19-samira-qiyana", "0240f4214033fe3fc411449000000000TFTSet19"],
- ["Bodyguard Jax", "保鑣賈克斯", "S", 1, "Lvl 6", "Easy", 4.26, 0.52, 18.97, 53.71, 78385, ["Jax", "Seraphine", "Nasus", "Lillia", "Kennen", "Leona", "K'Sante", "Vi"], [3, 3, 3, 3, 3, 1, 2, 1], [[0, "carry", ["titan", "shojin", "bt"]], [1, "sub", ["morello", "voidstaff", "shojin"]], [2, "tank", ["spiritvisage", "warmog", "crownguard"]]], "set-19-jaxdd", "0241340f40742744a411412438000000TFTSet19"],
- ["Illbeats Draven", "IllBeats達瑞文", "S", 2, "Lvl 7", "Medium", 4.28, 0.33, 16.46, 52.96, 48909, ["Draven", "Kai'Sa", "Braum", "Swain", "Vayne", "Illaoi", "Olaf"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "flail"]], [1, "sub", ["guinsoo", "kraken", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "sunfire"]]], "set-19-draven-kaisa", "024474053fa40a3f642d437000000000TFTSet19"],
- ["Slayer Viego", "殺戮者維爾戈", "A", 13, "Lvl 7", "Medium", 4.3, 0.13, 12.5, 53.12, 19267, ["Viego", "Briar", "Amumu", "Yasuo", "Yone", "Camille", "Kayn"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "hoj", "eon"]], [1, "sub", ["titan", "sterak", "bt"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "sub", ["hoj", "ie", "bt"]]], "set-19-slayer-viego", "0240e3f84393f73ef43d43e000000000TFTSet19"],
- ["Juggernaut Vayne", "重裝戰士汎", "A", 12, "Fast 8", "Medium", 4.35, 0.56, 10.14, 54.08, 83113, ["Vayne", "Graves", "Zac", "Pyke", "Twisted Fate", "Yorick", "Gnar", "Olaf", "Taric"], [2, 2, 2, 1, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "kraken", "lw"]], [1, "sub", ["sterak", "hoj", "flail"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "hoj", "sterak"]]], "set-19-vayne-graves", "0240244743043744944243f420435000TFTSet19"],
- ["Prodigy Malzahar", "不世之才馬爾札哈", "A", 11, "Lvl 7", "Medium", 4.36, 0.15, 13.34, 52.0, 22679, ["Malzahar", "Amumu", "Alune", "Ekko", "Braum", "Lux", "Neeko"], [3, 3, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "flail", "dcap"]], [1, "tank", ["gargoyle", "spiritvisage", "emblem-prodigy"]], [2, "sub", ["morello", "shojin", "voidstaff"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-malzahar-prodigy", "0241c4174183ef3fc3f63ee000000000TFTSet19"],
- ["Swiftstriker Kayle", "迅捷先鋒凱爾", "B", 19, "Fast 8", "Medium", 4.36, 0.41, 7.84, 54.01, 61163, ["Kayle", "Yorick", "Locke", "Galio", "Bard", "Swain", "Olaf", "Mel", "Rell"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["jg", "guinsoo", "flail"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["thief"]], [7, "sub", ["voidstaff", "shojin", "morello"]]], "set-19-jazz-pentakill", "024474003f442d40d43f414419422000TFTSet19"],
- ["Classical Jhin", "古典樂燼", "A", 14, "Fast 8", "Medium", 4.4, 0.56, 11.59, 52.21, 83632, ["Jhin", "Thresh", "Vladimir", "Mel", "Galio", "K'Sante", "Nasus", "Lucian", "Rell"], [2, 2, 1, 2, 2, 2, 2, 2, 1], [[0, "carry", ["ie", "lw", "db"]], [1, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [2, "sub", ["morello", "blue", "adaptive"]], [3, "sub", ["morello", "voidstaff", "shojin"]]], "set-19-jhin-flex", "0244a41540041140843241943a422000TFTSet19"],
- ["Ionic Spark Jinx", "IonicSpark吉茵珂絲", "A", 10, "Fast 8", "Medium", 4.4, 0.36, 12.95, 50.81, 53374, ["Jinx", "Shyvana", "Gwen", "Miss Fortune", "Leona", "Tibbers", "Annie", "Aurora", "Elise"], [2, 2, 1, 1, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "hoj", "morello"]]], "set-19-ionic-spark", "023fd3f04334094294123f340441a000TFTSet19"],
- ["Pentakill Mordekaiser/Kayle", "殺五社魔鬥凱薩/凱爾", "A", 15, "Fast 9", "Medium", 4.41, 0.14, 13.03, 51.2, 20039, ["Mordekaiser", "Yorick", "Kayle", "Garen", "Mel", "Viego", "Karthus", "Olaf", "Gnar"], [1, 2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "eon", "bt"]], [2, "sub", ["guinsoo", "jg", "voidstaff"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["sterak", "gargoyle", "spiritvisage"]]], null, "0244740240b43943f40d40141944b000TFTSet19"],
- ["Choreographer Ahri", "編舞者阿璃", "A", 9, "Fast 8", "Medium", 4.42, 0.35, 12.74, 51.49, 52745, ["Ahri", "Garen", "Alune", "Dr. Mundo", "Nidalee", "Leona", "Yone", "Malzahar", "K'Sante"], [2, 2, 2, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["sterak", "gargoyle", "crownguard"]], [2, "sub", ["morello", "voidstaff", "shojin"]], [3, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-ahri-alune", "024184113e94013ee41243e3fb41d000TFTSet19"],
- ["Bodyguard Ahri", "保鑣阿璃", "A", 8, "Fast 8", "Medium", 4.44, 0.3, 14.18, 50.79, 44166, ["Ahri", "Yuumi", "Garen", "Leona", "Galio", "K'Sante", "Lucian", "Illaoi", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["jg", "shojin", "flail"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "sterak", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]], [8, "sup", ["emblem-hitmaker"]]], "set-19-ahri-yuumi", "024154054004113e944140141242a000TFTSet19"],
- ["Beach Pop Taliyah/Graves", "海灘流行樂塔莉雅/葛雷夫", "B", 18, "Fast 9", "Medium", 4.45, 0.11, 10.86, 51.22, 16612, ["Taliyah", "Graves", "Zac", "Yuumi", "Pyke", "Syndra", "Renekton", "Illaoi", "Taric"], [1, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "dcap"]], [1, "sub", ["sterak", "hoj", "eon"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "sub", ["emblem-beachpop", "voidstaff", "morello"]]], "set-19-beach-rock", "0243042440542e44944244142f420000TFTSet19"],
- ["Arcanist Jinx", "奧術大師吉茵珂絲", "B", 24, "Fast 8", "Medium", 4.47, 0.21, 8.8, 51.11, 31858, ["Jinx", "Shyvana", "Yuumi", "Mel", "Galio", "Braum", "Lucian", "Annie", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "shojin", "blue"]], [3, "sub", ["morello", "voidstaff", "shojin"]]], "set-19-ionic-spazz", "024153f04003f640942944141942a000TFTSet19"],
- ["Trickshot Draven/Kai'Sa", "炫技射手達瑞文/凱莎", "B", 16, "Lvl 7", "Medium", 4.48, 0.04, 14.46, 49.5, 6521, ["Draven", "Kai'Sa", "Braum", "Yorick", "Gragas", "Gnar", "Olaf"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "sub", ["guinsoo", "kraken", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-draven-kaisa", "024024474033fa40a3f643f000000000TFTSet19"],
- ["Prodigy Malzahar", "不世之才馬爾札哈（雙核）", "B", 17, "Lvl 7", "Medium", 4.49, 0.01, 14.57, 50.34, 2238, ["Malzahar", "Malzahar", "Amumu", "Amumu", "Alune", "Ekko", "Lux", "Braum", "Neeko"], [3, 2, 3, 2, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "flail", "dcap"]], [2, "tank", ["gargoyle", "spiritvisage", "emblem-prodigy"]], [4, "sub", ["morello", "shojin", "voidstaff"]], [5, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-malzahar-prodigy", "0241c4174184183ef3ef3fc3f63ee000TFTSet19"],
- ["Juggernaut Yuumi", "重裝戰士悠咪", "B", 23, "Fast 8", "Medium", 4.51, 0.01, 11.99, 49.76, 2102, ["Yuumi", "Zac", "Taliyah", "Yorick", "Vi", "Mel", "Braum", "Annie", "Taric"], [2, 2, 1, 2, 1, 2, 2, 2, 2], [[0, "carry", ["jg", "archangel", "shojin"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["shojin", "jg", "voidstaff"]], [3, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-ap-juggs-yuumi", "024303f03f644144243f41942f438000TFTSet19"],
- ["Arcanist Bard", "奧術大師巴德", "B", 25, "Lvl 7", "Medium", 4.53, 0.04, 10.62, 49.75, 5395, ["Bard", "Amumu", "Mel", "Galio", "Swain", "K'Sante", "Jax"], [3, 3, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [2, "sub", ["voidstaff", "morello", "shojin"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-sad-sax", "024073f43ef40042d411419000000000TFTSet19"],
- ["Hyperpop Seraphine", "超流行瑟菈紛", "S", 5, "Lvl 5", "Easy", 4.56, 0.28, 16.34, 48.09, 41056, ["Seraphine", "Ziggs", "Kobuko", "Teemo", "Lulu", "Tristana", "Garen", "Swain"], [3, 3, 3, 1, 3, 3, 2, 2], [[0, "carry", ["voidstaff", "shojin", "morello"]], [1, "sub", ["guinsoo", "jg", "flail"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["jg", "shojin", "flail"]]], "set-19-hyperpop-reroll", "0244441042741643442d401431000000TFTSet19"],
- ["Gu Feng Xayah", "古風剎雅", "A", 7, "Fast 8", "Hard", 4.59, 0.24, 16.03, 46.66, 35740, ["Xayah", "Wukong", "Janna", "Lee Sin", "Dr. Mundo", "Miss Fortune", "Leona", "Alune", "K'Sante"], [2, 2, 1, 1, 1, 1, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["morello", "shojin", "blue"]], [3, "sub", ["bt", "sterak", "eon"]]], "set-19-gu-feng", "0241143c43b4123ee40644f3fb41a000TFTSet19"],
- ["Arcanist Aurora", "奧術大師歐羅拉", "B", 22, "Fast 8", "Medium", 4.62, 0.23, 9.83, 49.15, 34194, ["Aurora", "Alistar", "Pyke", "Locke", "Mel", "Galio", "Bard", "Swain"], [2, 2, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["protector", "gargoyle", "spiritvisage"]], [2, "sub", ["eon", "bt", "sterak"]], [3, "sub", ["thief"]]], "set-19-backstage-access", "024003f442d3f33ed414419420000000TFTSet19"],
- ["Pentakill Kayle", "殺五社凱爾", "C", 29, "Fast 8", "Medium", 4.73, 0.14, 8.49, 45.09, 21310, ["Kayle", "Yorick", "Mordekaiser", "Locke", "Viego", "Swain", "Karthus", "Gnar", "Olaf"], [2, 2, 1, 2, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "jg", "voidstaff"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["guinsoo", "eon", "bt"]], [3, "sub", ["hoj", "jg", "eon"]]], "set-19-pentakayle", "0240244740b43942d40d43f41444b000TFTSet19"],
- ["K/DA Seraphine", "K/DA瑟菈紛", "B", 21, "Lvl 5", "Easy", 4.79, 0.13, 13.1, 44.61, 18826, ["Seraphine", "Neeko", "Gragas", "Evelynn", "Lillia", "Leona", "Ekko"], [3, 3, 3, 2, 3, 1, 2], [[0, "carry", ["voidstaff", "morello", "emblem-kda"]], [1, "sub", ["jg", "shojin", "flail"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "sub", ["jg", "flail", "dcap"]]], "set-19-kda-reroll", "0241c4134274033fe3fc412000000000TFTSet19"],
- ["True Damage Senna", "TrueDamage姍娜", "C", 28, "Lvl 7", "Medium", 4.86, 0.1, 11.28, 42.64, 14215, ["Senna", "Amumu", "Akali", "Yasuo", "Ekko", "Yone", "Kennen", "Xayah"], [3, 3, 1, 2, 3, 2, 2, 2], [[0, "carry", ["shojin", "ie", "blue"]], [1, "tank", ["gargoyle", "crownguard", "spiritvisage"]], [2, "sub", ["jg", "eon", "hoj"]], [3, "sub", ["sterak", "hoj", "bt"]]], "set-19-sad-senna", "0240f4263ef3fc43d43e43c3ea000000TFTSet19"],
- ["Juggernaut Kayle/Graves", "重裝戰士凱爾/葛雷夫", "D", 36, "Fast 8", "Medium", 4.89, 0.01, 6.14, 44.71, 2186, ["Kayle", "Graves", "Zac", "Pyke", "Locke", "Yorick", "Olaf", "Taric"], [2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "jg", "redbuff"]], [1, "sub", ["emblem-swiftstriker", "hoj", "eon"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "sterak", "hoj"]]], "set-19-swiftstriker-graves", "0244743040d44944241443f420000000TFTSet19"],
- ["Juggernaut Karthus", "重裝戰士卡爾瑟斯", "D", 37, "Lvl 6", "Easy", 4.96, 0.01, 8.26, 42.82, 1997, ["Karthus", "Seraphine", "Annie", "Taric", "Yorick", "Olaf", "Zac", "Braum"], [3, 3, 3, 3, 1, 2, 1, 2], [[0, "carry", ["jg", "shojin", "dcap"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "warmog", "crownguard"]]], "set-19-jugg-karthus", "0243044740b4273f03f643f442000000TFTSet19"],
- ["Heartsteel Aphelios/Alune", "心鋼之聲亞菲利歐/亞盧妮", "D", 32, "Fast 9", "Medium", 4.96, 0.25, 8.28, 40.8, 37112, ["Aphelios", "Alune", "Yone", "Leona", "Dr. Mundo", "K'Sante", "Ezreal", "Sett", "Kayn"], [1, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "sub", ["morello", "shojin", "jg"]], [2, "sub", ["bt", "eon", "hoj"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-heartsteel", "0242840e3ff4113ee43e4123f13fb000TFTSet19"],
- ["Renegade Graves", "叛徒葛雷夫", "D", 34, "Fast 8", "Medium", 4.96, 0.02, 9.6, 40.42, 2268, ["Graves", "Aurora", "Zac", "Pyke", "Yorick", "Evelynn", "Taric", "Samira"], [2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["hoj", "sterak", "lw"]], [1, "sub", ["shojin", "morello", "jg"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "hoj", "bt"]]], "set-19-graves-juggs", "024304253fe4493f344243f420000000TFTSet19"],
- ["Encore Ezreal", "要不要來首安可曲伊澤瑞爾", "D", 41, "Lvl 6", "Easy", 4.97, 0.01, 5.25, 39.67, 2066, ["Ezreal", "Lucian", "Nasus", "K'Sante", "Yuumi", "Jhin", "Galio", "Sett"], [3, 3, 3, 2, 1, 1, 2, 2], [[0, "carry", ["ie", "blue", "flail"]], [1, "sub", ["lw", "shojin", "redbuff"]], [2, "tank", ["gargoyle", "crownguard", "warmog"]], [3, "tank", ["gargoyle", "crownguard", "warmog"]]], "set-19-lucian-ez", "024283ff41544a411400441408000000TFTSet19"],
- ["Juggernaut Syndra/Malzahar", "重裝戰士星朵拉/馬爾札哈", "D", 38, "Lvl 7", "Medium", 4.97, 0.01, 7.1, 40.33, 1536, ["Syndra", "Malzahar", "Braum", "Zac", "Garen", "Ekko", "Taric"], [3, 3, 3, 2, 1, 2, 2], [[0, "carry", ["jg", "nashor", "dcap"]], [1, "sub", ["jg", "morello", "blue"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], null, "0243042e4183f63fc442401000000000TFTSet19"],
- ["Frontman Ashe", "主唱艾希", "D", 40, "Lvl 6", "Easy", 5.13, 0.01, 8.38, 37.35, 2199, ["Ashe", "Illaoi", "Renekton", "Seraphine", "Taric", "Bard", "Braum"], [3, 3, 3, 3, 3, 2, 2], [[0, "carry", ["ie", "guinsoo", "lw"]], [1, "tank", ["protector", "gargoyle", "spiritvisage"]], [2, "tank", ["evenshroud", "gargoyle", "sunfire"]], [3, "sub", ["morello", "shojin", "voidstaff"]]], "set-19-ashe-reroll", "024303f24054244273f43f6000000000TFTSet19"],
- ["Swiftstriker Zeri", "迅捷先鋒婕莉", "C", 30, "Fast 9", "Hard", 5.16, 0.22, 11.63, 36.16, 33444, ["Zeri", "Dr. Mundo", "Nunu", "Vi", "Leona", "Galio", "Bard", "Jax", "Gragas"], [2, 2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["shojin", "ie", "lw"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["morello", "adaptive", "ionic"]], [3, "sub", ["bt", "sterak", "titan"]]], "set-19-goth-baddie", "024074034003f44124433fb41e438000TFTSet19"],
- ["Encore Xayah", "要不要來首安可曲剎雅", "D", 39, "Fast 8", "Medium", 5.2, 0.02, 7.8, 36.55, 3153, ["Xayah", "Wukong", "Yuumi", "Yone", "Rell", "Galio", "Lucian", "Illaoi"], [2, 2, 2, 2, 1, 2, 2, 2], [[0, "carry", ["shojin", "ie", "lw"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["morello", "voidstaff", "shojin"]], [3, "sub", ["bt", "titan", "hoj"]]], "set-19-xayah-flex", "0241540540043c43b44143e422000000TFTSet19"],
- ["Arcanist Mel", "奧術大師梅爾", "D", 42, "Fast 8", "Medium", 5.65, 0.02, 3.34, 27.23, 3546, ["Mel", "Vladimir", "Rell", "Swain", "Annie", "Karthus", "Shyvana", "Zoe"], [2, 1, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "voidstaff"]], [1, "sub", ["jg", "shojin", "blue"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-r-and-b-arcanist", "024453f040b42d41942943a422000000TFTSet19"],
- ["K/DA Ahri", "K/DA阿璃", "D", 43, "Lvl 7", "Medium", 5.75, 0.02, 3.41, 25.39, 3182, ["Ahri", "Leona", "Akali", "Evelynn", "Neeko", "Lillia", "Gragas", "Kai'Sa"], [2, 2, 1, 2, 3, 3, 3, 2], [[0, "carry", ["jg", "shojin", "voidstaff"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["eon", "ie", "hoj"]], [3, "sub", ["jg", "hoj", "dcap"]]], "set-19-firestarter", "0241c4134033fe40a3e94123ec000000TFTSet19"]
+ ["Juggernaut Ashe", "重裝戰士艾希", "A", 7, "Lvl 6", "Easy", 4.1, 0.3, 10.42, 59.03, 88008, ["Ashe", "Annie", "Lulu", "Taric", "Zac", "Syndra", "Ziggs", "Yorick"], [3, 3, 3, 3, 1, 2, 2, 1], [[0, "carry", ["ie", "lw", "db"]], [1, "tank", ["gargoyle", "crownguard", "spiritvisage"]], [2, "sub", ["shojin", "archangel", "blue"]], [3, "tank", ["warmog", "gargoyle", "spiritvisage"]]], "set-19-ashe-lulu", "024304443f23f041642e44243f000000TFTSet19"],
+ ["Pentakill Mordekaiser", "殺五社魔鬥凱薩", "S", 3, "Fast 9", "Hard", 4.22, 0.24, 14.5, 54.37, 71938, ["Mordekaiser", "Mel", "Yorick", "Garen", "Nidalee", "Rell", "Viego", "Karthus", "Olaf"], [2, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "eon", "bt"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["sterak", "gargoyle", "protector"]]], "set-19-chordekaiser", "0244740b43941943f40144b41d422000TFTSet19"],
+ ["Renegade Qiyana", "叛徒姬亞娜", "S", 4, "Lvl 6", "Easy", 4.25, 0.37, 12.85, 55.21, 108710, ["Qiyana", "Gragas", "Evelynn", "Graves", "Ekko", "K'Sante", "Kennen"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["hoj", "eon", "db"]], [1, "tank", ["gargoyle", "evenshroud", "spiritvisage"]], [2, "sub", ["dcap", "nashor", "jg"]], [3, "sub", ["hoj", "sterak", "bt"]]], "set-19-samira-qiyana", "0240f4214033fe3fc411449000000000TFTSet19"],
+ ["Bodyguard Jax", "保鑣賈克斯", "S", 1, "Lvl 6", "Easy", 4.28, 0.55, 18.45, 53.26, 162869, ["Jax", "Seraphine", "Nasus", "Lillia", "Kennen", "Leona", "K'Sante", "Vi"], [3, 3, 3, 3, 3, 1, 2, 1], [[0, "carry", ["titan", "shojin", "bt"]], [1, "sub", ["morello", "voidstaff", "shojin"]], [2, "tank", ["spiritvisage", "warmog", "crownguard"]]], "set-19-jaxdd", "0241340f40742744a411412438000000TFTSet19"],
+ ["Illbeats Draven", "IllBeats達瑞文", "S", 2, "Lvl 7", "Medium", 4.3, 0.36, 16.08, 52.59, 106209, ["Draven", "Kai'Sa", "Braum", "Swain", "Vayne", "Illaoi", "Olaf"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "flail"]], [1, "sub", ["guinsoo", "kraken", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "sunfire"]]], "set-19-draven-kaisa", "024474053fa40a3f642d437000000000TFTSet19"],
+ ["Swiftstriker Kayle", "迅捷先鋒凱爾", "A", 16, "Fast 8", "Medium", 4.3, 0.4, 8.57, 55.1, 118007, ["Kayle", "Yorick", "Locke", "Mel", "Galio", "Bard", "Swain", "Olaf", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["jg", "guinsoo", "flail"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["thief"]], [3, "sub", ["voidstaff", "shojin", "morello"]]], "set-19-jazz-pentakill", null],
+ ["Slayer Viego", "殺戮者維爾戈", "A", 14, "Lvl 7", "Medium", 4.31, 0.12, 12.05, 53.14, 36514, ["Viego", "Briar", "Amumu", "Yasuo", "Yone", "Camille", "Kayn"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "hoj", "eon"]], [1, "sub", ["titan", "sterak", "bt"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "sub", ["hoj", "ie", "bt"]]], "set-19-slayer-viego", "0240e3f84393f73ef43d43e000000000TFTSet19"],
+ ["Classical Jhin", "古典樂燼", "S", 5, "Fast 8", "Medium", 4.33, 0.54, 12.88, 53.22, 160397, ["Jhin", "Thresh", "Vladimir", "Mel", "Galio", "K'Sante", "Nasus", "Lucian", "Smeech"], [2, 2, 1, 2, 2, 2, 2, 2, 1], [[0, "carry", ["ie", "lw", "db"]], [1, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [2, "sub", ["morello", "blue", "adaptive"]], [3, "sub", ["morello", "voidstaff", "shojin"]], [8, "sup", ["emblem-hitmaker"]]], "set-19-jhin-flex", "0244a41540041140843241943a42a000TFTSet19"],
+ ["Prodigy Malzahar", "不世之才馬爾札哈", "A", 11, "Lvl 7", "Medium", 4.35, 0.15, 12.93, 52.24, 44768, ["Malzahar", "Amumu", "Alune", "Ekko", "Braum", "Lux", "Neeko"], [3, 3, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "flail", "dcap"]], [1, "tank", ["gargoyle", "spiritvisage", "emblem-prodigy"]], [2, "sub", ["morello", "shojin", "voidstaff"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-malzahar-prodigy", "0241c4174183ef3fc3f63ee000000000TFTSet19"],
+ ["Juggernaut Draven/Kai'Sa", "重裝戰士達瑞文/凱莎", "A", 15, "Lvl 7", "Medium", 4.37, 0.02, 14.78, 51.45, 6766, ["Draven", "Kai'Sa", "Braum", "Yorick", "Gragas", "Gnar", "Olaf"], [3, 3, 3, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "sub", ["guinsoo", "kraken", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-draven-kaisa", "024024474033fa40a3f643f000000000TFTSet19"],
+ ["Juggernaut Vayne", "重裝戰士汎", "A", 13, "Fast 8", "Medium", 4.37, 0.56, 9.94, 53.71, 166578, ["Vayne", "Graves", "Zac", "Pyke", "Twisted Fate", "Yorick", "Gnar", "Olaf", "Taric"], [2, 2, 2, 1, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "kraken", "lw"]], [1, "sub", ["sterak", "hoj", "flail"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [5, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-vayne-graves", "0240244743043744944243f420435000TFTSet19"],
+ ["Jazz Jinx", "爵士樂吉茵珂絲", "B", 18, "Fast 8", "Medium", 4.41, 0.21, 9.45, 52.25, 63692, ["Jinx", "Shyvana", "Yuumi", "Mel", "Galio", "Braum", "Lucian", "Annie", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "shojin", "blue"]], [3, "sub", ["morello", "voidstaff", "shojin"]]], "set-19-ionic-spazz", "024153f04003f640942944141942a000TFTSet19"],
+ ["Ionic Spark Jinx", "IonicSpark吉茵珂絲", "A", 10, "Fast 8", "Medium", 4.42, 0.38, 12.87, 50.45, 112151, ["Jinx", "Shyvana", "Gwen", "Miss Fortune", "Leona", "Tibbers", "Annie", "Aurora", "Elise"], [2, 2, 1, 1, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "hoj", "morello"]], [7, "sub", ["shojin", "morello", "jg"]]], "set-19-ionic-spark", "023fd3f04334094294123f340441a000TFTSet19"],
+ ["Bodyguard Ahri", "保鑣阿璃", "A", 6, "Fast 8", "Medium", 4.44, 0.36, 14.08, 50.75, 105332, ["Ahri", "Yuumi", "Garen", "Leona", "Galio", "K'Sante", "Lucian", "Illaoi", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 1], [[0, "carry", ["jg", "shojin", "flail"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "sterak", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]], [8, "sup", ["emblem-hitmaker"]]], "set-19-ahri-yuumi", "024154054004113e944140141242a000TFTSet19"],
+ ["Choreographer Ahri", "編舞者阿璃", "A", 12, "Fast 8", "Medium", 4.44, 0.31, 12.81, 51.23, 92374, ["Ahri", "Garen", "Alune", "Leona", "Yone", "Malzahar", "K'Sante", "Viego"], [2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["sterak", "gargoyle", "crownguard"]], [2, "sub", ["morello", "voidstaff", "shojin"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-ahri-alune", null],
+ ["Beach Pop Taliyah/Graves", "海灘流行樂塔莉雅/葛雷夫", "B", 17, "Fast 9", "Medium", 4.48, 0.11, 10.49, 50.81, 32323, ["Taliyah", "Graves", "Zac", "Yuumi", "Pyke", "Syndra", "Renekton", "Illaoi", "Taric"], [1, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "dcap"]], [1, "sub", ["sterak", "hoj", "eon"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "sub", ["emblem-beachpop", "voidstaff", "morello"]]], "set-19-beach-rock", "0243042440542e44944244142f420000TFTSet19"],
+ ["Juggernaut Yuumi", "重裝戰士悠咪", "B", 22, "Fast 8", "Medium", 4.49, 0.01, 11.77, 50.24, 3595, ["Yuumi", "Zac", "Taliyah", "Yorick", "Vi", "Mel", "Braum", "Annie", "Taric"], [2, 2, 1, 2, 1, 2, 2, 2, 2], [[0, "carry", ["jg", "archangel", "shojin"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["shojin", "jg", "voidstaff"]], [3, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-ap-juggs-yuumi", "024303f03f644144243f41942f438000TFTSet19"],
+ ["Prodigy Malzahar", "不世之才馬爾札哈（雙核）", "B", 19, "Lvl 7", "Medium", 4.57, 0.02, 13.7, 48.67, 4539, ["Malzahar", "Malzahar", "Amumu", "Amumu", "Alune", "Ekko", "Lux", "Braum", "Neeko"], [3, 2, 3, 2, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "flail", "dcap"]], [2, "tank", ["gargoyle", "spiritvisage", "emblem-prodigy"]], [4, "sub", ["morello", "shojin", "voidstaff"]], [5, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-malzahar-prodigy", "0241c4174184183ef3ef3fc3f63ee000TFTSet19"],
+ ["Arcanist Bard", "奧術大師巴德", "C", 25, "Lvl 7", "Medium", 4.58, 0.04, 10.87, 48.79, 11029, ["Bard", "Amumu", "Mel", "Galio", "Swain", "K'Sante", "Jax"], [3, 3, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [2, "sub", ["voidstaff", "morello", "shojin"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-sad-sax", "024073f43ef40042d411419000000000TFTSet19"],
+ ["Arcanist Aurora", "奧術大師歐羅拉", "B", 20, "Fast 8", "Medium", 4.6, 0.22, 9.78, 49.68, 65425, ["Aurora", "Alistar", "Pyke", "Locke", "Mel", "Galio", "Bard", "Swain"], [2, 2, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "flail"]], [1, "tank", ["protector", "gargoyle", "spiritvisage"]], [2, "sub", ["eon", "bt", "sterak"]], [3, "sub", ["thief"]]], "set-19-backstage-access", "024003f442d3f33ed414419420000000TFTSet19"],
+ ["Hyperpop Seraphine", "超流行瑟菈紛", "A", 8, "Lvl 5", "Easy", 4.6, 0.26, 15.76, 47.37, 77169, ["Seraphine", "Ziggs", "Kobuko", "Teemo", "Lulu", "Tristana", "Garen", "Swain"], [3, 3, 3, 1, 3, 3, 2, 2], [[0, "carry", ["voidstaff", "shojin", "morello"]], [1, "sub", ["guinsoo", "jg", "flail"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["jg", "shojin", "flail"]]], "set-19-hyperpop-reroll", "0244441042741643442d401431000000TFTSet19"],
+ ["Gu Feng Xayah", "古風剎雅", "A", 9, "Fast 8", "Hard", 4.63, 0.25, 15.52, 46.09, 73798, ["Xayah", "Wukong", "Janna", "Lee Sin", "Dr. Mundo", "Miss Fortune", "Leona", "Alune", "K'Sante"], [2, 2, 1, 1, 1, 1, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["morello", "shojin", "voidstaff"]], [3, "sub", ["bt", "sterak", "eon"]]], "set-19-gu-feng", "0241143c43b4123ee40644f3fb41a000TFTSet19"],
+ ["Pentakill Kayle", "殺五社凱爾", "C", 24, "Fast 8", "Medium", 4.7, 0.17, 9.32, 46.28, 51530, ["Kayle", "Yorick", "Mordekaiser", "Locke", "Viego", "Swain", "Karthus", "Gnar", "Olaf"], [2, 2, 1, 2, 2, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "jg", "voidstaff"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["guinsoo", "eon", "bt"]]], "set-19-pentakayle", "0240244740b43942d40d43f41444b000TFTSet19"],
+ ["K/DA Seraphine", "K/DA瑟菈紛", "B", 21, "Lvl 5", "Easy", 4.83, 0.12, 12.92, 43.77, 34255, ["Seraphine", "Neeko", "Gragas", "Evelynn", "Lillia", "Leona", "Ekko"], [3, 3, 3, 2, 3, 1, 2], [[0, "carry", ["voidstaff", "morello", "emblem-kda"]], [1, "sub", ["jg", "shojin", "flail"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]], [3, "sub", ["jg", "flail", "dcap"]]], "set-19-kda-reroll", "0241c4134274033fe3fc412000000000TFTSet19"],
+ ["True Damage Senna", "TrueDamage姍娜", "C", 26, "Lvl 7", "Medium", 4.9, 0.1, 11.03, 41.96, 29901, ["Senna", "Amumu", "Akali", "Yasuo", "Ekko", "Yone", "Kennen", "Xayah"], [3, 3, 1, 2, 3, 2, 2, 2], [[0, "carry", ["shojin", "ie", "blue"]], [1, "tank", ["gargoyle", "crownguard", "spiritvisage"]], [2, "sub", ["jg", "eon", "hoj"]], [3, "sub", ["sterak", "hoj", "bt"]]], "set-19-sad-senna", "0240f4263ef3fc43d43e43c3ea000000TFTSet19"],
+ ["R&B Sona", "R&B索娜", "B", 23, "Fast 9", "Hard", 4.92, 0.01, 17.32, 39.33, 2863, ["Sona", "Rell", "Mel", "Dr. Mundo", "Leona", "Galio", "Swain", "K'Sante", "Nunu", "Garen"], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["blue", "adaptive", "jg"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["voidstaff", "morello", "jg"]], [3, "tank", ["gargoyle", "warmog", "spiritvisage"]]], null, null],
+ ["Heartsteel Aphelios/Alune", "心鋼之聲亞菲利歐/亞盧妮", "C", 27, "Fast 9", "Medium", 4.93, 0.26, 8.56, 41.24, 77386, ["Aphelios", "Alune", "Yone", "Leona", "Dr. Mundo", "K'Sante", "Ezreal", "Sett", "Kayn"], [1, 2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["guinsoo", "ie", "lw"]], [1, "sub", ["morello", "shojin", "jg"]], [2, "sub", ["bt", "eon", "hoj"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], "set-19-heartsteel", "0242840e3ff4113ee43e4123f13fb000TFTSet19"],
+ ["Encore Ezreal", "要不要來首安可曲伊澤瑞爾", "D", 35, "Lvl 6", "Easy", 5.02, 0.01, 5.02, 39.24, 4123, ["Ezreal", "Lucian", "Nasus", "K'Sante", "Yuumi", "Jhin", "Galio", "Sett"], [3, 3, 3, 2, 1, 1, 2, 2], [[0, "carry", ["ie", "blue", "flail"]], [1, "sub", ["lw", "shojin", "redbuff"]], [2, "tank", ["gargoyle", "crownguard", "warmog"]], [3, "tank", ["gargoyle", "crownguard", "warmog"]]], "set-19-lucian-ez", "024283ff41544a411400441408000000TFTSet19"],
+ ["Juggernaut Graves/Kayle", "重裝戰士葛雷夫/凱爾", "D", 34, "Fast 8", "Medium", 5.04, 0.01, 5.76, 41.05, 4010, ["Graves", "Kayle", "Zac", "Pyke", "Locke", "Yorick", "Olaf", "Taric"], [2, 2, 2, 1, 2, 2, 2, 2], [[1, "carry", ["guinsoo", "jg", "redbuff"]], [0, "sub", ["emblem-swiftstriker", "hoj", "eon"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "sterak", "hoj"]]], "set-19-swiftstriker-graves", "0244743044940d44241443f420000000TFTSet19"],
+ ["Encore Xayah", "要不要來首安可曲剎雅", "D", 36, "Fast 8", "Medium", 5.06, 0.02, 8.47, 39.18, 5717, ["Xayah", "Yuumi", "Wukong", "Rell", "Yone", "Galio", "Lucian", "Illaoi", "Smeech"], [2, 2, 2, 1, 2, 2, 2, 2, 1], [[0, "carry", ["shojin", "ie", "lw"]], [1, "sub", ["morello", "voidstaff", "shojin"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-xayah-flex", "0241540540043c44143b43e42242a000TFTSet19"],
+ ["Hitmaker Xayah", "金曲製造機剎雅", "D", 29, "Fast 8", "Hard", 5.1, 0.02, 8.97, 36.99, 4936, ["Xayah", "Jinx", "Wukong", "Shyvana", "Miss Fortune", "Galio", "Lucian", "Elise"], [2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["ie", "shojin", "lw"]], [1, "sub", ["guinsoo", "ie", "lw"]], [2, "tank", ["gargoyle", "spiritvisage", "crownguard"]], [3, "tank", ["gargoyle", "spiritvisage", "warmog"]]], null, null],
+ ["Renegade Graves/Aurora", "叛徒葛雷夫/歐羅拉", "D", 30, "Fast 8", "Medium", 5.11, 0.01, 8.58, 37.72, 3600, ["Graves", "Aurora", "Zac", "Pyke", "Yorick", "Evelynn", "Taric", "Samira"], [2, 2, 2, 1, 2, 2, 2, 2], [[0, "carry", ["hoj", "sterak", "lw"]], [1, "sub", ["shojin", "morello", "jg"]], [2, "tank", ["gargoyle", "spiritvisage", "warmog"]], [3, "sub", ["eon", "hoj", "bt"]]], "set-19-graves-juggs", "024304253fe4493f344243f420000000TFTSet19"],
+ ["Juggernaut Karthus", "重裝戰士卡爾瑟斯", "D", 31, "Lvl 6", "Easy", 5.12, 0.01, 7.03, 39.64, 4369, ["Karthus", "Seraphine", "Annie", "Taric", "Yorick", "Olaf", "Zac", "Braum"], [3, 3, 3, 3, 1, 2, 1, 2], [[0, "carry", ["jg", "shojin", "dcap"]], [1, "sub", ["voidstaff", "morello", "shojin"]], [2, "tank", ["gargoyle", "warmog", "crownguard"]]], "set-19-jugg-karthus", "0243044740b4273f03f643f442000000TFTSet19"],
+ ["Frontman Ashe", "主唱艾希", "D", 32, "Lvl 6", "Easy", 5.13, 0.01, 7.83, 37.8, 4368, ["Ashe", "Illaoi", "Renekton", "Seraphine", "Taric", "Bard", "Braum"], [3, 3, 3, 3, 3, 2, 2], [[0, "carry", ["ie", "guinsoo", "lw"]], [1, "tank", ["protector", "gargoyle", "spiritvisage"]], [2, "tank", ["evenshroud", "gargoyle", "sunfire"]], [3, "sub", ["morello", "shojin", "voidstaff"]], [4, "sup", ["emblem-frontman"]]], "set-19-ashe-reroll", "024303f24054244273f43f6000000000TFTSet19"],
+ ["Swiftstriker Zeri", "迅捷先鋒婕莉", "D", 28, "Fast 9", "Hard", 5.16, 0.22, 11.52, 36.3, 64501, ["Zeri", "Dr. Mundo", "Nunu", "Vi", "Leona", "Galio", "Bard", "Jax", "Gragas"], [2, 2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["shojin", "ie", "lw"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["morello", "adaptive", "ionic"]], [3, "sub", ["bt", "sterak", "titan"]]], "set-19-goth-baddie", "024074034003f44124433fb41e438000TFTSet19"],
+ ["Jazz Zeri", "爵士樂婕莉", "D", 33, "Fast 9", "Hard", 5.32, 0.01, 8.53, 33.69, 3776, ["Zeri", "Rell", "Vladimir", "Galio", "Bard", "Swain", "K'Sante", "Nasus", "Smeech"], [2, 2, 2, 2, 2, 2, 2, 2, 2], [[0, "carry", ["shojin", "ie", "lw"]], [1, "tank", ["gargoyle", "spiritvisage", "warmog"]], [2, "sub", ["jg", "morello", "blue"]]], null, null],
+ ["Arcanist Mel", "奧術大師梅爾", "D", 37, "Fast 8", "Medium", 5.41, 0.02, 4.28, 31.41, 6558, ["Mel", "Vladimir", "Rell", "Swain", "Annie", "Karthus", "Shyvana", "Zoe"], [2, 1, 1, 2, 2, 2, 2, 2], [[0, "carry", ["jg", "shojin", "voidstaff"]], [1, "sub", ["jg", "shojin", "blue"]], [2, "tank", ["gargoyle", "warmog", "spiritvisage"]]], "set-19-r-and-b-arcanist", "024453f040b42d41942943a422000000TFTSet19"],
+ ["K/DA Ahri", "K/DA阿璃", "D", 38, "Lvl 7", "Medium", 5.79, 0.03, 2.94, 24.32, 7595, ["Ahri", "Leona", "Akali", "Evelynn", "Neeko", "Lillia", "Gragas", "Kai'Sa"], [2, 2, 1, 2, 3, 3, 3, 2], [[0, "carry", ["jg", "shojin", "voidstaff"]], [1, "tank", ["gargoyle", "warmog", "spiritvisage"]], [2, "sub", ["eon", "ie", "hoj"]], [3, "sub", ["jg", "hoj", "dcap"]]], "set-19-firestarter", "0241c4134033fe40a3e94123ec000000TFTSet19"]
 ].map(function(r){
   return {name:r[0],zh:r[1],tier:r[2],rank:r[3],style:r[4],diff:r[5],avg:r[6],pick:r[7],win:r[8],top4:r[9],
     games:r[10],units:r[11],stars:r[12],holders:r[13],acad:r[14],code:r[15]};
@@ -935,6 +936,7 @@ var ITEMS = {
   "emblem-kda":["K/DA徽章","K/DA Emblem","鍋鏟＋巨型魔棒"],
   "emblem-swiftstriker":["迅捷先鋒徽章","Swiftstriker Emblem","平底鍋＋反曲弓"],
   "emblem-hitmaker":["金曲製造機徽章","Hitmaker Emblem","平底鍋＋暴風之劍"],
+  "emblem-frontman":["主唱徽章","Frontman Emblem","平底鍋＋巨人腰帶"],
   "emblem-illbeats":["IllBeats徽章","IllBeats Emblem","鍋鏟＋巨人腰帶"],
   steadfast:["堅定之心","Steadfast Heart","鎖子甲＋格鬥手套"],
   tacticianscrown:["棋手皇冠","Tactician's Crown","鍋鏟＋鍋鏟"],
@@ -1009,43 +1011,44 @@ var EMBLEM_LEVEL = { core:"必備徽章", rec:"推薦徽章", opt:"可選 · 無
    opt  = comp is complete without an emblem, best use if one drops.
    Breakpoints/holders derived from the 19.2 trait roster. */
 var COMP_EMBLEM = [
- ["rec","choreographer","Mordekaiser","編舞者 3 → 4","前排護盾與後排傷害增幅跳檔","slayer","Mordekaiser","開殺戮者 2，魔鬥凱薩多攻速與全能吸血"],
- ["rec","beachpop","Lulu","海灘流行樂 4 → 5","第二個樂器，艾希的攻速與回魔再跳一檔","hyperpop","Ashe","超流行 2 → 3，熱潮累積更快"],
- ["rec","renegade","Ekko","叛徒 3 → 4","叛徒暴擊率與暴擊傷害跳檔","kda","Qiyana","K/DA 星等 6 → 9，跨過 7 星歌曲檔位"],
- ["opt","swiftstriker","Vi","迅捷先鋒 1 → 2","保鑣已 6 滿，無徽章即可成形；有徽章開迅捷給全隊攻速","juggernaut","Nasus","開重裝戰士 2"],
- ["rec","illbeats","Vayne","IllBeats 3 → 4","IllBeats 混音跳檔且效果增強 50%","rock","Draven","搖滾樂 3 → 4，煉獄偶像開始回血"],
- ["rec","heartsteel","Briar","心鋼之聲 2 → 3","解鎖第一個心鋼偏好強化","choreographer","Yasuo","開編舞者 2"],
- ["rec","rock","Graves","搖滾樂 3 → 4","煉獄偶像開始回復搖滾英雄的傷害","renegade","Vayne","叛徒 2 → 3"],
- ["core","prodigy","Amumu","不世之才核心裝備","OP.GG 主坦推薦裝備已含此徽章；沒有時阿姆姆改出好戰者鎧甲",null,null,null],
- ["rec","swiftstriker","Mel","迅捷先鋒 3 → 4","迅捷攻速疊加跳檔","jazz","Kayle","爵士樂 2 → 3"],
- ["rec","hitmaker","Jhin","金曲製造機 1 → 2","燼成為大人物，物攻大幅跳檔","slayer","Jhin","殺戮者徽章給燼，攻速與全能吸血（不跳檔也強）"],
- ["opt","arcanist","Gwen","奧術大師 1 → 2","Ionic Spark 已 7，無徽章即可成形；有徽章開奧術給全隊魔攻","manager","Jinx","開經紀人 2"],
- ["opt","pentakill",null,"","殺五社已有 7 名成員（凱爾、約瑞科、魔鬥凱薩、維爾戈、卡爾瑟斯、吶兒、歐拉夫），特性檔位 3/5/7 已達上限，徽章無法再跳檔；此陣容不需要殺五社徽章即可成形",null,null,null],
- ["rec","choreographer","Dr. Mundo","編舞者 3 → 4","前排護盾與後排傷害增幅跳檔","manager","Ahri","經紀人 3 → 4，聚光燈開始掉金錢"],
- ["core","hitmaker","Smeech","金曲製造機 1 → 2","OP.GG 推薦裝備已含此徽章，斯米奇成為大人物",null,null,null],
- ["core","beachpop","Yuumi","海灘流行樂 6 → 7","OP.GG 推薦裝備已含此徽章；海風定時回血回魔",null,null,null],
- ["rec","illbeats","Jinx","IllBeats 2 → 3","IllBeats 混音跳檔","jazz","Jinx","爵士樂 3 → 4"],
- ["rec","illbeats","Kai'Sa","IllBeats 2 → 3","IllBeats 混音跳檔","kda","Draven","K/DA 星等 5 → 8，跨過 7 星歌曲檔位"],
- ["core","prodigy","Amumu","不世之才核心裝備","OP.GG 主坦推薦裝備已含此徽章；沒有時阿姆姆改出好戰者鎧甲",null,null,null],
- ["opt","illbeats","Taliyah","IllBeats 2 → 3","重裝戰士已 6 滿，無徽章即可成形；有徽章補 IllBeats 混音",null,null,null],
- ["rec","swiftstriker","Mel","迅捷先鋒 2 → 3","迅捷攻速疊加跳檔","jazz","Mel","爵士樂 2 → 3"],
- ["rec","swiftstriker","Seraphine","迅捷先鋒 1 → 2","開迅捷給全隊攻速，瑟菈紛攻速疊加","choreographer","Seraphine","編舞者 2 → 3"],
- ["rec","prodigy","Xayah","不世之才 2 → 3","全隊魔力回復跳檔","manager","Xayah","經紀人 3 → 4，聚光燈開始掉金錢"],
- ["rec","renegade","Locke","叛徒 2 → 3","叛徒暴擊跳檔","rock","Aurora","搖滾樂 3 → 4，煉獄偶像開始回血"],
- ["rec","swiftstriker","Mordekaiser","迅捷先鋒 2 → 3","迅捷攻速疊加跳檔","rock","Kayle","搖滾樂 3 → 4，煉獄偶像開始回血"],
- ["core","kda","Seraphine","K/DA 星等 12 → 15","OP.GG 主 C 推薦裝備已含此徽章，跨到 15 星歌曲檔位",null,null,null],
- ["rec","bodyguard","Amumu","保鑣 1 → 2","開保鑣給全隊雙防，阿姆姆雙防轉雙攻","prodigy","Senna","開不世之才 2，全隊魔力回復"],
- ["core","swiftstriker","Graves","迅捷先鋒 2 → 3","OP.GG 副 C 推薦裝備已含此徽章",null,null,null],
- ["rec","beachpop","Karthus","海灘流行樂 2 → 3","第一個樂器，卡爾瑟斯攻速與回魔","illbeats","Karthus","開 IllBeats 2"],
- ["rec","prodigy","Aphelios","不世之才 1 → 2","開不世之才給全隊魔力回復","manager","Aphelios","經紀人 3 → 4，聚光燈開始掉金錢"],
- ["rec","juggernaut","Graves","重裝戰士 3 → 4","重裝續戰力跳檔","classical","Graves","開古典樂 2"],
- ["rec","hitmaker","Ezreal","金曲製造機 1 → 2","伊澤瑞爾成為大人物，物攻跳檔","jazz","Ezreal","爵士樂 2 → 3"],
- ["rec","prodigy","Syndra","不世之才 2 → 3","全隊魔力回復跳檔","choreographer","Malzahar","編舞者 2 → 3"],
- ["rec","illbeats","Ashe","IllBeats 2 → 3","IllBeats 混音跳檔","swiftstriker","Seraphine","迅捷先鋒 2 → 3"],
- ["rec","swiftstriker","Vi","迅捷先鋒 3 → 4","迅捷攻速疊加跳檔","jazz","Zeri","爵士樂 2 → 3"],
- ["rec","illbeats","Xayah","IllBeats 2 → 3","IllBeats 混音跳檔","jazz","Xayah","爵士樂 2 → 3"],
- ["opt","ionic","Mel","Ionic Spark 2 → 3","奧術大師已 6 滿，無徽章即可成形；有徽章開 Ionic Spark 3","classical","Mel","開古典樂 2"],
- ["opt","manager","Ahri","經紀人 1 → 2","全員 K/DA 且星等已 18，無徽章即可成形；有徽章開聚光燈","prodigy","Ahri","開不世之才 2，全隊魔力回復"]
+ ["rec", "beachpop", "Lulu", "海灘流行樂 4 → 5", "第二個樂器，艾希的攻速與回魔再跳一檔", "hyperpop", "Ashe", "超流行 2 → 3，熱潮累積更快"],
+ ["rec", "choreographer", "Mordekaiser", "編舞者 3 → 4", "前排護盾與後排傷害增幅跳檔", "slayer", "Mordekaiser", "開殺戮者 2，魔鬥凱薩多攻速與全能吸血"],
+ ["rec", "renegade", "Ekko", "叛徒 3 → 4", "叛徒暴擊率與暴擊傷害跳檔", "kda", "Qiyana", "K/DA 星等 6 → 9，跨過 7 星歌曲檔位"],
+ ["opt", "swiftstriker", "Vi", "迅捷先鋒 1 → 2", "保鑣已 6 滿，無徽章即可成形；有徽章開迅捷給全隊攻速", "juggernaut", "Nasus", "開重裝戰士 2"],
+ ["rec", "illbeats", "Vayne", "IllBeats 3 → 4", "IllBeats 混音跳檔且效果增強 50%", "rock", "Draven", "搖滾樂 3 → 4，煉獄偶像開始回血"],
+ ["rec", "swiftstriker", "Mel", "迅捷先鋒 3 → 4", "迅捷攻速疊加跳檔", "jazz", "Kayle", "爵士樂 2 → 3"],
+ ["rec", "heartsteel", "Briar", "心鋼之聲 2 → 3", "解鎖第一個心鋼偏好強化", "choreographer", "Yasuo", "開編舞者 2"],
+ ["rec", "hitmaker", "Jhin", "金曲製造機 1 → 2", "燼成為大人物，物攻大幅跳檔", "slayer", "Jhin", "殺戮者徽章給燼，攻速與全能吸血（不跳檔也強）"],
+ ["core", "prodigy", "Amumu", "不世之才核心裝備", "OP.GG 主坦推薦裝備已含此徽章；沒有時阿姆姆改出好戰者鎧甲", null, null, null],
+ ["rec", "illbeats", "Kai'Sa", "IllBeats 2 → 3", "IllBeats 混音跳檔", "kda", "Draven", "K/DA 星等 5 → 8，跨過 7 星歌曲檔位"],
+ ["rec", "rock", "Graves", "搖滾樂 3 → 4", "煉獄偶像開始回復搖滾英雄的傷害", "renegade", "Vayne", "叛徒 2 → 3"],
+ ["rec", "illbeats", "Jinx", "IllBeats 2 → 3", "IllBeats 混音跳檔", "jazz", "Jinx", "爵士樂 3 → 4"],
+ ["opt", "arcanist", "Gwen", "奧術大師 1 → 2", "Ionic Spark 已 7，無徽章即可成形；有徽章開奧術給全隊魔攻", "manager", "Jinx", "開經紀人 2"],
+ ["core", "hitmaker", "Smeech", "金曲製造機 1 → 2", "OP.GG 推薦裝備已含此徽章，斯米奇成為大人物", null, null, null],
+ ["opt", "choreographer", null, "", "原持有者蒙多醫生已不在陣容中；OP.GG 未顯示徽章需求", null, null, null],
+ ["core", "beachpop", "Yuumi", "海灘流行樂 6 → 7", "OP.GG 推薦裝備已含此徽章；海風定時回血回魔", null, null, null],
+ ["opt", "illbeats", "Taliyah", "IllBeats 2 → 3", "重裝戰士已 6 滿，無徽章即可成形；有徽章補 IllBeats 混音", null, null, null],
+ ["core", "prodigy", "Amumu", "不世之才核心裝備", "OP.GG 主坦推薦裝備已含此徽章；沒有時阿姆姆改出好戰者鎧甲", null, null, null],
+ ["rec", "swiftstriker", "Mel", "迅捷先鋒 2 → 3", "迅捷攻速疊加跳檔", "jazz", "Mel", "爵士樂 2 → 3"],
+ ["rec", "renegade", "Locke", "叛徒 2 → 3", "叛徒暴擊跳檔", "rock", "Aurora", "搖滾樂 3 → 4，煉獄偶像開始回血"],
+ ["rec", "swiftstriker", "Seraphine", "迅捷先鋒 1 → 2", "開迅捷給全隊攻速，瑟菈紛攻速疊加", "choreographer", "Seraphine", "編舞者 2 → 3"],
+ ["rec", "prodigy", "Xayah", "不世之才 2 → 3", "全隊魔力回復跳檔", "manager", "Xayah", "經紀人 3 → 4，聚光燈開始掉金錢"],
+ ["rec", "swiftstriker", "Mordekaiser", "迅捷先鋒 2 → 3", "迅捷攻速疊加跳檔", "rock", "Kayle", "搖滾樂 3 → 4，煉獄偶像開始回血"],
+ ["core", "kda", "Seraphine", "K/DA 星等 12 → 15", "OP.GG 主 C 推薦裝備已含此徽章，跨到 15 星歌曲檔位", null, null, null],
+ ["rec", "bodyguard", "Amumu", "保鑣 1 → 2", "開保鑣給全隊雙防，阿姆姆雙防轉雙攻", "prodigy", "Senna", "開不世之才 2，全隊魔力回復"],
+ ["opt", "frontman", null, "", "OP.GG 未顯示徽章需求；此陣容無需徽章即可成形", null, null, null],
+ ["rec", "prodigy", "Aphelios", "不世之才 1 → 2", "開不世之才給全隊魔力回復", "manager", "Aphelios", "經紀人 3 → 4，聚光燈開始掉金錢"],
+ ["rec", "hitmaker", "Ezreal", "金曲製造機 1 → 2", "伊澤瑞爾成為大人物，物攻跳檔", "jazz", "Ezreal", "爵士樂 2 → 3"],
+ ["core", "swiftstriker", "Graves", "迅捷先鋒 2 → 3", "OP.GG 副 C 推薦裝備已含此徽章", null, null, null],
+ ["rec", "illbeats", "Xayah", "IllBeats 2 → 3", "IllBeats 混音跳檔", "jazz", "Xayah", "爵士樂 2 → 3"],
+ ["opt", "hitmaker", null, "", "OP.GG 未顯示徽章需求；此陣容無需徽章即可成形", null, null, null],
+ ["rec", "juggernaut", "Graves", "重裝戰士 3 → 4", "重裝續戰力跳檔", "classical", "Graves", "開古典樂 2"],
+ ["rec", "beachpop", "Karthus", "海灘流行樂 2 → 3", "第一個樂器，卡爾瑟斯攻速與回魔", "illbeats", "Karthus", "開 IllBeats 2"],
+ ["rec", "illbeats", "Ashe", "IllBeats 2 → 3", "IllBeats 混音跳檔", "swiftstriker", "Seraphine", "迅捷先鋒 2 → 3"],
+ ["rec", "swiftstriker", "Vi", "迅捷先鋒 3 → 4", "迅捷攻速疊加跳檔", "jazz", "Zeri", "爵士樂 2 → 3"],
+ ["opt", "jazz", null, "", "OP.GG 未顯示徽章需求；此陣容無需徽章即可成形", null, null, null],
+ ["opt", "ionic", "Mel", "Ionic Spark 2 → 3", "奧術大師已 6 滿，無徽章即可成形；有徽章開 Ionic Spark 3", "classical", "Mel", "開古典樂 2"],
+ ["opt", "manager", "Ahri", "經紀人 1 → 2", "全員 K/DA 且星等已 18，無徽章即可成形；有徽章開聚光燈", "prodigy", "Ahri", "開不世之才 2，全隊魔力回復"]
 ];
 function emblemOf(c){ return COMP_EMBLEM[COMPS.indexOf(c)]; }
 function emblemLineHTML(c){
@@ -1054,7 +1057,7 @@ function emblemLineHTML(c){
   if(!e[2]) return '<span class="emblem-line level-'+e[0]+'" title="'+esc(EMBLEM_LEVEL[e[0]]+"："+e[4])+'">'
     + '<span class="eicon"><img src="'+emblemIcon(e[1])+'" alt="" loading="lazy" decoding="async"></span>'
     + '<span class="etext"><b>'+EMBLEM_LEVEL[e[0]]+'：'+esc(emblemZh(e[1]))+'</b>'
-    + '<span class="esub">特性檔位已達上限，無需徽章即可成形</span></span></span>';
+    + '<span class="esub">'+esc(e[4])+'</span></span></span>';
   return '<span class="emblem-line level-'+e[0]+'" title="'+esc(EMBLEM_LEVEL[e[0]]+"："+emblemZh(e[1])+"（"+em[1]+" Emblem）給"+zhName(e[2])+"，"+e[3]+"；"+em[3])+'">'
     + '<span class="eicon"><img src="'+emblemIcon(e[1])+'" alt="" loading="lazy" decoding="async"></span>'
     + '<span class="etext"><b>'+EMBLEM_LEVEL[e[0]]+'：'+esc(emblemZh(e[1]))+'</b> → 給'+esc(zhName(e[2]))
@@ -1365,7 +1368,7 @@ function compCardHTML(c, reason){
           ? '<div><b>'+EMBLEM_LEVEL[emb[0]]+'：'+esc(emblemZh(emb[1]))+'</b> → 給'+esc(zhName(emb[2]))
             + '<span> · '+esc(emb[3])+' · '+esc(EMBLEMS[emb[1]][3])+'</span></div></div>'
           : '<div><b>'+EMBLEM_LEVEL[emb[0]]+'：'+esc(emblemZh(emb[1]))+'</b>'
-            + '<span> · 特性檔位已達上限，無需徽章即可成形</span></div></div>')
+            + '<span> · '+esc(emb[4])+'</span></div></div>')
     : "";
   var acad=academyOf(c);
   var traitChips="";
@@ -1399,9 +1402,9 @@ function compCardHTML(c, reason){
     + '<div class="comp-stats">平均 <b>'+c.avg.toFixed(2)+'</b> 名 · 前四 <b>'+c.top4.toFixed(1)+'%</b> · 吃雞 <b>'
     + c.win.toFixed(1)+'%</b> · 選用率 <b>'+pickPct(c)+'%</b> · 樣本 '+c.games.toLocaleString("en-US")+' 場</div>'
     + '<hr class="comp-divider">'
-    + '<div class="copy-label">陣容規劃代碼</div>'
+    + '<div class="copy-label">'+(c.code?'陣容規劃代碼':'棋子與裝備名單（規劃代碼未取得）')+'</div>'
     + '<div class="copy-box">'+esc(c.code||copySummary)+'</div>'
-    + '<div class="copy-row"><button class="ghost-btn" data-copycode="'+idx+'">複製代碼</button>'
+    + '<div class="copy-row"><button class="ghost-btn" data-copycode="'+idx+'">'+(c.code?'複製代碼':'複製名單')+'</button>'
     + '<button class="ghost-btn" data-copy="'+idx+'">複製攻略</button></div>'
     + '<div class="comp-detail">'
     +   '<h3>建議站位</h3>'+boardHTML(c)
@@ -1481,7 +1484,11 @@ document.addEventListener("click", function(e){
   if(copy){ copyComp(+copy.getAttribute("data-copy")); return; }
   var copyCode=e.target.closest("[data-copycode]");
   if(copyCode){ var cc=COMPS[+copyCode.getAttribute("data-copycode")];
-    copyText(cc.code||"", "已複製 "+compZh(cc)+" 規劃代碼"); return; }
+    if(cc.code) copyText(cc.code, "已複製 "+compZh(cc)+" 規劃代碼");
+    else copyText(cc.units.map(function(u){return zhName(u);}).join("、")
+      +"｜"+holdersOf(cc).map(function(h){return ROLE_ZH[h[1]]+zhName(h[0])+"："+h[2].map(itemZh).join("、");}).join("；"),
+      "已複製 "+compZh(cc)+" 棋子名單");
+    return; }
   var jump=e.target.closest("[data-jump]");
   if(jump){ jumpToComp(+jump.getAttribute("data-jump")); return; }
   var gj=e.target.closest("[data-gearjump]");
@@ -1504,7 +1511,7 @@ document.addEventListener("click", function(e){
 $("#plusBtn").addEventListener("click", function(){ showView("mine"); setMineTab("pick"); });
 $("#handBtn").addEventListener("click", function(){ showView("mine"); setMineTab("pick"); });
 $("#updateBtn").addEventListener("click", function(){
-  toast("目前顯示 12/17 17:50 OP.GG 快照，點右上 ⋯ 可開即時榜單");
+  toast("目前顯示 12/18 17:50 OP.GG 快照，點右上 ⋯ 可開即時榜單");
 });
 $("#menuSource").addEventListener("click", function(){
   menu.hidden=true; showView("home");
@@ -1651,7 +1658,7 @@ function renderPickGrid(){
           return '<button class="pick cost-'+ch.cost+(on?" on":"")+'" data-pick="'+esc(ch.name)
             +'" aria-pressed="'+on+'" title="'+esc(ch.zh)+' · '+ch.cost+' 費">'
             + '<span class="check">✓</span>'
-            + '<span class="tile"><img src="'+champImgByStem(ch.stem)+'" alt="'+esc(ch.zh)
+            + '<span class="tile"><img src="assets/champions/'+ch.stem+'.png" alt="'+esc(ch.zh)
             +'" loading="lazy" decoding="async"></span>'
             + '<span class="uname">'+esc(ch.zh)+'</span></button>';
         }).join("")+'</div>';
@@ -1684,7 +1691,7 @@ function gearRowHTML(g, gi){
   }).join("");
   return '<div class="list-row cost-'+cost+'" data-gidx="'+gi+'">'
     + '<button class="list-row-main" data-rowtoggle aria-label="'+esc(zh)+' 裝備排行">'
-    + '<span class="tile"><img src="'+champImgByStem(stem)+'" alt="'+esc(zh)+'" loading="lazy" decoding="async"></span>'
+    + '<span class="tile"><img src="assets/champions/'+stem+'.png" alt="'+esc(zh)+'" loading="lazy" decoding="async"></span>'
     + '<span class="row-name"><b>'+esc(zh)+' · '+cost+' 費</b>'
     + '<span>點看推薦三件套與裝備排行</span></span>'
     + '<span class="chev" aria-hidden="true">›</span></button>'
@@ -1750,7 +1757,7 @@ function miniCompHTML(o){
     + '<span class="tier-pill t-'+c.tier+'">'+c.tier+'</span>'
     + '<span class="mc-name"><b>'+esc(compZh(c))+'</b>'
     + '<span>'+LEVEL_LABEL[o.level]+(o.holder?' · 給'+esc(zhName(o.holder))+' · '+esc(o.bp)
-        :' · 無需徽章，特性檔位已達上限')+'</span></span>'
+        :' · '+(o.note||'無需徽章即可成形'))+'</span></span>'
     + '<span class="mc-avg"><b>'+c.avg.toFixed(2)+'</b>平均名次</span></button>';
 }
 function emblemTileHTML(key, on, dataAttr){
@@ -1866,7 +1873,7 @@ function renderArtifacts(){
       var g=u.g;
       return '<button class="mini-comp" data-gearjump="'+u.i+'">'
         + '<span class="tile cost-'+g[3]+'" style="width:42px;height:42px;flex:none;border-radius:10px;position:relative;overflow:hidden;border:2.5px solid #4a4a52;background:#14161c;display:block">'
-        + '<img src="'+champImgByStem(g[9])+'" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%"></span>'
+        + '<img src="assets/champions/'+g[9]+'.png" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%"></span>'
         + '<span class="mc-name"><b>'+esc(g[1])+' · '+g[3]+' 費</b>'
         + '<span>推薦裝備第 '+(u.pos+1)+' 件 · 前四 '+g[5].toFixed(1)+'% · 勝率 '+g[6].toFixed(1)+'%</span></span>'
         + '<span class="mc-avg"><b>'+g[4].toFixed(2)+'</b>平均名次</span></button>';
@@ -1935,7 +1942,7 @@ function renderPrism(){
     if(!e) return;
     if(!groups[e[1]]) groups[e[1]]={key:e[1],bps:{},list:[]};
     groups[e[1]].bps[e[3]]=true;
-    groups[e[1]].list.push({c:c,level:e[0],holder:e[2],bp:e[3]});
+    groups[e[1]].list.push({c:c,level:e[0],holder:e[2],bp:e[3],note:e[4]});
   });
   var rows=Object.keys(groups).map(function(k){
     var g=groups[k];
@@ -1951,20 +1958,20 @@ function renderPrism(){
   $("#prismList").innerHTML=rows.map(function(g){
     var chips=Object.keys(g.bps).filter(function(bp){return bp;}).map(function(bp){
       return '<span class="bp-chip">'+esc(bp)+'</span>';
-    }).join("") || '<span class="bp-chip">已達上限</span>';
+    }).join("") || '<span class="bp-chip">無需徽章</span>';
     return '<div class="list-row">'
       + '<button class="list-row-main" data-rowtoggle>'
       + '<span class="tile" style="border-color:#333845"><img src="'+emblemIcon(g.key)
       + '" alt="" loading="lazy" decoding="async" style="object-fit:contain;padding:7px"></span>'
       + '<span class="row-name"><b>'+esc(EMBLEMS[g.key][0])+'</b>'
       + '<span class="bp-chips">'+chips+'</span></span>'
-      + '<span class="row-side keep">'+g.list.length+(g.target?' 套可跳檔':' 套已達上限')
+      + '<span class="row-side keep">'+g.list.length+(g.target?' 套可跳檔':' 套無需徽章')
       + '<br>最佳平均 <b>'+g.best.toFixed(2)+'</b> 名</span>'
       + '<span class="chev" aria-hidden="true">›</span></button>'
       + '<div class="row-detail"><p class="note" style="margin-top:0">取得方式：'+esc(EMBLEMS[g.key][3])
       + (g.target
           ? '。以下陣容拿到'+esc(emblemZh(g.key))+'可跳一檔，點陣容看攻略。</p>'
-          : '。以下陣容的'+esc(EMBLEMS[g.key][0])+'已達最高檔位，無需徽章即可成形，點陣容看攻略。</p>')
+          : '。以下陣容無需'+esc(emblemZh(g.key))+'即可成形，點陣容看攻略。</p>')
       + g.list.map(miniCompHTML).join("")+'</div></div>';
   }).join("");
 }
