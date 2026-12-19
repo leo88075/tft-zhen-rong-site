@@ -1716,7 +1716,7 @@ function renderPickGrid(){
           return '<button class="pick cost-'+ch.cost+(on?" on":"")+'" data-pick="'+esc(ch.name)
             +'" aria-pressed="'+on+'" title="'+esc(ch.zh)+' · '+ch.cost+' 費">'
             + '<span class="check">✓</span>'
-            + '<span class="tile"><img src="assets/champions/'+ch.stem+'.png" alt="'+esc(ch.zh)
+            + '<span class="tile"><img src="'+(champImgByStem(ch.stem)||iconSrc(ch.name))+'" alt="'+esc(ch.zh)
             +'" loading="lazy" decoding="async"></span>'
             + '<span class="uname">'+esc(ch.zh)+'</span></button>';
         }).join("")+'</div>';
@@ -1749,7 +1749,7 @@ function gearRowHTML(g, gi){
   }).join("");
   return '<div class="list-row cost-'+cost+'" data-gidx="'+gi+'">'
     + '<button class="list-row-main" data-rowtoggle aria-label="'+esc(zh)+' 裝備排行">'
-    + '<span class="tile"><img src="assets/champions/'+stem+'.png" alt="'+esc(zh)+'" loading="lazy" decoding="async"></span>'
+    + '<span class="tile"><img src="'+(champImgByStem(stem)||iconSrc(name))+'" alt="'+esc(zh)+'" loading="lazy" decoding="async"></span>'
     + '<span class="row-name"><b>'+esc(zh)+' · '+cost+' 費</b>'
     + '<span>點看推薦三件套與裝備排行</span></span>'
     + '<span class="chev" aria-hidden="true">›</span></button>'
@@ -1931,7 +1931,7 @@ function renderArtifacts(){
       var g=u.g;
       return '<button class="mini-comp" data-gearjump="'+u.i+'">'
         + '<span class="tile cost-'+g[3]+'" style="width:42px;height:42px;flex:none;border-radius:10px;position:relative;overflow:hidden;border:2.5px solid #4a4a52;background:#14161c;display:block">'
-        + '<img src="assets/champions/'+g[9]+'.png" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%"></span>'
+        + '<img src="'+(champImgByStem(g[9])||iconSrc(g[0]))+'" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%"></span>'
         + '<span class="mc-name"><b>'+esc(g[1])+' · '+g[3]+' 費</b>'
         + '<span>推薦裝備第 '+(u.pos+1)+' 件 · 前四 '+g[5].toFixed(1)+'% · 勝率 '+g[6].toFixed(1)+'%</span></span>'
         + '<span class="mc-avg"><b>'+g[4].toFixed(2)+'</b>平均名次</span></button>';
