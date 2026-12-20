@@ -306,6 +306,39 @@
   .row-name .bp-chip{display:inline-block}
   .bp-chip{background:#262a36;border-radius:7px;padding:2px 8px;font-size:11.5px;color:#d7dae1;font-weight:700}
 
+  .bp-chip.t-bronze{background:#3a2a1a;color:#d8a86a;border:1px solid #6b4f2a}
+  .bp-chip.t-silver{background:#2c2f38;color:#d5d8de;border:1px solid #6a6f7a}
+  .bp-chip.t-gold{background:#3d3212;color:#f5c542;border:1px solid #6b5830}
+  .bp-chip.t-prism{background:linear-gradient(90deg,#f6d365,#fda085,#a18cd1,#84fab0);color:#14161c;border:1px solid transparent}
+  .bp-chip.t-one{background:#262a36;color:#d7dae1}
+  .tier-legend{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+  .tchamps{display:flex;margin-top:7px}
+  .tchamps .mtile{width:26px;height:26px;border-radius:7px;overflow:hidden;border:2px solid #4a4a52;position:relative;margin-left:-6px;background:#14161c;flex:none}
+  .tchamps .mtile:first-child{margin-left:0}
+  .tchamps .mtile img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .tchamps .mtile.more{display:flex;align-items:center;justify-content:center;color:#d7dae1;font-size:11px;font-weight:800;background:#262a36}
+  .tchamps .mtile.cost-1{border-color:var(--cost1)}
+  .tchamps .mtile.cost-2{border-color:var(--cost2)}
+  .tchamps .mtile.cost-3{border-color:var(--cost3)}
+  .tchamps .mtile.cost-4{border-color:var(--cost4)}
+  .tchamps .mtile.cost-5{border-color:var(--cost5)}
+  .tchamps .mtile.cost-7{border-color:var(--yellow)}
+  .bp-line{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6}
+  .bp-line:first-child{border-top:none}
+  .bp-line .bp-chip{flex:none;margin-top:1px}
+  .ctiles{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 4px}
+  .ctile{width:56px;text-align:center;flex:none}
+  .ctile .cp{width:48px;height:48px;border-radius:11px;overflow:hidden;border:2.5px solid #4a4a52;position:relative;display:block;margin:0 auto;background:#14161c}
+  .ctile .cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .ctile .cp i{position:absolute;left:2px;top:2px;font-style:normal;background:rgba(0,0,0,.65);border-radius:5px;padding:0 4px;font-size:10px;font-weight:800;color:#fff;line-height:1.5}
+  .ctile .cp.cost-1{border-color:var(--cost1)}
+  .ctile .cp.cost-2{border-color:var(--cost2)}
+  .ctile .cp.cost-3{border-color:var(--cost3)}
+  .ctile .cp.cost-4{border-color:var(--cost4)}
+  .ctile .cp.cost-5{border-color:var(--cost5)}
+  .ctile .cp.cost-7{border-color:var(--yellow)}
+  .ctile>span{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+
   /* ---------- academy / footer ---------- */
   .back-btn{background:none;border:none;color:#a9c8ff;font-size:14.5px;font-weight:700;padding:8px 0}
   .compare{background:var(--card);border-radius:16px;overflow:hidden;margin:12px 0 22px}
@@ -481,8 +514,12 @@
   <!-- ===== 稜鏡特性 ===== -->
   <section class="page" id="view-prism" hidden>
     <h2 class="sec-title" style="font-size:22px;margin-top:6px">稜鏡特性</h2>
-    <p class="desc">羈絆跳到最高檔位通常需要一枚轉職徽章加上全員上陣。這裡依各陣容的徽章需求整理每個羈絆的跳檔門檻，點羈絆看能跳檔的陣容與平均名次。</p>
+    <p class="desc">全部 47 個羈絆的檔位（人數門檻）與效果。檔位顏色由低到高：銅 → 銀 → 金。稜鏡檔不是靠上陣人數，而是完成該羈絆的稜鏡任務（增幅）解鎖；目前只有 5 個羈絆有稜鏡檔。點羈絆看檔位效果、棋子與可跳檔的陣容。</p>
+    <div class="tier-legend"><span class="bp-chip t-bronze">銅</span><span class="bp-chip t-silver">銀</span><span class="bp-chip t-gold">金</span><span class="bp-chip t-prism">稜鏡（任務解鎖）</span></div>
     <div class="row-list" id="prismList"></div>
+    <h3 class="sec-title" style="margin-top:20px">單一羈絆（19）</h3>
+    <p class="desc">只有一位棋子的羈絆，上陣即生效。</p>
+    <div class="row-list" id="uniqueList"></div>
   </section>
 
   <!-- ===== Academy 對照 ===== -->
@@ -842,7 +879,32 @@ var TRAIT_IMG = {
   "rock":"https://tft.ninja/img/sets/19/traits/rock.svg",
   "slayer":"https://tft.ninja/img/sets/19/traits/slayer.svg",
   "swiftstriker":"https://tft.ninja/img/sets/19/traits/swiftstriker.svg",
-  "true-damage":"https://tft.ninja/img/sets/19/traits/true-damage.svg"
+  "true-damage":"https://tft.ninja/img/sets/19/traits/true-damage.svg",
+  "collab":"https://tft.ninja/img/sets/19/traits/collab.svg",
+  "edm":"https://tft.ninja/img/sets/19/traits/edm.svg",
+  "encore":"https://tft.ninja/img/sets/19/traits/encore.svg",
+  "gu-feng":"https://tft.ninja/img/sets/19/traits/gu-feng.svg",
+  "trickshot":"https://tft.ninja/img/sets/19/traits/trickshot.svg",
+  "r&b":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_RnB19.png",
+  "u-8bit":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_MissFortune19_UniqueTrait.png",
+  "u-beatmaster":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Rell19_UniqueTrait.png",
+  "u-boyband":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Rakan19_UniqueTrait.png",
+  "u-composer":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Malzahar19_UniqueTrait.png",
+  "u-country":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Alistar19_UniqueTrait.png",
+  "u-disco":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Nunu19_UniqueTrait.png",
+  "u-emo":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Amumu19_UniqueTrait.png",
+  "u-freestyle":"https://tft.ninja/img/sets/19/traits/freestyle.svg",
+  "u-goth":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Zeri19_UniqueTrait.png",
+  "u-hypeman":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Teemo19_UniqueTrait.png",
+  "u-indie":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_IndieTrait.png",
+  "u-mariachi":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Nidalee19_UniqueTrait.png",
+  "u-melodic":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Gwen19_UniqueTrait.png",
+  "u-onemonster":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_BaronNashor19_UniqueTrait.png",
+  "u-producer":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Sona19_UniqueTrait.png",
+  "u-recordmogul":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_DrMundo19_UniqueTrait.png",
+  "u-synthwave":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Garen19_UniqueTrait.png",
+  "u-tango":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_TwistedFate19_UniqueTrait.png",
+  "u-windblessed":"https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Janna19_UniqueTrait.png"
 };
 function champImgByName(name){
   var n = String(name).replace(/\\u0026/g, "&").replace(/ \(.*\)$/, "").replace("Nunu & Willump", "Nunu");
@@ -2014,46 +2076,105 @@ function renderEmbStart(){
       : '<div class="empty"><b>這組徽章沒有對應的上榜陣容</b>換一枚徽章，或到「徽章效益」看單枚徽章的排行。</div>');
 }
 
-/* ---------- prism ---------- */
+/* ---------- prism: all 47 Set 19 traits ----------
+   Shared traits (28): [key, zh, en, iconSlug, emblemKey|null, prismNote|null,
+     [[count, effect], ...], [[champName, cost, stem], ...]]
+   Tier rule: breakpoints coloured in order — 1st 銅, 2nd 銀, 3rd and later 金.
+   The 稜鏡 tier is NOT a unit count: only 5 traits have it, unlocked by
+   completing that trait's Prismatic Quest (via augment).
+   Data: tft.ninja Set 19 traits page (game files, patch 19.2), cross-checked
+   against MetaTFT traits Levels and TeeFFTee; zh names are Data Dragon zh_TW. */
+var TRAIT_TIERS = [["arcanist", "奧術大師", "Arcanist", "arcanist", "arcanist", null, [[2, "全隊魔攻 +12%，奧術大師再 +25%"], [4, "全隊魔攻 +18%，奧術大師再 +50%"], [6, "全隊魔攻 +35%，奧術大師再 +80%"]], [["Ziggs", 1, "Ziggs"], ["Zoe", 1, "Zoe"], ["Annie", 2, "Annie"], ["Karthus", 2, "Karthus"], ["Swain", 3, "Swain"], ["Mel", 4, "Mel"], ["Vladimir", 5, "Vladimir"]]], ["beachpop", "海灘流行樂", "Beach Pop", "beach-pop", "beachpop", null, [[3, "1 個樂器（攻速與回魔）"], [5, "2 個樂器（攻速與回魔）"], [7, "定期海風治療並回魔"]], [["Taric", 1, "Taric"], ["Zoe", 1, "Zoe"], ["Ashe", 2, "Ashe"], ["Renekton", 2, "Renekton"], ["Syndra", 3, "Syndra"], ["Graves", 4, "Graves"], ["Zac", 4, "Zac"], ["Taliyah", 5, "Taliyah"]]], ["bodyguard", "保鑣", "Bodyguard", "bodyguard", "bodyguard", null, [[2, "物防魔防 +22"], [4, "物防魔防 +55"], [6, "物防魔防 +105"]], [["Kennen", 1, "Kennen"], ["Lillia", 1, "Lillia"], ["Jax", 2, "Jax"], ["Nasus", 2, "Nasus"], ["K'Sante", 3, "KSante"], ["Tibbers", 3, "Tibbers"], ["Leona", 4, "Leona"]]], ["choreographer", "編舞者", "Choreographer", "choreographer", "choreographer", null, [[2, "前排護盾 150，後排增傷 6%"], [3, "前排護盾 225，後排增傷 9%"], [4, "前排護盾 375，後排增傷 13%"], [5, "前排護盾 550，後排增傷 18%"]], [["Lulu", 2, "Lulu"], ["Renata Glasc", 2, "Renata"], ["Syndra", 3, "Syndra"], ["Viego", 3, "Viego"], ["Ahri", 4, "Ahri"], ["Garen", 4, "Garen"], ["Nidalee", 5, "Nidalee"], ["Rakan", 7, "Rakan"]]], ["classical", "古典樂", "Classical", "classical", "classical", null, [[2, "增傷 8%"], [4, "增傷 20%"], [6, "增傷 38%（被魅惑者有 15% 機率死後加入備戰席）"]], [["Katarina", 1, "Katarina"], ["Nasus", 2, "Nasus"], ["Renata Glasc", 2, "Renata"], ["Samira", 2, "Samira"], ["Jhin", 4, "Jhin"], ["Thresh", 4, "Thresh"], ["Vladimir", 5, "Vladimir"]]], ["collab", "合作", "Collab", "collab", null, null, [[3, "物攻魔攻 +12%"], [5, "物攻魔攻 +25%"]], [["Sona", 7, "Sona"]]], ["edm", "電子舞曲", "EDM", "edm", null, null, [[2, "技能變得更強更快"]], [["Jax", 2, "Jax"], ["Vi", 5, "Vi"]]], ["encore", "要不要來首安可曲", "Encore", "encore", null, null, [[2, "技能多發一枚彈體，效能 25%"], [4, "技能多發一枚彈體，效能 50%"]], [["Neeko", 1, "Neeko"], ["Varus", 1, "Varus"], ["Ezreal", 2, "Ezreal"], ["Lucian", 2, "Lucian"], ["Jhin", 4, "Jhin"], ["Yuumi", 4, "Yuumi"], ["Taliyah", 5, "Taliyah"]]], ["frontman", "主唱", "Frontman", "frontman", "frontman", null, [[2, "生命 +15%（首次施放後 25%）"], [4, "生命 +22%（首次施放後 40%）"], [6, "生命 +35%（首次施放後 60%）"]], [["Elise", 1, "Elise"], ["Kobuko", 1, "Kobuko"], ["Sett", 1, "Sett"], ["Illaoi", 2, "Illaoi"], ["Renekton", 2, "Renekton"], ["Galio", 3, "Galio"], ["Swain", 3, "Swain"], ["Shyvana", 4, "Shyvana"], ["Thresh", 4, "Thresh"], ["Nunu & Willump", 5, "Nunu"]]], ["gufeng", "古風", "Gu Feng", "gu-feng", null, null, [[2, "每級 +2% 物攻魔攻與物防魔防"], [3, "再 +2% 生命"], [4, "二選一卷軸（可通往 11 級）"]], [["Wukong", 4, "MonkeyKing"], ["Xayah", 4, "Xayah"], ["Janna", 5, "Janna"], ["Lee Sin", 5, "LeeSin"]]], ["heartsteel", "心鋼之聲", "Heartsteel", "heartsteel", "heartsteel", "稜鏡：Buckle up—HEARTSTEEL IS BACK!（完成稜鏡任務解鎖）", [[1, "全隊加成"], [3, "選一個偏好強化"], [5, "再選一個"], [7, "額外獲得 140% 加成"]], [["Kayn", 1, "Kayn"], ["Sett", 1, "Sett"], ["Ezreal", 2, "Ezreal"], ["K'Sante", 3, "KSante"], ["Alune", 4, "Alune"], ["Yone", 4, "Yone"], ["Aphelios", 5, "Aphelios"]]], ["hitmaker", "金曲製造機", "Hitmaker", "hitmaker", "hitmaker", null, [[2, "1 名大人物，物攻 +20%"], [4, "2 名大人物，物攻 +45%"]], [["Lucian", 2, "Lucian"], ["Tristana", 2, "Tristana"], ["Senna", 3, "Senna"], ["Jinx", 4, "Jinx"], ["Xayah", 4, "Xayah"], ["Miss Fortune", 5, "MissFortune"]]], ["hyperpop", "超流行", "Hyperpop", "hyperpop", "hyperpop", null, [[2, "生命 +100，攻速 +10%，熱潮倍率 1.5 倍"], [3, "生命 +150，攻速 +15%，熱潮倍率 2.5 倍"], [4, "生命 +200，攻速 +20%，熱潮倍率 3 倍"], [5, "生命 +350，攻速 +33%，熱潮倍率 3 倍"]], [["Kobuko", 1, "Kobuko"], ["Ziggs", 1, "Ziggs"], ["Lulu", 2, "Lulu"], ["Tristana", 2, "Tristana"], ["Teemo", 5, "Teemo"]]], ["illbeats", "IllBeats", "IllBeats", "illbeats", "illbeats", null, [[2, "10 分貝"], [3, "16 分貝"], [4, "18 分貝（混音效果 +50%）"]], [["Illaoi", 2, "Illaoi"], ["Braum", 3, "Braum"], ["Draven", 3, "Draven"], ["Yuumi", 4, "Yuumi"]]], ["ionic", "Ionic Spark", "Ionic Spark", "ionic-spark", "ionic", "稜鏡：完成稜鏡任務解鎖", [[3, "生命 +100，信件"], [5, "生命 +225，個人禮物"], [7, "生命 +400，金幣與消耗品"], [10, "粉絲衝上舞台"]], [["Elise", 1, "Elise"], ["Yunara", 1, "Yunara"], ["Annie", 2, "Annie"], ["Lux", 2, "Lux"], ["Briar", 3, "Briar"], ["Tibbers", 3, "Tibbers"], ["Aurora", 4, "Aurora"], ["Jinx", 4, "Jinx"], ["Shyvana", 4, "Shyvana"], ["Gwen", 5, "Gwen"]]], ["jazz", "爵士樂", "Jazz", "jazz", "jazz", null, [[2, "每個啟動羈絆 +1% 生命與增傷"], [3, "每個啟動羈絆 +1.5% 生命與增傷"], [4, "爵士棋子額外 +50%"]], [["Lucian", 2, "Lucian"], ["Bard", 3, "Bard"], ["Galio", 3, "Galio"], ["Smeech", 7, "Smeech"]]], ["juggernaut", "重裝戰士", "Juggernaut", "juggernaut", "juggernaut", null, [[2, "耐久 18-25%"], [4, "耐久 28-35%"], [6, "耐久 35-48%"]], [["Olaf", 1, "Olaf"], ["Taric", 1, "Taric"], ["Annie", 2, "Annie"], ["Gragas", 2, "Gragas"], ["Braum", 3, "Braum"], ["Ekko", 3, "Ekko"], ["Yorick", 4, "Yorick"], ["Zac", 4, "Zac"], ["Vi", 5, "Vi"]]], ["kda", "K/DA", "K/DA", "k-da", "kda", "稜鏡：21 人檔「GIRLS」——K/DA 成員升至 4 星（完成稜鏡任務解鎖）", [[3, "耗魔 -8%"], [5, "12% 生命護盾"], [7, "45% 攻速（衰減）"], [10, "之前效果 +25%"], [13, "暈眩 0.8 秒"], [15, "8% 最大生命魔法傷害"], [21, "升 4 星"]], [["Lillia", 1, "Lillia"], ["Neeko", 1, "Neeko"], ["Gragas", 2, "Gragas"], ["Evelynn", 3, "Evelynn"], ["Kai'Sa", 3, "Kaisa"], ["Ahri", 4, "Ahri"], ["Leona", 4, "Leona"], ["Akali (K/DA)", 5, "AkaliKDA"]]], ["manager", "經紀人", "Manager", "manager", "manager", null, [[2, "物攻魔攻 +6%"], [3, "再 +8 魔力"], [4, "再掉 1 金幣"]], [["Alune", 4, "Alune"], ["Leona", 4, "Leona"], ["Dr. Mundo", 5, "DrMundo"]]], ["pentakill", "殺五社", "Pentakill", "pentakill", "pentakill", "稜鏡：MOSH PIT（完成稜鏡任務解鎖）", [[3, "物攻魔攻 +15%，處決 2 人"], [5, "物攻魔攻 +35%，處決 3 人"], [7, "物攻魔攻 +40%，處決 4 人，首死召喚鐵娘子"]], [["Gnar", 1, "Gnar"], ["Olaf", 1, "Olaf"], ["Karthus", 2, "Karthus"], ["Viego", 3, "Viego"], ["Kayle", 4, "Kayle"], ["Yorick", 4, "Yorick"], ["Mordekaiser", 5, "Mordekaiser"]]], ["prodigy", "不世之才", "Prodigy", "prodigy", "prodigy", null, [[2, "回魔 +2"], [3, "回魔 +3"], [4, "回魔 +5"], [5, "回魔 +6（最低生命友軍回血）"]], [["Neeko", 1, "Neeko"], ["Lux", 2, "Lux"], ["Ekko", 3, "Ekko"], ["Malzahar", 3, "Malzahar"], ["Alune", 4, "Alune"], ["Janna", 5, "Janna"]]], ["rnb", "R&B", "R&B", "r&b", null, null, [[1, "全隊技能傷害 -6%"], [2, "梅爾與雷歐娜靈魂連結"]], [["Mel", 4, "Mel"], ["Rell", 5, "Rell"]]], ["renegade", "叛徒", "Renegade", "renegade", "renegade", null, [[2, "暴擊率 +15%，暴傷 +12%"], [3, "暴擊率 +20%，暴傷 +16%"], [4, "暴擊率 +25%，暴傷 +20%"], [5, "暴擊率 +35%，暴傷 +22%，再 +10% 耐久"]], [["Qiyana", 2, "Qiyana"], ["Samira", 2, "Samira"], ["Evelynn", 3, "Evelynn"], ["Aurora", 4, "Aurora"], ["Graves", 4, "Graves"], ["Pyke", 5, "Pyke"]]], ["rock", "搖滾樂", "Rock", "rock", "rock", null, [[3, "召喚煉獄神像"], [4, "神像治療"], [5, "施放巨大衝擊波"], [7, "每 3 秒發射電弧"]], [["Olaf", 1, "Olaf"], ["Varus", 1, "Varus"], ["Camille", 2, "Camille"], ["Swain", 3, "Swain"], ["Locke", 4, "Locke"], ["Vayne", 4, "Vayne"], ["Pyke", 5, "Pyke"]]], ["slayer", "殺戮者", "Slayer", "slayer", "slayer", null, [[2, "攻速 +20%，全能吸血 +8%"], [4, "攻速 +35%，全能吸血 +10%"], [6, "攻速 +55%，全能吸血 +12%"]], [["Katarina", 1, "Katarina"], ["Kayn", 1, "Kayn"], ["Camille", 2, "Camille"], ["Briar", 3, "Briar"], ["Viego", 3, "Viego"], ["Yasuo", 4, "Yasuo"], ["Yone", 4, "Yone"], ["Smeech", 7, "Smeech"]]], ["swiftstriker", "迅捷先鋒", "Swiftstriker", "swiftstriker", "swiftstriker", null, [[2, "每層攻速 +5%"], [3, "每層攻速 +8%"], [4, "每層攻速 +15%"], [5, "每層攻速 +22%"]], [["Yunara", 1, "Yunara"], ["Ziggs", 1, "Ziggs"], ["Ashe", 2, "Ashe"], ["Jax", 2, "Jax"], ["Bard", 3, "Bard"], ["Kayle", 4, "Kayle"], ["Locke", 4, "Locke"], ["Zeri", 5, "Zeri"]]], ["trickshot", "炫技射手", "Trickshot", "trickshot", null, null, [[2, "彈跳 1 次 22%"], [3, "彈跳 1 次 30%"], [4, "彈跳 2 次 30%"]], [["Gnar", 1, "Gnar"], ["Samira", 2, "Samira"], ["Draven", 3, "Draven"], ["Kai'Sa", 3, "Kaisa"], ["Vayne", 4, "Vayne"], ["Twisted Fate", 5, "TwistedFate"]]], ["truedamage", "True Damage", "True Damage", "true-damage", "truedamage", "稜鏡：A 面 KNOW MY NAME（真傷加成 99%，Bling 雙倍）；B 面 GIANTS（真傷加成 99%，擊殺掉金幣）（完成稜鏡任務解鎖）", [[3, "A 面真傷 +18%，擊殺得 Bling；B 面輸了得 Bling"], [5, "A 面真傷 +30%；B 面每回合回 2 生命與 2 經驗"]], [["Kennen", 1, "Kennen"], ["Qiyana", 2, "Qiyana"], ["Ekko", 3, "Ekko"], ["Senna", 3, "Senna"], ["Yasuo", 4, "Yasuo"], ["Akali (True Damage)", 5, "AkaliTrueDamage"]]]];
+var UNIQUE_TRAITS = [["8-Bit", "8-Bit", "u-8bit", "Miss Fortune", 5, "記分，破紀錄得獎勵", "MissFortune"], ["節奏大師", "Beat Master", "u-beatmaster", "Rell", 5, "50% 生命時上馬回血", "Rell"], ["男團", "Boy Band", "u-boyband", "Rakan", 7, "帶分身上場", "Rakan"], ["作曲", "Composer", "u-composer", "Malzahar", 3, "收集 5 種神秘樂器，解鎖巴龍納什", "Malzahar"], ["鄉村音樂", "Country", "u-country", "Alistar", 4, "夠坦獲得耐久", "Alistar"], ["迪斯可", "Disco", "u-disco", "Nunu & Willump", 5, "全隊回血，施放 5 次進迪斯可熱潮", "Nunu"], ["情緒搖滾", "Emo", "u-emo", "Amumu", 3, "無鄰近友軍時加物防魔防", "Amumu"], ["自由發揮", "Freestyle", "u-freestyle", "Akali (True Damage)", 5, "依唱片面獲得不同被動", "AkaliTrueDamage"], ["哥特", "Goth", "u-goth", "Zeri", 5, "首次傷害偷物攻", "Zeri"], ["熱潮製造者", "Hype Man", "u-hypeman", "Teemo", 5, "幫超流行存熱潮", "Teemo"], ["硬地音樂", "Indie", "u-indie", "Seraphine", 2, "吸引追隨者，三星變閃耀新星、四星變超級巨星", "Seraphine"], ["流浪樂手", "Mariachi", "u-mariachi", "Nidalee", 5, "變身美洲獅", "Nidalee"], ["旋律之心", "Melodic Heart", "u-melodic", "Gwen", 5, "開場迷霧無法指定", "Gwen"], ["一怪樂團", "One Monster Band", "u-onemonster", "Baron Nashor", 7, "佔 2 格，首次施放偷屬性", "BaronNashor"], ["製作人", "Producer", "u-producer", "Sona", 7, "選樂團獲得其羈絆", "Sona"], ["音樂界巨頭", "Record Mogul", "u-recordmogul", "Dr. Mundo", 5, "發唱片合約", "DrMundo"], ["合成波", "Synthwave", "u-synthwave", "Garen", 4, "低生命獲得護盾", "Garen"], ["探戈", "Tango", "u-tango", "Twisted Fate", 5, "標記舞伴，燃燒與重傷", "TwistedFate"], ["風之女神", "Windblessed", "u-windblessed", "Janna", 5, "開場龍捲風擊飛", "Janna"]];
+
+function traitTierName(i){ return i===0 ? '銅' : (i===1 ? '銀' : '金'); }
+function traitTierCls(i){ return i===0 ? 't-bronze' : (i===1 ? 't-silver' : 't-gold'); }
+function traitChampZh(name){
+  if(name==='Akali (K/DA)') return '阿卡莉 (K/DA)';
+  if(name==='Akali (True Damage)') return '阿卡莉 (True Damage)';
+  if(name==='Nunu & Willump') return '努努和威朗普';
+  if(name==='Baron Nashor') return '巴龍納什';
+  return zhName(name);
+}
+function traitChampImg(name, stem){
+  return champImgByStem(stem) || iconSrc(name);
+}
+function traitChampTile(name, cost, stem){
+  return '<span class="ctile"><span class="cp cost-'+cost+'"><img src="'+traitChampImg(name, stem)
+    +'" alt="'+esc(traitChampZh(name))+'" loading="lazy" decoding="async"><i>'+cost+'費</i></span>'
+    +'<span>'+esc(traitChampZh(name))+'</span></span>';
+}
+function traitMiniStrip(champs){
+  var shown=champs.slice(0,8);
+  var html=shown.map(function(ch){
+    return '<span class="mtile cost-'+ch[1]+'"><img src="'+traitChampImg(ch[0], ch[2])
+      +'" alt="'+esc(traitChampZh(ch[0]))+'" loading="lazy" decoding="async"></span>';
+  }).join('');
+  if(champs.length>8) html+='<span class="mtile more">+'+(champs.length-8)+'</span>';
+  return '<span class="tchamps">'+html+'</span>';
+}
+
 function renderPrism(){
+  /* emblem-jump comp lists, grouped by emblem key (as before) */
   var groups={};
   COMPS.forEach(function(c,i){
     var e=COMP_EMBLEM[i];
     if(!e) return;
-    if(!groups[e[1]]) groups[e[1]]={key:e[1],bps:{},list:[]};
-    groups[e[1]].bps[e[3]]=true;
+    if(!groups[e[1]]) groups[e[1]]={list:[]};
     groups[e[1]].list.push({c:c,level:e[0],holder:e[2],bp:e[3],note:e[4]});
   });
-  var rows=Object.keys(groups).map(function(k){
-    var g=groups[k];
-    g.list.sort(function(a,b){return a.c.avg-b.c.avg;});
-    g.best=g.list[0].c.avg;
-    g.target=0;
-    Object.keys(g.bps).forEach(function(bp){
-      var m=bp.match(/→\s*(\d+)/);
-      if(m) g.target=Math.max(g.target,+m[1]);
-    });
-    return g;
-  }).sort(function(a,b){ return b.target-a.target || a.best-b.best; });
-  $("#prismList").innerHTML=rows.map(function(g){
-    var chips=Object.keys(g.bps).filter(function(bp){return bp;}).map(function(bp){
-      return '<span class="bp-chip">'+esc(bp)+'</span>';
-    }).join("") || '<span class="bp-chip">無需徽章</span>';
+  Object.keys(groups).forEach(function(k){
+    groups[k].list.sort(function(a,b){return a.c.avg-b.c.avg;});
+    groups[k].best=groups[k].list[0].c.avg;
+  });
+  var rows=TRAIT_TIERS.map(function(t){
+    var g=t[4] ? groups[t[4]] : null;
+    var maxBp=t[6][t[6].length-1][0];
+    return {t:t, g:g, maxBp:maxBp, best:g ? g.best : 99};
+  }).sort(function(a,b){
+    var ah=a.g?0:1, bh=b.g?0:1;
+    return ah-bh || b.maxBp-a.maxBp || a.best-b.best;
+  });
+  $("#prismList").innerHTML=rows.map(function(r){
+    var t=r.t, g=r.g;
+    var chips=t[6].map(function(bp,i){
+      return '<span class="bp-chip '+traitTierCls(i)+'">'+traitTierName(i)+' '+bp[0]+'</span>';
+    }).join('') + (t[5] ? '<span class="bp-chip t-prism">稜鏡</span>' : '');
+    var obtain=(EMBLEMS[t[4]] && EMBLEMS[t[4]][3]) ? '<p class="note" style="margin-top:0">徽章取得方式：'+esc(EMBLEMS[t[4]][3])+'。</p>' : '';
+    var lines=t[6].map(function(bp,i){
+      return '<div class="bp-line"><span class="bp-chip '+traitTierCls(i)+'">'+traitTierName(i)+' '+bp[0]+' 人</span><span>'+esc(bp[1])+'</span></div>';
+    }).join('') + (t[5] ? '<div class="bp-line"><span class="bp-chip t-prism">稜鏡</span><span>'+esc(t[5])+'</span></div>' : '');
+    var comps=g
+      ? '<p class="note">以下陣容拿到'+esc(emblemZh(t[4]))+'可跳一檔，點陣容看攻略。</p>' + g.list.map(miniCompHTML).join('')
+      : '<p class="note">目前 41 套上榜陣容中，沒有以「'+esc(t[1])+'」為徽章需求的陣容。</p>';
     return '<div class="list-row">'
       + '<button class="list-row-main" data-rowtoggle>'
-      + '<span class="tile" style="border-color:#333845"><img src="'+emblemIcon(g.key)
+      + '<span class="tile" style="border-color:#333845"><img src="'+TRAIT_IMG[t[3]]
       + '" alt="" loading="lazy" decoding="async" style="object-fit:contain;padding:7px"></span>'
-      + '<span class="row-name"><b>'+esc(EMBLEMS[g.key][0])+'</b>'
-      + '<span class="bp-chips">'+chips+'</span></span>'
-      + '<span class="row-side keep">'+g.list.length+(g.target?' 套可跳檔':' 套無需徽章')
-      + '<br>最佳平均 <b>'+g.best.toFixed(2)+'</b> 名</span>'
+      + '<span class="row-name"><b>'+esc(t[1])+' <span style="font-weight:600;color:var(--faint);font-size:12px">'+esc(t[2])+'</span></b>'
+      + '<span class="bp-chips">'+chips+'</span>'
+      + traitMiniStrip(t[7]) + '</span>'
+      + '<span class="row-side keep">'+(g ? g.list.length+' 套可跳檔<br>最佳平均 <b>'+g.best.toFixed(2)+'</b> 名' : '無徽章陣容')
+      + '</span>'
       + '<span class="chev" aria-hidden="true">›</span></button>'
-      + '<div class="row-detail"><p class="note" style="margin-top:0">取得方式：'+esc(EMBLEMS[g.key][3])
-      + (g.target
-          ? '。以下陣容拿到'+esc(emblemZh(g.key))+'可跳一檔，點陣容看攻略。</p>'
-          : '。以下陣容無需'+esc(emblemZh(g.key))+'即可成形，點陣容看攻略。</p>')
-      + g.list.map(miniCompHTML).join("")+'</div></div>';
-  }).join("");
+      + '<div class="row-detail">' + obtain + lines
+      + '<div class="ctiles">'+t[7].map(function(ch){ return traitChampTile(ch[0], ch[1], ch[2]); }).join('')+'</div>'
+      + comps + '</div></div>';
+  }).join('');
+  var uniq=UNIQUE_TRAITS.slice().sort(function(a,b){ return a[0].localeCompare(b[0],'zh-Hant'); });
+  $("#uniqueList").innerHTML=uniq.map(function(u){
+    return '<div class="list-row">'
+      + '<button class="list-row-main" data-rowtoggle>'
+      + '<span class="tile" style="border-color:#333845"><img src="'+TRAIT_IMG[u[2]]
+      + '" alt="" loading="lazy" decoding="async" style="object-fit:contain;padding:7px"></span>'
+      + '<span class="row-name"><b>'+esc(u[0])+' <span style="font-weight:600;color:var(--faint);font-size:12px">'+esc(u[1])+'</span></b>'
+      + '<span class="bp-chips"><span class="bp-chip t-one">1 人</span></span>'
+      + traitMiniStrip([[u[3], u[4], u[6]]]) + '</span>'
+      + '<span class="row-side keep">'+esc(traitChampZh(u[3]))+'<br>'+u[4]+' 費</span>'
+      + '<span class="chev" aria-hidden="true">›</span></button>'
+      + '<div class="row-detail"><div class="bp-line"><span class="bp-chip t-one">1 人</span><span>'+esc(u[5])+'</span></div>'
+      + '<div class="ctiles">'+traitChampTile(u[3], u[4], u[6])+'</div></div></div>';
+  }).join('');
 }
 
 /* ---------- academy ---------- */
