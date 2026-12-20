@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8" />
+<meta name="theme-color" content="#05070a" />
+<style>html,body{background:#05070a}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
@@ -357,6 +359,10 @@
     .row-side.keep{display:block}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:64px 0;color:#8b909c;font-size:14px}
+  .loading p{margin:0}
+  .loading-spin{width:28px;height:28px;border-radius:50%;border:3px solid #262a36;border-top-color:#f5c542;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -402,7 +408,7 @@
       <button class="chip" data-tier="D">D 級</button>
       <button class="chip" data-tier="core">必備徽章</button>
     </div>
-    <div id="compList"></div>
+    <div id="compList"><div class="loading"><div class="loading-spin"></div><p>陣容載入中…</p></div></div>
   </section>
 
   <!-- ===== 我的棋子 ===== -->
