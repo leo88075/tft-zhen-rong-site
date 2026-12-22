@@ -2148,7 +2148,7 @@ function renderPrism(){
     }).join('') + (t[5] ? '<div class="bp-line"><span class="bp-chip t-prism">稜鏡</span><span>'+esc(t[5])+'</span></div>' : '');
     var comps=g
       ? '<p class="note">以下陣容拿到'+esc(emblemZh(t[4]))+'可跳一檔，點陣容看攻略。</p>' + g.list.map(miniCompHTML).join('')
-      : '<p class="note">目前 41 套上榜陣容中，沒有以「'+esc(t[1])+'」為徽章需求的陣容。</p>';
+      : '<p class="note">目前 '+COMPS.length+' 套上榜陣容中，沒有以「'+esc(t[1])+'」為徽章需求的陣容。</p>';
     return '<div class="list-row">'
       + '<button class="list-row-main" data-rowtoggle>'
       + '<span class="tile" style="border-color:#333845"><img src="'+TRAIT_IMG[t[3]]
